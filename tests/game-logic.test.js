@@ -7,6 +7,7 @@ import {
   catchJavier,
   challengeResult,
   createGame,
+  extraPopupChance,
   glitchLevel,
   hitResult,
   hitTeammate,
@@ -128,6 +129,18 @@ test("catching Javier repairs the page by one level / pillar a Javier repara la 
 
 test("the page never breaks beyond the max level / la página nunca pasa del nivel máximo", () => {
   assert.equal(glitchLevel(repeat(hitTeammate, 100)), MAX_GLITCH);
+});
+
+test("the worst break is remembered after repairs / la peor rotura se recuerda tras reparar", () => {
+  const game = catchJavier(repeat(hitTeammate, 4));
+  assert.equal(glitchLevel(game), 3);
+  assert.equal(game.maxBroken, 4);
+});
+
+test("a broken page sends more extra popups / una página rota manda más avisos extra", () => {
+  assert.equal(extraPopupChance(0), 0.25);
+  assert.ok(extraPopupChance(MAX_GLITCH) > extraPopupChance(0));
+  assert.ok(extraPopupChance(MAX_GLITCH) < 1, "never a sure thing / nunca seguro");
 });
 
 test("share text includes the score and a challenge link / el texto incluye la nota y un enlace de reto", () => {
