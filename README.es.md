@@ -20,7 +20,7 @@
 ![licencia](https://img.shields.io/badge/licencia-MIT-blue)
 [![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)
 
-**[🏠 Web](https://jbalaguersalas.github.io/The-last-Push-ByJavier/)** · **[▶️ Demo](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/)** · **[🎮 Juego](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/)** · **[🏅 Certificado](https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/)** · **[📟 Javierómetro](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)** · **[🔥 El comando](#-el-comando-javier)** · **[🐛 Reportar un bug](https://github.com/jbalaguersalas/The-last-Push-ByJavier/issues/new/choose)** · **[❤️ Apoyar](#-apoya-a-cualquier-javier-del-mundo)**
+**[🏠 Web](https://jbalaguersalas.github.io/The-last-Push-ByJavier/)** · **[▶️ Demo](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/)** · **[🎮 Juego](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/)** · **[📟 Javierómetro](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)** · **[🔥 El comando](#-el-comando-javier)** · **[🐛 Reportar un bug](https://github.com/jbalaguersalas/The-last-Push-ByJavier/issues/new/choose)** · **[❤️ Apoyar](#-apoya-a-cualquier-javier-del-mundo)**
 
 </div>
 
@@ -41,281 +41,55 @@ El proyecto tiene dos mitades:
 | | Qué | Para quién |
 | --- | --- | --- |
 | 🛠 **La parte útil** | El **[📟 Javierómetro](#-javierómetro-0--javierizado--perfecto)**: un revisor de calidad gratis para cualquier web, en una línea. Como SonarQube, pero sencillo: te dice qué está mal (accesibilidad, CSS, seguridad, lo básico) y cuánto. **0 % = perfecto.** Y [`javier blame`](#-javier-blame-cuánto-javier-eres), que pone nota a tu historial de git. | Cualquiera con una web, un portfolio o un repo. |
-| 😂 **La parte de humor** | Una demo que rompe webs, un juego, un certificado y la leyenda de Javier. | Cualquiera que haya sobrevivido a un Javier. |
+| 😂 **La parte de humor** | La leyenda de Javier: su diccionario, su daily, su `.gitconfig`, su LinkedIn, sus bugs... Y, si te aburres, una demo que rompe webs y un juego. | Cualquiera que haya sobrevivido a un Javier. |
 
 **¿Por qué?** Cada bug de este repo es algo que un desarrollador real ha hecho. Reírse de Javier es la forma más fácil de acordarse de no ser él, y el Javierómetro convierte esa broma en una lista de revisión que de verdad puedes usar.
 
 ## 📑 Índice
 
-**Empieza aquí**
-- [¿Qué es esto?](#-qué-es-esto) · [Javierómetro: 0 % javierizado = perfecto](#-javierómetro-0--javierizado--perfecto) · [Pruébalo en 30 segundos](#-pruébalo-en-30-segundos)
-
-**Juega**
-- [Demo: rompe una web](#-demo-rompe-una-web) · [El último push, en directo](#-el-último-push-en-directo) · [Mientras tanto, Javier...](#-mientras-tanto-javier)
-- [Juego: Atrapa a Javier](#-juego-atrapa-a-javier) · [Certificado: Sobreviví a Javier](#-certificado-sobreviví-a-javier)
-
-**El comando**
-- [El comando `javier`](#-el-comando-javier) · [`javier blame`: ¿cuánto Javier eres?](#-javier-blame-cuánto-javier-eres)
-
-**La leyenda**
-- [El Efecto Javier](#-el-efecto-javier) · [El diccionario de Javier](#-el-diccionario-de-javier)
-- [El último push](#-el-último-push) · [Muro de la Vergüenza](#-muro-de-la-vergüenza) · [Los bugs de Javier](#-los-bugs-de-javier) · [Propósitos de Año Nuevo 2027](#-propósitos-de-año-nuevo-2027)
-
-**Comunidad**
-- [Cómo sobrevivir a Javier](#-cómo-sobrevivir-a-javier) · [¿Tú también tienes un Javier?](#-tú-también-tienes-un-javier) · [Contribuir](#-contribuir) · [❤️ Apoya a cualquier Javier del mundo](#-apoya-a-cualquier-javier-del-mundo)
-
-**Por dentro**
-- [Cómo está hecho](#-cómo-está-hecho) · [Accesibilidad](#-accesibilidad) · [Seguridad](#-seguridad) · [Preguntas frecuentes](#-preguntas-frecuentes) · [Hoja de ruta](#-hoja-de-ruta) · [Créditos](#-créditos) · [Licencia](#-licencia)
+- **😂 La leyenda:** [Lo que hace](#-lo-que-hace-javier-y--lo-que-no) · [Un día con Javier](#-un-día-con-javier) · [Sus code reviews](#-las-code-reviews-de-javier) · [El Efecto Javier](#-el-efecto-javier) · [Diccionario](#-el-diccionario-de-javier) · [Códigos HTTP](#-los-códigos-http-según-javier) · [El daily](#-el-daily-de-javier) · [El último push](#-el-último-push) · [Muro de la Vergüenza](#-muro-de-la-vergüenza) · [Su .gitconfig](#-el-gitconfig-de-javier) · [Su plantilla de PR](#-la-plantilla-de-pull-request-de-javier) · [Bugs](#-los-bugs-de-javier) · [Estimaciones](#-conversor-de-estimaciones) · [Versionado](#-versionado-semántico-edición-javier) · [status.javier.dev](#-statusjavierdev) · [Su LinkedIn](#-el-linkedin-de-javier) · [Propósitos 2027](#-propósitos-de-año-nuevo-2027)
+- **🛠 La parte útil:** [Javierómetro](#-javierómetro-0--javierizado--perfecto) · [El comando `javier`](#-el-comando-javier) · [`javier blame`](#-javier-blame-cuánto-javier-eres)
+- **🎮 Si te aburres:** [Rómpelo tú](#-y-si-te-aburres-rómpelo-tú)
+- **🤝 Comunidad:** [Cómo sobrevivir](#-cómo-sobrevivir-a-javier) · [¿Tienes un Javier?](#-tú-también-tienes-un-javier) · [Contribuir](#-contribuir) · [❤️ Apoyar](#-apoya-a-cualquier-javier-del-mundo)
+- **🔧 Por dentro:** [Cómo está hecho](#-cómo-está-hecho) · [Accesibilidad](#-accesibilidad) · [Seguridad](#-seguridad) · [Preguntas](#-preguntas-frecuentes) · [Hoja de ruta](#-hoja-de-ruta) · [Créditos](#-créditos) · [Licencia](#-licencia)
 
 ---
 
-## 📟 Javierómetro: 0 % javierizado = perfecto
+# 📜 La leyenda de Javier
 
-Como SonarQube, pero sencillo y **al revés**: pegas una línea y te dice qué falla en tu página y cuánto. Cuanto más bajo, mejor. **0 % javierizado significa que Javier nunca tocó tu web.** Ponlo en tu portfolio y demuéstralo.
+## ✅ Lo que hace Javier (y ❌ lo que no)
 
-<p align="center">
-  <a href="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/"><b>👉 Prueba el Javierómetro 👈</b></a>
-</p>
-
-**1. Widget para tu web o portfolio.** Pega una línea antes de `</body>`:
-
-```html
-<script type="module" src="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/widget.js"></script>
-```
-
-Aparece una insignia en la esquina: **💀 0 % javierizado**. Púlsala para ver qué hizo Javier, con sus excusas. Opciones: `data-position="bottom-left"` y `data-lang="es"`.
-
-**2. Insignia para tu README.** Ejecuta `javier blame` en tu repo y copia la línea que imprime al final, o créala en la [página del Javierómetro](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/#badge-title):
-
-[![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)
-
-Qué revisa, y cómo lo explica Javier:
-
-| Revisión | Javier dice |
+| ✅ Javier sí | ❌ Javier no |
 | --- | --- |
-| Imágenes sin `alt` | _"Que se las imaginen."_ |
-| Botones o enlaces sin nombre | _"El icono se explica solo."_ |
-| Campos de formulario sin etiqueta | _"Con el placeholder sobra."_ |
-| Sin `<h1>`, o varios | _"Todo es importante, todo es h1."_ |
-| Títulos que se saltan niveles | _"El h4 quedaba más bonito."_ |
-| Sin `lang`, `<title>` ni viewport para móvil | _"La página habla todos los idiomas."_ |
-| `!important` en tu CSS | _"Es un signo de puntuación."_ |
-| Estilos en línea | _"Más cerca del elemento, más rápido."_ |
-| Comic Sans | _"Es la fuente más legible."_ |
-| `target="_blank"` sin `noopener` | _"La seguridad es para seniors."_ |
-| Recursos inseguros por `http://` | _"La S de HTTPS es opcional."_ |
-| Errores en la consola | _"El rojo es un color bonito."_ |
+| Hace push a `main` | Abre pull requests |
+| Despliega el viernes a las 17:59 | Contesta en Slack después de las 18:00 |
+| Escribe `// TODO: tests` | Escribe tests |
+| Usa `!important` | Sabe por qué |
+| Dice _"en mi máquina funciona"_ | Tiene la misma máquina que producción |
+| Aprueba su propio código | Lee su propio código |
+| Arregla bugs | Los arregla sin crear otros nuevos |
 
-| Nota | Puntuación | Veredicto |
-| --- | --- | --- |
-| 🟢 **A+** | 0 % | Javier nunca tocó esto. |
-| 🟢 **A** | 1-10 % | Casi impecable. Mantén a Javier lejos. |
-| 🟡 **B** | 11-25 % | Javier pasó por aquí. |
-| 🟠 **C** | 26-45 % | Javier tiene permisos de commit. |
-| 🔴 **D** | 46-70 % | Javier es el tech lead. |
-| 🔴 **F** | 71-100 % | 100 % Javier. Escondan las claves de producción. |
+## 🕐 Un día con Javier
 
-> 🔒 Solo **lee** la página, en el navegador del visitante: no envía nada, no usa cookies y nunca cambia tus estilos (vive en su propio Shadow DOM). Es una nota de broma, no una auditoría oficial. Y sí, nos aplicamos el cuento: todas las páginas de este proyecto sacan un **0 %**, menos la demo, que está rota a propósito.
-
-
----
-
-## ⏱ Pruébalo en 30 segundos
-
-Tres formas de convertirte en Javier, de la más fácil a la más peligrosa:
-
-| | Cómo | Tiempo |
-| --- | --- | --- |
-| 🌐 | Abre la **[web](https://jbalaguersalas.github.io/The-last-Push-ByJavier/)** y pulsa **Rompe una web**. | 5 s |
-| 🔖 | En la web, arrastra el botón **🔥 Javierize** a tu barra de marcadores. Abre cualquier página y púlsalo. | 15 s |
-| 💻 | Clona el repo y ejecuta `bin/javier push`, o `bin/javier blame` dentro de uno de tus proyectos. | 30 s |
-
-Nada de esto rompe nada de verdad: la web solo cambia **tu** pantalla, y el comando solo simula, copia o lee.
-
----
-
-# 🎮 Juega
-
-## 🎨 Demo: rompe una web
-
-Toda la magia está en [`javier.css`](javier.css). Añádelo a **cualquier** web y quedará exactamente como si Javier acabara de hacer push:
-
-- 🔤 Todas las fuentes pasan a **Comic Sans**
-- 🌈 Fondo de rayas psicodélicas
-- 🔄 Los títulos giran sin parar y toda la página queda torcida
-- 🏃 Los botones y enlaces huyen
-- 🖼 Imágenes invertidas y temblando
-- 📢 Un banner fijo: _"git push --force by Javier · it works on my machine"_
-
-En la **[demo online](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/)**, elige tu nivel de destrucción:
-
-| Botón | Qué pasa |
+| Hora | Javier |
 | --- | --- |
-| `git push` | El clásico: Comic Sans, rayas y títulos girando. **37 bugs.** |
-| `git push --force` | Las tarjetas salen volando, el texto se emborrona y el botón "Comprar" se escapa. **412 bugs.** |
-| `☢️ The Last Push` | Derretimiento total de colores. **Bugs: ∞.** Mira abajo. |
-| `git revert` | Lo deshace todo... cuando funciona. A veces falla: _"Javier ha hecho push encima"_. |
-| `🔇 Sonido` | Efectos de sonido opcionales. **Apagados por defecto.** |
+| 09:47 | Llega. _"Había tráfico."_ Teletrabaja. |
+| 10:00 | Daily: _"Un pequeño fix."_ |
+| 11:30 | Abre Stack Overflow. Copia la pregunta, no la respuesta. |
+| 14:00 | Come. Producción se cae. Casualidad. |
+| 16:00 | _"¿Quién me ha tocado el código?"_ (Fue él.) |
+| 16:59 | `git push --force` |
+| 18:00 | 🟢 Fuera de la oficina. |
 
-**Úsalo en cualquier web** (solo cambia tu pantalla, recarga para arreglarlo):
+## 💬 Las code reviews de Javier
 
-- **Marcador:** arrastra el botón 🔥 **Javierize** de la [web](https://jbalaguersalas.github.io/The-last-Push-ByJavier/#bookmarklet-title) a tu barra de marcadores. O crea un marcador con esta URL:
+Todos los comentarios que Javier ha dejado en una pull request:
 
-  ```js
-  javascript:(()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/gh/jbalaguersalas/The-last-Push-ByJavier@main/javier.css';document.head.appendChild(l)})()
-  ```
-
-- **En tu propia página:**
-
-  ```html
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jbalaguersalas/The-last-Push-ByJavier@main/javier.css">
-  ```
-
-> Algunas webs (GitHub, Google, bancos) bloquean el CSS externo con su propia política de seguridad, así que ahí no pasa nada.
-
-## ☢ El último push, en directo
-
-<p align="center">
-  <img src="assets/javier-meltdown.gif" alt="El último push: la web se derrite en colores, ventanas de error y una pantalla azul" width="720">
-</p>
-
-Qué pasa, en 7 segundos:
-
-- 🌈 **Los colores se vuelven locos:** toda la página recorre todos los tonos, con una capa arcoíris que invierte todo lo que toca.
-- 📺 **Glitch de televisión:** líneas de barrido y franjas invertidas que saltan por la pantalla.
-- 🪟 **Ventanas de error por todas partes:** _"Segmentation fault"_, _"Merge conflict in: EVERYTHING"_, _"¿Seguro que quieres borrar producción? Javier: yes"_.
-- 🔤 **El texto se pudre** letra a letra, y las palabras se convierten en `JAVIER`.
-- 🖥 **Una consola se desborda** con `FATAL git reset --hard HEAD~47`.
-- 💀 **Lluvia de calaveras, bichos y fuego.** El cursor se convierte en un 🐛.
-- 🚨 **Con sonido:** alarma, avisos de error al estilo Windows, glitches y un choque final.
-- 📉 **El contador de bugs** sube hasta **∞** y el título de la pestaña parpadea _"💀 JAVIER WAS HERE 💀"_.
-- 🟦 **El final:** una pantalla azul de la muerte. _"Tu web ha tenido un problema por culpa de Javier"_, atascada en el 47 %.
-- ↩️ **`git revert`** lo devuelve todo a la normalidad... **al segundo intento**. El primero siempre falla.
-
-> ⚠️ **Fotosensibilidad:** antes de empezar, la demo muestra un aviso y pide confirmación. Si tu sistema tiene activado "reducir movimiento", los efectos son mucho más suaves.
-
-## 📱 Mientras tanto, Javier...
-
-Mientras la web arde, **¿dónde está Javier?** La demo te lo dice en directo, y puedes espiar su móvil.
-
-- 👀 **"Javier ahora"** cambia cada 3 segundos: _viendo el partido_, _haciendo scroll en 𝕏_, _"compilando" (FIFA)_... Cuando producción se rompe, va a peor: _"¡GOOOOL! (producción arde)"_.
-- 📱 **Pulsa "Espiar a Javier"** para abrir su móvil, con tres apps:
-
-| App | Qué ves |
-| --- | --- |
-| 𝕏 | Javier tuiteando _"Recién subido un pequeño fix de CSS 😎"_ mientras todo internet pregunta _"¿Quién ha hecho push a main un viernes?"_ |
-| ⚽ | Un partido en directo: **Javier FC contra Deadline United**. Goles, tarjetas y una roja para el servidor de producción. |
-| 💬 | Slack, **silenciado hasta el lunes**. Mensajes de la tech lead, de QA y del CEO (_"¿Quién es Javier?"_). Visto: nunca. El contador de mensajes sin leer se dispara cuando rompes la web. |
-
-## 🕹 Juego: Atrapa a Javier
-
-Javier aparece en los servidores de producción listo para hacer push. **Tienes 30 segundos para pararlo.**
-
-<p align="center">
-  <a href="https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/"><b>👉 Jugar ahora 👈</b></a>
-</p>
-
-- 😈 **JAVIER** (rojo, borde continuo): dale antes de que haga push. Cada push que se le escapa daña producción.
-- 🧪 **TEAM** (verde, borde discontinuo): **no le des**. Está escribiendo tests. Pierdes puntos.
-- 🔥 **Combos:** pilla a varios seguidos para ganar puntos extra. Con sonido, cada paso del combo suena más agudo.
-- ⏱ Cada vez va más rápido, y los últimos 5 segundos hacen tic-tac. Si producción llega al **100 % de daño**, pierdes: _500 Internal Server Error_.
-- 🏆 Tu récord se guarda en tu navegador. Rangos: ☕ Becario · 🐣 Junior · 🛡 Senior · 🏆 Cazador de Javieres.
-
-Se juega con el ratón, tocando en el móvil o con el **teclado numérico** (7 8 9 = fila de arriba, 1 2 3 = fila de abajo).
-
-### 📣 Reta a un amigo
-
-Al acabar la partida, pulsa **Reta a un amigo**. Comparte (o copia) un mensaje con tu puntuación y un enlace de reto:
-
-> 🎮 He parado 46 push de Javier y he hecho 890 puntos. ¿Me superas? https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/?beat=890
-
-Quien lo abre ve _"🎯 Un amigo hizo 890 puntos. ¡Supéralo!"_, y al final: **reto superado**, **empate** o **esta vez no**.
-
-## 🏅 Certificado: Sobreviví a Javier
-
-¿Has sobrevivido a un Javier? Consigue tu certificado oficial.
-
-<p align="center">
-  <a href="https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/"><b>👉 Consigue tu certificado 👈</b></a>
-</p>
-
-1. Escribe tu nombre.
-2. Elige a qué sobreviviste: _El último push_, _un `--force` en viernes_, _2.847 líneas de `!important`_...
-3. Descárgalo en PNG o compártelo. Perfecto para LinkedIn.
-
-Lleva número de certificado, fecha, la firma (muy desordenada) de Javier, la firma de Shema y un sello oficial de **SUPERVIVIENTE**. En español o en inglés.
-
-> 🔒 El certificado se crea **en tu navegador**. Tu nombre no se envía a ningún sitio.
-
----
-
-# 💻 El comando
-
-## 🔥 El comando `javier`
-
-```bash
-git clone https://github.com/jbalaguersalas/The-last-Push-ByJavier.git
-cd The-last-Push-ByJavier
-chmod +x bin/javier
-export PATH="$PATH:$(pwd)/bin"   # opcional: invoca a Javier desde cualquier sitio
-```
-
-Necesita Bash (Linux, macOS o Git Bash en Windows) y Git.
-
-```bash
-javier push                  # Simula un push de Javier
-javier css pagina.html       # Crea una copia "javierizada" de cualquier web
-javier excuse                # Excusa aleatoria
-javier resolution            # Propósitos de Año Nuevo de Javier
-javier bugs                  # Bug aleatorio del catálogo oficial
-javier last-push [--calm]    # Revive "El último push", con derretimiento de colores al final
-javier blame [autor]         # Analiza TU historial real de git: ¿cuál es tu "nivel Javier"?
-javier help                  # Ayuda
-```
-
-<p align="center">
-  <img src="assets/javier-terminal.gif" alt="Terminal ejecutando javier push y javier last-push" width="720">
-</p>
-
-> 🛡 `javier` es **inofensivo**: `push` y `last-push` son simulaciones, `css` escribe una **copia nueva** (`pagina.javier.html`) y nunca sobrescribe nada, y `blame` solo **lee** git. Javier nunca sería tan cuidadoso.
-
-Opciones: `--calm` se salta el derretimiento de colores y `NO_COLOR=1` quita todos los colores.
-
-## 🕵 `javier blame`: ¿cuánto Javier eres?
-
-Ejecútalo dentro de **cualquier** proyecto con git. Lee el historial real (solo lectura, no cambia nada) y calcula tu **nivel Javier**:
-
-```text
-$ javier blame
-🕵️  javier blame · tu-proyecto
-
-Analizando 8 commits...
-
-   62%  ████████████░░░░░░░░  😴 Mensajes vagos ("fix", "final"...) (5)
-   25%  █████░░░░░░░░░░░░░░░  🍻 Viernes desde las 17:00 (2)
-   25%  █████░░░░░░░░░░░░░░░  🌙 De 00:00 a 05:00 (2)
-   37%  ███████░░░░░░░░░░░░░  🏖️  Fines de semana (3)
-   12%  ██░░░░░░░░░░░░░░░░░░  ↩️  Reverts (1)
-
-🏆 Mensaje más repetido: "fix" ×3
-📦 Commit más grande: 8bda7b8 "fix" (31 archivos)
-
-Nivel Javier: 100%  ████████████████████
-💀 EL Javier. Escondan las claves de producción.
-```
-
-| Nivel | Veredicto |
-| --- | --- |
-| 0-14 % | 🧘 No eres un Javier. Tu equipo tiene suerte. |
-| 15-34 % | 🐣 Javier junior. Todo empieza con un "fix". |
-| 35-59 % | 🔥 Javier senior. Tu tech lead se sabe tu nombre. |
-| 60-100 % | 💀 EL Javier. Escondan las claves de producción. |
-
-¿Solo una persona? `javier blame "Javier"` filtra por autor. Comparte tu nota en el [Muro de los Javieres](#-tú-también-tienes-un-javier).
-
----
-
-# 📜 La leyenda
+- _"LGTM 👍"_ (2.847 archivos cambiados)
+- _"nit: yo lo haría distinto"_ (no dice cómo)
+- _"¿Por qué no has usado `!important` y ya?"_
+- _"En mi máquina funciona, aprobada."_ (No se bajó la rama.)
+- _"¿Lo mergeamos hoy? Es viernes."_
 
 ## 🌀 El Efecto Javier
 
@@ -344,6 +118,41 @@ Lo que dice Javier, y lo que significa de verdad:
 | _"¿Quién me ha tocado el código?"_ | Él mismo. El viernes pasado. |
 | _"LGTM 👍"_ | No lo ha leído. |
 | _"No es un bug, es una feature."_ | Es un bug. |
+
+## 🌐 Los códigos HTTP según Javier
+
+| Código | Lo que dice el estándar | Lo que significa con Javier |
+| --- | --- | --- |
+| `200 OK` | Todo bien | En su máquina. |
+| `201 Created` | Recurso creado | Bug nuevo creado. |
+| `301 Moved Permanently` | Movido para siempre | Ha movido producción a su portátil. |
+| `304 Not Modified` | Sin cambios | Sus tests desde 2019. |
+| `400 Bad Request` | Petición incorrecta | La tuya. La suya nunca. |
+| `401 Unauthorized` | Sin permiso | Nunca le ha frenado. |
+| `404 Not Found` | No encontrado | Los tests, la documentación y Javier cuando hay una incidencia. |
+| `409 Conflict` | Conflicto | Resuelto borrando tu código. |
+| `418 I'm a teapot` | Soy una tetera | Lo más estable de su API. |
+| `500 Internal Server Error` | Error del servidor | Viernes, 18:00. |
+| `503 Service Unavailable` | Servicio no disponible | Javier, a partir de las 18:01. |
+
+## 🗣 El daily de Javier
+
+Transcripción real (más o menos) de la reunión de cada mañana:
+
+```text
+Scrum master: ¿Qué hiciste ayer?
+Javier:       Un pequeño fix.
+Scrum master: ¿Y hoy?
+Javier:       Arreglar el pequeño fix.
+Scrum master: ¿Algún bloqueo?
+Javier:       Producción.
+Tech lead:    Producción está caída desde ayer.
+Javier:       Pues eso, un bloqueo.
+QA:           ¿Y los tests?
+Javier:       ¿Hola? Se me corta... creo que tengo lag...
+
+*** Javier ha abandonado la reunión ***
+```
 
 ## 🪦 El último push
 
@@ -409,6 +218,47 @@ e5f6a7b  small fix                (el de "El último push")
 f6a7b8c  revert revert revert
 0a1b2c3  final_final_v2_ok_ESTE_SI
 ```
+
+## ⚙ El .gitconfig de Javier
+
+Encontrado en su portátil. Sí, el de "en mi máquina funciona".
+
+```ini
+[user]
+    name = Javier
+    email = funciona@en-mi-maquina.dev
+[alias]
+    yolo   = push --force origin main
+    fix    = commit -am "fix"
+    oops   = reset --hard HEAD~47
+    review = merge --no-edit
+    friday = !git add -A && git commit -m final && git push --force
+[core]
+    editor = notepad
+```
+
+> Lo intentó también con `blame = !echo "No fui yo"`. Git no le deja sobrescribir `blame`. Es lo único que Git le ha prohibido nunca.
+
+## 📝 La plantilla de pull request de Javier
+
+```markdown
+## Qué hace esta PR
+cosas
+
+## Cómo probarlo
+en mi máquina funciona
+
+## Checklist
+- [x] Ya hice push directo a main (esta PR es por quedar bien)
+- [ ] Tests
+- [ ] He leído mi propio código
+- [x] Es viernes
+
+## Capturas
+(no carga)
+```
+
+**Revisor:** Javier · **Aprobada por:** Javier · **Tiempo de revisión:** 4 segundos.
 
 ## 🐛 Los bugs de Javier
 
@@ -479,6 +329,52 @@ if (bug) {
 
 > 🐞 _Dato curioso: varios entomólogos han pedido estudiar los repositorios de Javier. Han descubierto 14 especies nuevas._
 
+## ⏳ Conversor de estimaciones
+
+| Javier dice | Tiempo real |
+| --- | --- |
+| _"5 minutos."_ | 1 sprint |
+| _"Ya casi está."_ | 2 sprints |
+| _"Mañana sin falta."_ | El trimestre que viene |
+| _"Es una tontería."_ | Rehacer la app entera |
+| _"Ya está, solo falta probarlo."_ | No está. |
+| _"Lo miro luego."_ | Nunca |
+
+## 🔢 Versionado semántico (edición Javier)
+
+Todo el mundo usa `MAYOR.MENOR.PARCHE`. Javier usa **`VIERNES.HOTFIX.PÁNICO`**:
+
+- **VIERNES** sube cada viernes que despliega.
+- **HOTFIX** sube cada vez que arregla lo del viernes.
+- **PÁNICO** sube cada vez que el hotfix rompe otra cosa.
+
+Versión actual de su proyecto: **`52.318.∞`**.
+
+## 🚦 status.javier.dev
+
+| Servicio | Estado |
+| --- | --- |
+| Web | 🔴 Caída |
+| API | 🔴 Caída |
+| Base de datos | 🔴 Borrada (`git oops`) |
+| CI | ⚫ Desactivada por Javier |
+| Tests | ⚪ No existen |
+| **Máquina de Javier** | 🟢 **Funciona perfectamente** |
+
+Disponibilidad en los últimos 90 días: **0,3 %** (las tres horas en las que Javier estaba de vacaciones).
+
+## 💼 El LinkedIn de Javier
+
+> **Javier** · Senior Full Stack Rockstar Ninja 10x · 🟢 Abierto a nuevas oportunidades (otra vez)
+
+- **Experiencia:** 6 empresas en 2 años. _"Cada una me dio la oportunidad de aprender. Y de irme."_
+- **Aptitudes validadas:**
+  - `git push --force` · validada por 0 compañeros
+  - Despliegues en viernes · validada por el equipo de guardia, entre lágrimas
+  - Trabajo bajo presión · la que él mismo crea
+  - Comic Sans · validada por Javier
+- **Recomendación:** _"Javier dejó huella en nuestro sistema. Todavía la estamos limpiando."_ — Su ex tech lead
+
 ## 🎆 Propósitos de Año Nuevo 2027
 
 Javier se ha comprometido con la comunidad. Este año va a:
@@ -491,6 +387,139 @@ Javier se ha comprometido con la comunidad. Este año va a:
 6. Dejar todas las funciones a medias.
 7. Resolver los conflictos de merge borrando el código del otro.
 8. Subir `node_modules`. Sus 2,3 GB enteros.
+
+---
+
+# 🛠 La parte útil
+
+## 📟 Javierómetro: 0 % javierizado = perfecto
+
+Como SonarQube, pero sencillo y **al revés**: pegas una línea y te dice qué falla en tu página y cuánto. Cuanto más bajo, mejor. **0 % javierizado significa que Javier nunca tocó tu web.** Ponlo en tu portfolio y demuéstralo.
+
+<p align="center">
+  <a href="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/"><b>👉 Prueba el Javierómetro 👈</b></a>
+</p>
+
+**1. Widget para tu web o portfolio.** Pega una línea antes de `</body>`:
+
+```html
+<script type="module" src="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/widget.js"></script>
+```
+
+Aparece una insignia en la esquina: **💀 0 % javierizado**. Púlsala para ver qué hizo Javier, con sus excusas. Opciones: `data-position="bottom-left"` y `data-lang="es"`.
+
+**2. Insignia para tu README.** Ejecuta `javier blame` en tu repo y copia la línea que imprime al final, o créala en la [página del Javierómetro](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/#badge-title):
+
+[![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)
+
+Qué revisa, y cómo lo explica Javier:
+
+| Revisión | Javier dice |
+| --- | --- |
+| Imágenes sin `alt` | _"Que se las imaginen."_ |
+| Botones o enlaces sin nombre | _"El icono se explica solo."_ |
+| Campos de formulario sin etiqueta | _"Con el placeholder sobra."_ |
+| Sin `<h1>`, o varios | _"Todo es importante, todo es h1."_ |
+| Títulos que se saltan niveles | _"El h4 quedaba más bonito."_ |
+| Sin `lang`, `<title>` ni viewport para móvil | _"La página habla todos los idiomas."_ |
+| `!important` en tu CSS | _"Es un signo de puntuación."_ |
+| Estilos en línea | _"Más cerca del elemento, más rápido."_ |
+| Comic Sans | _"Es la fuente más legible."_ |
+| `target="_blank"` sin `noopener` | _"La seguridad es para seniors."_ |
+| Recursos inseguros por `http://` | _"La S de HTTPS es opcional."_ |
+| Errores en la consola | _"El rojo es un color bonito."_ |
+
+| Nota | Puntuación | Veredicto |
+| --- | --- | --- |
+| 🟢 **A+** | 0 % | Javier nunca tocó esto. |
+| 🟢 **A** | 1-10 % | Casi impecable. Mantén a Javier lejos. |
+| 🟡 **B** | 11-25 % | Javier pasó por aquí. |
+| 🟠 **C** | 26-45 % | Javier tiene permisos de commit. |
+| 🔴 **D** | 46-70 % | Javier es el tech lead. |
+| 🔴 **F** | 71-100 % | 100 % Javier. Escondan las claves de producción. |
+
+> 🔒 Solo **lee** la página, en el navegador del visitante: no envía nada, no usa cookies y nunca cambia tus estilos (vive en su propio Shadow DOM). Es una nota de broma, no una auditoría oficial. Y sí, nos aplicamos el cuento: todas las páginas de este proyecto sacan un **0 %**, menos la demo, que está rota a propósito.
+
+## 🔥 El comando `javier`
+
+```bash
+git clone https://github.com/jbalaguersalas/The-last-Push-ByJavier.git
+cd The-last-Push-ByJavier
+chmod +x bin/javier
+export PATH="$PATH:$(pwd)/bin"   # opcional: invoca a Javier desde cualquier sitio
+```
+
+Necesita Bash (Linux, macOS o Git Bash en Windows) y Git.
+
+```bash
+javier push                  # Simula un push de Javier
+javier css pagina.html       # Crea una copia "javierizada" de cualquier web
+javier excuse                # Excusa aleatoria
+javier resolution            # Propósitos de Año Nuevo de Javier
+javier bugs                  # Bug aleatorio del catálogo oficial
+javier last-push [--calm]    # Revive "El último push", con derretimiento de colores al final
+javier blame [autor]         # Analiza TU historial real de git: ¿cuál es tu "nivel Javier"?
+javier help                  # Ayuda
+```
+
+<p align="center">
+  <img src="assets/javier-terminal.gif" alt="Terminal ejecutando javier push y javier last-push" width="720">
+</p>
+
+> 🛡 `javier` es **inofensivo**: `push` y `last-push` son simulaciones, `css` escribe una **copia nueva** (`pagina.javier.html`) y nunca sobrescribe nada, y `blame` solo **lee** git. Javier nunca sería tan cuidadoso.
+
+Opciones: `--calm` se salta el derretimiento de colores y `NO_COLOR=1` quita todos los colores.
+
+## 🕵 `javier blame`: ¿cuánto Javier eres?
+
+Ejecútalo dentro de **cualquier** proyecto con git. Lee el historial real (solo lectura, no cambia nada) y calcula tu **nivel Javier**:
+
+```text
+$ javier blame
+🕵️  javier blame · tu-proyecto
+
+Analizando 8 commits...
+
+   62%  ████████████░░░░░░░░  😴 Mensajes vagos ("fix", "final"...) (5)
+   25%  █████░░░░░░░░░░░░░░░  🍻 Viernes desde las 17:00 (2)
+   25%  █████░░░░░░░░░░░░░░░  🌙 De 00:00 a 05:00 (2)
+   37%  ███████░░░░░░░░░░░░░  🏖️  Fines de semana (3)
+   12%  ██░░░░░░░░░░░░░░░░░░  ↩️  Reverts (1)
+
+🏆 Mensaje más repetido: "fix" ×3
+📦 Commit más grande: 8bda7b8 "fix" (31 archivos)
+
+Nivel Javier: 100%  ████████████████████
+💀 EL Javier. Escondan las claves de producción.
+```
+
+| Nivel | Veredicto |
+| --- | --- |
+| 0-14 % | 🧘 No eres un Javier. Tu equipo tiene suerte. |
+| 15-34 % | 🐣 Javier junior. Todo empieza con un "fix". |
+| 35-59 % | 🔥 Javier senior. Tu tech lead se sabe tu nombre. |
+| 60-100 % | 💀 EL Javier. Escondan las claves de producción. |
+
+¿Solo una persona? `javier blame "Javier"` filtra por autor. Comparte tu nota en el [Muro de los Javieres](#-tú-también-tienes-un-javier).
+
+---
+
+# 🎮 Y si te aburres, rómpelo tú
+
+<p align="center">
+  <img src="assets/javier-meltdown.gif" alt="El último push: la web se derrite en colores, ventanas de error y pantalla azul" width="720">
+</p>
+
+| | Qué | |
+| --- | --- | --- |
+| 💀 | **Demo:** rompe una web limpia con tres niveles, hasta El último push (con pantalla azul). Y espía el móvil de Javier: está viendo el fútbol. | [Abrir](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/) |
+| 🕹 | **Atrapa a Javier:** 30 segundos para pararle los push. Si le das a un test o se te escapa, la página se rompe; pilla 3 seguidos y se repara. Si producción llega al 100 % de daño, el aviso de fotosensibilidad sale justo cuando empiezan los efectos con destellos (puedes saltarlos), y si producción llega al 100 % de daño empieza el **fatality**: 3 segundos de caos absoluto. Reta a un amigo con tu puntuación. | [Jugar](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
+| 🏅 | **Certificado "Sobreviví a Javier":** no es para cualquiera. Haz **500 puntos o más** en Atrapa a Javier para ganártelo. En PNG, perfecto para LinkedIn. | 🔒 [Ganártelo](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
+| 🔥 | **Javieriza cualquier web:** arrastra el botón 🔥 Javierize de la portada a tus marcadores. | [Portada](https://jbalaguersalas.github.io/The-last-Push-ByJavier/#bookmarklet-title) |
+
+O en tu propia página: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jbalaguersalas/The-last-Push-ByJavier@main/javier.css">`
+
+> Nada de esto rompe nada de verdad: solo cambia **tu** pantalla. El último push avisa antes de empezar por fotosensibilidad.
 
 ---
 

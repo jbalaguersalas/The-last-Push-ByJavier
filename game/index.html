@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -27,61 +27,39 @@
     <script type="module" src="game.js"></script>
   </head>
   <body>
-    <nav class="site-nav" aria-label="Main" data-label-en="Main" data-label-es="Principal">
+    <nav class="site-nav" aria-label="Main / Principal">
       <a class="brand" href="../">💀 The-last-Push-ByJavier</a>
       <ul>
         <li><a href="../demo/">Demo</a></li>
-        <li>
-          <a href="../game/" aria-current="page"><span lang="en">Game</span><span lang="es">Juego</span></a>
-        </li>
+        <li><a href="../game/" aria-current="page">Game / Juego</a></li>
+        <li><a href="../certificate/">Certificate / Certificado</a></li>
         <li><a href="../meter/">Javierómetro</a></li>
-        <li>
-          <a href="../#support">💖 <span lang="en">Support</span><span lang="es">Apoyar</span></a>
-        </li>
+        <li><a href="../#support">❤️ Support / Apoyar</a></li>
       </ul>
-      <div class="lang-switch" role="group" aria-label="Language / Idioma">
-        <button type="button" data-set-lang="en" aria-pressed="true">EN</button
-        ><button type="button" data-set-lang="es" aria-pressed="false">ES</button>
-      </div>
     </nav>
     <main class="page">
       <header class="top">
         <div class="title-row">
-          <h1 class="page-title">🎮 <span lang="en">Catch Javier</span><span lang="es">Atrapa a Javier</span></h1>
+          <h1 class="page-title">🎮 Catch Javier <span class="en-es">Atrapa a Javier</span></h1>
           <button type="button" class="btn secondary sound-toggle" id="sound" aria-pressed="false">
-            <span class="sound-icon" aria-hidden="true">🔇</span> <span lang="en">Sound</span
-            ><span lang="es">Sonido</span>
+            <span class="sound-icon" aria-hidden="true">🔇</span> Sound / Sonido
           </button>
         </div>
         <p class="page-lead">
-          <span lang="en"
-            >Javier pops up on the production servers. Hit him before he pushes. Don't hit your teammates!</span
-          ><span lang="es"
-            >Javier aparece en los servidores de producción. Dale antes de que haga push. ¡No le des a tus
-            compañeros!</span
-          >
+          Javier pops up on the production servers. Hit him before he pushes. Don't hit your teammates!<br />
+          Javier aparece en los servidores de producción. Dale antes de que haga push. ¡No le des a tus compañeros!
         </p>
         <p class="challenge" id="challenge" hidden></p>
       </header>
 
-      <section class="hud" aria-label="Score" data-label-en="Score" data-label-es="Marcador">
-        <div>
-          <span class="label"><span lang="en">Points</span><span lang="es">Puntos</span></span
-          ><b id="score">0</b>
-        </div>
-        <div>
-          <span class="label"><span lang="en">Time</span><span lang="es">Tiempo</span></span
-          ><b id="time">30</b>
-        </div>
-        <div>
-          <span class="label"><span lang="en">Record</span><span lang="es">Récord</span></span
-          ><b id="record">0</b>
-        </div>
+      <p class="status" id="status" aria-live="polite"></p>
+
+      <section class="hud" aria-label="Score / Marcador">
+        <div><span class="label">Points / Puntos</span><b id="score">0</b></div>
+        <div><span class="label">Time / Tiempo</span><b id="time">30</b></div>
+        <div><span class="label">Record / Récord</span><b id="record">0</b></div>
         <div class="damage">
-          <span class="label"
-            ><span lang="en">Production damage</span><span lang="es">Daño en producción</span>:
-            <b id="damage">0%</b></span
-          >
+          <span class="label">Production damage / Daño en producción: <b id="damage">0%</b></span>
           <meter
             id="damage-bar"
             min="0"
@@ -90,54 +68,31 @@
             high="60"
             optimum="0"
             value="0"
-            aria-label="Production damage"
-            data-label-en="Production damage"
-            data-label-es="Daño en producción"
+            aria-label="Production damage / Daño en producción"
           ></meter>
-        </div>
-        <div class="page-status">
-          <span class="label"><span lang="en">Page</span><span lang="es">Página</span></span
-          ><b><span id="glitch">0</span>/7</b>
         </div>
       </section>
 
       <p class="combo" id="combo" aria-live="polite"></p>
 
       <div class="arena">
-        <section
-          class="board"
-          id="board"
-          aria-label="Production servers"
-          data-label-en="Production servers"
-          data-label-es="Servidores de producción"
-        ></section>
+        <section class="board" id="board" aria-label="Production servers / Servidores de producción"></section>
 
         <div class="overlay" id="overlay">
           <div class="result" id="result">
-            <h2><span lang="en">Ready?</span><span lang="es">¿Listo?</span></h2>
-            <p>
-              🤪 <b>JAVIER</b> <span lang="en">(any silly face) = hit him</span
-              ><span lang="es">(cualquier cara rara) = dale</span> · 🧪 <b>TEAM</b> = <span lang="en">don't</span
-              ><span lang="es">no</span>
-            </p>
-            <p>
-              <span lang="en">Mouse, touch or the numeric keypad 1-9.</span
-              ><span lang="es">Ratón, toque o el teclado numérico 1-9.</span>
-            </p>
+            <h2>Ready? / ¿Listo?</h2>
+            <p><b>JAVIER</b> = hit him / dale · <b>TEAM</b> = don't / no</p>
+            <p>Faces can lie, read the tag. / Las caras engañan, fíjate en la etiqueta.</p>
+            <p>Mouse, touch or the numeric keypad 1-9. / Ratón, toque o el teclado numérico 1-9.</p>
             <p class="glitch-warning">
-              <span lang="en"
-                >⚠️ Hit a test or let Javier escape and the page breaks. Catch 3 in a row and it repairs itself.</span
-              ><span lang="es"
-                >⚠️ Si le das a un test o se te escapa Javier, la página se rompe. Pilla 3 seguidos y se repara.</span
-              >
+              ⚠️ Hit a test and the page breaks. Do well and Javier takes revenge.<br />
+              Si le das a un test, la página se rompe. Si lo haces bien, Javier se venga.
             </p>
           </div>
           <div class="overlay-actions">
-            <button type="button" class="btn" id="start">
-              ▶️ <span lang="en">Start</span><span lang="es">Empezar</span>
-            </button>
+            <button type="button" class="btn" id="start">▶️ Start / Empezar</button>
             <button type="button" class="btn secondary" id="share" hidden>
-              📣 <span lang="en">Challenge a friend</span><span lang="es">Reta a un amigo</span>
+              📣 Challenge a friend / Reta a un amigo
             </button>
           </div>
           <p class="share-hint" id="share-hint" aria-live="polite"></p>
@@ -146,17 +101,36 @@
 
       <p class="visually-hidden" id="alert" aria-live="assertive"></p>
       <ul class="feed" id="feed" aria-live="polite">
-        <li>
-          💤 <span lang="en">Javier is offline… for now.</span
-          ><span lang="es">Javier está desconectado… por ahora.</span>
-        </li>
+        <li>💤 Javier is offline… for now. / Javier está desconectado… por ahora.</li>
       </ul>
+
+      <nav class="links" aria-label="More / Más">
+        <a class="btn secondary" href="../certificate/" id="cert-link">🏅 Get your certificate! / ¡Tu certificado!</a>
+      </nav>
     </main>
     <footer class="site-footer">
       © 2026 Shema · <a href="https://github.com/jbalaguersalas/The-last-Push-ByJavier">GitHub</a> ·
-      <a href="https://github.com/jbalaguersalas/The-last-Push-ByJavier/blob/main/LICENSE">MIT</a> ·
-      <span lang="en">Made with 💀 and <code>!important</code></span
-      ><span lang="es">Hecho con 💀 y <code>!important</code></span>
+      <a href="https://github.com/jbalaguersalas/The-last-Push-ByJavier/blob/main/LICENSE">MIT</a>
     </footer>
+
+    <!-- Photosensitivity warning before the fatality / Aviso antes del fatality -->
+    <dialog id="fatality-dialog" aria-labelledby="fatality-title">
+      <h2 id="fatality-title">⚠️ Photosensitivity warning / Aviso de fotosensibilidad</h2>
+      <p>
+        The next effect contains rapid flashing colours that may affect people with photosensitive epilepsy.
+        <br />
+        <span lang="es"
+          >El siguiente efecto contiene destellos rápidos que pueden afectar a personas con epilepsia
+          fotosensible.</span
+        >
+      </p>
+      <div class="dialog-actions">
+        <button class="btn secondary" id="fatality-skip">Skip / Saltar</button>
+        <button class="btn" id="fatality-confirm">✨ Watch the effects / Ver los efectos</button>
+      </div>
+    </dialog>
+
+    <!-- Fatality countdown banner / Cuenta atrás del fatality -->
+    <div class="fatality-countdown" id="fatality-countdown" hidden aria-live="assertive" aria-atomic="true"></div>
   </body>
 </html>

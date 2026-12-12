@@ -1,6 +1,6 @@
 // Javierómetro page: live samples, install snippets and the README badge maker.
 // Página del Javierómetro: ejemplos en directo, código para instalar y creador de insignias.
-import { GRADES, RULES, analyse, badgeSvg, gradeFor } from "./rules.js";
+import { GRADES, RULES, analyse, badgeSvg, gradeFor, splitBilingual } from "./rules.js";
 import { $, el } from "../shared/utils.js";
 import { initLang, t } from "../shared/lang.js";
 
@@ -76,7 +76,7 @@ function showReport(sampleId) {
               "li",
               {},
               el("b", {}, `${issue[document.documentElement.dataset.lang]} · ${issue.count}`),
-              el("small", {}, `“${issue.javier.split(" / ")[document.documentElement.dataset.lang === "es" ? 1 : 0]}”`),
+              el("small", {}, `"${t(splitBilingual(issue.javier))}"`),
             ),
           ),
         )
@@ -121,7 +121,8 @@ function renderRules() {
         {},
         el("td", {}, t(rule)),
         el("td", {}, `${Math.round((rule.weight / total) * 100)}%`),
-        el("td", {}, el("small", {}, `“${rule.javier}”`)),
+        el("td", {}, el("small", {}, `"${t(splitBilingual(rule.javier))}"`)),
+        el("td", {}, el("small", {}, t(rule.fix))),
       ),
     ),
   );

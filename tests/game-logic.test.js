@@ -1,30 +1,27 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
 import { test } from "node:test";
 import {
-  CAUGHT_FACE,
-  JAVIER_FACES,
-  nextFace,
   GAME_SECONDS,
   MAX_DAMAGE,
   MAX_GLITCH,
-  CERTIFICATE_POINTS,
-  earnsCertificate,
   catchJavier,
   challengeResult,
   createGame,
+  extraPopupChance,
   glitchLevel,
   hitResult,
   hitTeammate,
   holeForKey,
+  isCalm,
   javierEscaped,
-  missHit,
+  lookalikeChance,
   nextCharacter,
   parseChallenge,
   parseRecord,
   rank,
   shareText,
   showTime,
+  teammateChance,
   tick,
 } from "../game/game-logic.js";
 
@@ -75,11 +72,27 @@ test("characters and ranks / personajes y rangos", () => {
   assert.equal(rank({ ...createGame(), score: 10 }), "intern");
 });
 
+test("teammates get more common as time runs out / los compañeros salen más según pasa el tiempo", () => {
+  assert.equal(teammateChance(GAME_SECONDS), 0.2);
+  assert.equal(teammateChance(0), 0.4);
+  // Same roll, different moment: a teammate at the end, Javier at the start.
+  // Misma tirada, distinto momento: al final sale un compañero, al principio Javier.
+  assert.equal(nextCharacter(0.3, 0), "teammate");
+  assert.equal(nextCharacter(0.3, GAME_SECONDS), "javier");
+});
+
+test("lookalike teammates only in the second half / compañeros con cara de Javier solo en la segunda mitad", () => {
+  assert.equal(lookalikeChance(GAME_SECONDS), 0);
+  assert.equal(lookalikeChance(20), 0);
+  assert.equal(lookalikeChance(15), 0.5);
+  assert.equal(lookalikeChance(0), 0.5);
+});
+
 test("a double click on a caught Javier does nothing / un doble clic sobre un Javier pillado no hace nada", () => {
   assert.equal(hitResult("javier"), "catch");
   assert.equal(hitResult("teammate"), "penalty");
   assert.equal(hitResult("caught"), "ignore");
-  assert.equal(hitResult(null), "miss");
+  assert.equal(hitResult(null), "ignore");
 });
 
 test("keys follow the numeric keypad layout / las teclas siguen el teclado numérico", () => {
@@ -120,40 +133,33 @@ test("rank boundaries / límites de los rangos", () => {
   ]);
 });
 
-test("hitting a test breaks the page two levels / golpear un test rompe la página dos niveles", () => {
+test("hitting a test breaks the page one level / golpear un test rompe la página un nivel", () => {
   assert.equal(glitchLevel(createGame()), 0);
-  assert.equal(glitchLevel(hitTeammate(createGame())), 2);
+  assert.equal(glitchLevel(hitTeammate(createGame())), 1);
+  assert.equal(glitchLevel(repeat(hitTeammate, 3)), 3);
 });
 
-test("an escape breaks the page one level / una fuga rompe la página un nivel", () => {
-  assert.equal(glitchLevel(javierEscaped(createGame())), 1);
+test("catching Javier repairs the page by one level / pillar a Javier repara la página un nivel", () => {
+  const broken = repeat(hitTeammate, 3);
+  assert.equal(glitchLevel(broken), 3);
+  assert.equal(glitchLevel(catchJavier(broken)), 2);
+  assert.equal(glitchLevel(repeat(catchJavier, 100)), 0, "cannot repair below zero / no puede bajar de cero");
 });
 
-test("three and six catches repair the page / tres y seis capturas reparan la página", () => {
-  assert.equal(glitchLevel(repeat(catchJavier, 3, { ...createGame(), glitch: 4 })), 3);
-  assert.equal(glitchLevel(repeat(catchJavier, 6, { ...createGame(), glitch: 4 })), 2);
+test("the page never breaks beyond the max level / la página nunca pasa del nivel máximo", () => {
+  assert.equal(glitchLevel(repeat(hitTeammate, 100)), MAX_GLITCH);
 });
 
-test("a mistake breaks the catch streak / un fallo corta la racha", () => {
-  const game = hitTeammate(repeat(catchJavier, 2, { ...createGame(), glitch: 4 }));
-  assert.equal(game.combo, 0);
-  assert.equal(glitchLevel(repeat(catchJavier, 1, game)), 6);
+test("the worst break is remembered after repairs / la peor rotura se recuerda tras reparar", () => {
+  const game = catchJavier(repeat(hitTeammate, 4));
+  assert.equal(glitchLevel(game), 3);
+  assert.equal(game.maxBroken, 4);
 });
 
-test("the page stays between zero and MAX_GLITCH / la página queda entre cero y MAX_GLITCH", () => {
-  assert.equal(glitchLevel(repeat(hitTeammate, 10)), MAX_GLITCH);
-  assert.equal(glitchLevel(repeat(catchJavier, 9)), 0);
-});
-
-test("finished games cannot change page damage / las partidas acabadas no cambian el daño", () => {
-  const over = { ...createGame(), over: true, glitch: 4 };
-  for (const move of [catchJavier, hitTeammate, javierEscaped]) assert.deepEqual(move(over), over);
-});
-
-test("certificates require 500 points / el certificado requiere 500 puntos", () => {
-  assert.equal(earnsCertificate(CERTIFICATE_POINTS - 1), false);
-  assert.equal(earnsCertificate(CERTIFICATE_POINTS), true);
-  for (const score of ["500", null, NaN, Infinity, -1]) assert.equal(earnsCertificate(score), false);
+test("a broken page sends more extra popups / una página rota manda más avisos extra", () => {
+  assert.equal(extraPopupChance(0), 0.25);
+  assert.ok(extraPopupChance(MAX_GLITCH) > extraPopupChance(0));
+  assert.ok(extraPopupChance(MAX_GLITCH) < 1, "never a sure thing / nunca seguro");
 });
 
 test("share text includes the score and a challenge link / el texto incluye la nota y un enlace de reto", () => {
@@ -196,29 +202,9 @@ test("the saved record is read safely / el récord guardado se lee de forma segu
   for (const bad of [null, "", "abc", "-5", "1e99", "999999999", "<script>"]) assert.equal(parseRecord(bad), 0, bad);
 });
 
-test("Javier gets a random face, never the same twice / Javier sale con una cara al azar, nunca repetida", () => {
-  assert.equal(nextFace(-1, 0), 0);
-  assert.equal(nextFace(-1, 0.999), JAVIER_FACES.length - 1);
-  assert.equal(nextFace(0, 0), 1, "repeats move to the next face / si repite, pasa a la siguiente");
-  assert.equal(nextFace(JAVIER_FACES.length - 1, 0.999), 0, "and wraps around / y vuelve al principio");
-  for (let previous = 0; previous < JAVIER_FACES.length; previous++) {
-    for (const random of [0, 0.25, 0.5, 0.75, 0.999]) {
-      const face = nextFace(previous, random);
-      assert.ok(face >= 0 && face < JAVIER_FACES.length && face !== previous, `${previous} → ${face}`);
-    }
-  }
-});
-
-test("every face has an animated image and a plain emoji / cada cara tiene imagen animada y emoji", () => {
-  for (const face of [...JAVIER_FACES, CAUGHT_FACE]) {
-    assert.ok(face.text && face.text !== "🧪", face.name);
-    assert.ok(existsSync(new URL(`../assets/emoji/${face.name}.webp`, import.meta.url)), face.name);
-  }
-});
-
-test("hitting an empty hole breaks the streak and the page / golpear un hueco vacío rompe la racha y la página", () => {
-  const game = missHit(repeat(catchJavier, 2));
-  assert.equal(game.combo, 0);
-  assert.equal(glitchLevel(game), 1);
-  assert.equal(game.score, repeat(catchJavier, 2).score, "no points lost / no se pierden puntos");
+test("the fatality goes calm with reduced motion or a skipped warning / el fatality va tranquilo con movimiento reducido o aviso saltado", () => {
+  assert.equal(isCalm({ reducedMotion: false, skipped: false }), false);
+  assert.equal(isCalm({ reducedMotion: true, skipped: false }), true);
+  assert.equal(isCalm({ reducedMotion: false, skipped: true }), true);
+  assert.equal(isCalm({ reducedMotion: true, skipped: true }), true);
 });

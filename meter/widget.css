@@ -110,6 +110,25 @@ li b {
 li small {
   color: #aeb4c6;
 }
+.fix {
+  margin: 6px 0 0;
+  color: #f2f3f7;
+}
+/* Boxes over the page. They ignore the mouse so the page still works under them. */
+/* Recuadros sobre la página. No reciben el ratón, así la web sigue funcionando debajo. */
+.marks {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482999;
+  pointer-events: none;
+}
+.mark {
+  position: fixed;
+  border: 3px solid #ffd60a;
+  border-radius: 4px;
+  background: rgba(255, 214, 10, 0.15);
+  box-shadow: 0 0 0 1px #0b0d14;
+}
 .actions {
   display: flex;
   flex-wrap: wrap;
