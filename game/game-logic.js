@@ -30,6 +30,7 @@ export function createGame() {
     escaped: 0,
     testsHit: 0,
     brokenLevel: 0,
+    maxBroken: 0,
     timeLeft: GAME_SECONDS,
     over: false,
   };
@@ -39,12 +40,15 @@ export function createGame() {
 // Hitting a test breaks the page one level. Catching Javier repairs it one level.
 // Golpear un test rompe la página un nivel. Pillar a Javier la repara un nivel.
 
-export const MAX_GLITCH = 5;
+export const MAX_GLITCH = 11;
 
 /** How broken the page is, from 0 (clean) to MAX_GLITCH. / Cuánto se ha roto la página, de 0 a MAX_GLITCH. */
 export function glitchLevel(game) {
   return game.brokenLevel;
 }
+
+/** More broken page, more extra popups. / Página más rota, más avisos extra. */
+export const extraPopupChance = (brokenLevel) => 0.25 + brokenLevel * 0.05;
 
 /** How long Javier stays visible: shorter as time runs out. / Cuánto se ve a Javier: menos según pasa el tiempo. */
 export function showTime(timeLeft) {
@@ -103,11 +107,13 @@ export function javierEscaped(game) {
 /** The player hit a teammate by mistake. / El jugador ha golpeado a un compañero por error. */
 export function hitTeammate(game) {
   if (game.over) return game;
+  const brokenLevel = Math.min(MAX_GLITCH, game.brokenLevel + 1);
   return finish({
     ...game,
     combo: 0,
     testsHit: game.testsHit + 1,
-    brokenLevel: Math.min(MAX_GLITCH, game.brokenLevel + 1),
+    brokenLevel,
+    maxBroken: Math.max(game.maxBroken, brokenLevel),
     score: Math.max(0, game.score + POINTS_PER_TEAMMATE),
     damage: Math.min(MAX_DAMAGE, game.damage + DAMAGE_PER_TEAMMATE),
   });

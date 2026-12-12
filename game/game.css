@@ -13,6 +13,17 @@ html.down body {
   max-width: 780px;
 }
 
+/* Compact header so the board is visible without scrolling. / Cabecera compacta: el tablero se ve sin hacer scroll. */
+.page-title {
+  font-size: clamp(26px, 4.5vw, 36px);
+  text-shadow: 0 0 24px rgba(255, 214, 10, 0.25);
+}
+
+.page-lead {
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
 /* ----- HUD / Marcador ----- */
 
 .hud {
@@ -24,15 +35,34 @@ html.down body {
 .hud > div {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 10px 12px;
-  background: var(--surface);
+  gap: 2px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
   border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
   border-radius: var(--radius);
 }
 
+/* One colour per number: easy to find at a glance. / Un color por número: se encuentran de un vistazo. */
+.hud > div:nth-child(1) {
+  border-top-color: var(--accent);
+}
+
+.hud > div:nth-child(2) {
+  border-top-color: #5ac8fa;
+}
+
+.hud > div:nth-child(3) {
+  border-top-color: #bf5af2;
+}
+
+.hud > div.damage {
+  border-top-color: #ff5a4f;
+}
+
 .hud b {
-  font-size: 24px;
+  font-size: 30px;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
@@ -85,12 +115,28 @@ html.down body {
   background: linear-gradient(90deg, #ff8800, #ff3b30);
 }
 
-.combo {
-  height: 24px;
-  margin: 10px 0 6px;
-  color: #ffd60a;
+/* Production status line, above the scoreboard. / Línea de estado de producción, encima del marcador. */
+.status {
+  width: fit-content;
+  margin: 0 auto 12px;
+  padding: 4px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 14px;
   font-weight: 700;
   text-align: center;
+}
+
+.combo {
+  height: 28px;
+  margin: 10px 0 6px;
+  color: #ffd60a;
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 0 14px rgba(255, 214, 10, 0.6);
 }
 
 /* ----- Board / Tablero ----- */
@@ -99,36 +145,61 @@ html.down body {
   position: relative;
 }
 
+/* The board looks like a server room floor: a faint grid on a dark panel.
+   El tablero parece el suelo de una sala de servidores: una rejilla tenue sobre un panel oscuro. */
 .board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   padding: 14px;
-  background: #121522;
+  background:
+    linear-gradient(rgba(90, 200, 250, 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(90, 200, 250, 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+    #0f1220;
   border: 1px solid #2a3047;
-  border-radius: 16px;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
 }
 
 .board.flash-bad {
   animation: flash-bad 0.4s;
 }
 
+/* Each hole is a server unit with a status LED (bottom left). / Cada hueco es un servidor con un LED de estado (abajo a la izquierda). */
 .hole {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  aspect-ratio: 1 / 0.8;
+  aspect-ratio: 1 / 0.75;
   padding: 8px;
   overflow: hidden;
-  background: linear-gradient(#1b2033, #0f1220);
+  background: radial-gradient(circle at 50% 100%, #262d47, transparent 70%), linear-gradient(#1b2033, #0f1220);
   border: 2px solid #2a3047;
   border-radius: 14px;
   color: inherit;
   font: inherit;
   cursor: pointer;
   touch-action: manipulation;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.hole::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3a4160;
+}
+
+.hole:not(:disabled):hover {
+  border-color: #5a6590;
 }
 
 .hole:disabled {
@@ -213,9 +284,21 @@ html.down body {
   opacity: 1;
 }
 
+.hole.up .who {
+  animation: pop-in 0.22s ease-out;
+}
+
 .hole.javier {
   border-color: #ff3b30;
-  box-shadow: 0 0 18px rgba(255, 59, 48, 0.35) inset;
+  background: radial-gradient(circle at 50% 100%, #5a1612, transparent 75%), linear-gradient(#2a1316, #140a0d);
+  box-shadow:
+    0 0 18px rgba(255, 59, 48, 0.35) inset,
+    0 0 20px rgba(255, 59, 48, 0.3);
+}
+
+.hole.javier::after {
+  background: #ff3b30;
+  box-shadow: 0 0 8px #ff3b30;
 }
 
 .hole.javier .bubble {
@@ -228,6 +311,11 @@ html.down body {
   border-style: dashed;
 }
 
+.hole.teammate::after {
+  background: #34c759;
+  box-shadow: 0 0 8px #34c759;
+}
+
 .hole.teammate .bubble {
   background: #1f6f3a;
   color: #e9ffe9;
@@ -235,6 +323,12 @@ html.down body {
 
 .hole.caught {
   border-color: #ffd60a;
+  box-shadow: 0 0 22px rgba(255, 214, 10, 0.45);
+}
+
+.hole.caught::after {
+  background: #ffd60a;
+  box-shadow: 0 0 8px #ffd60a;
 }
 
 .hole.caught .who {
@@ -257,8 +351,8 @@ html.down body {
   justify-content: center;
   gap: 16px;
   padding: 20px;
-  background: rgba(8, 10, 16, 0.88);
-  border-radius: 16px;
+  background: radial-gradient(circle at 50% 40%, rgba(40, 30, 60, 0.9), rgba(8, 10, 16, 0.95));
+  border-radius: 18px;
   text-align: center;
 }
 
@@ -267,17 +361,26 @@ html.down body {
 }
 
 .result h2 {
-  margin: 0 0 8px;
-  font-size: 24px;
+  margin: 0 0 10px;
+  font-size: clamp(26px, 6vw, 36px);
+  text-shadow: 0 0 20px rgba(255, 214, 10, 0.35);
 }
 
 .result p {
   margin: 6px 0;
   color: #c9cdda;
+  font-size: 14px;
+}
+
+.result .glitch-warning {
+  color: #ffb347;
 }
 
 #start {
-  font-size: 16px;
+  padding: 14px 32px;
+  font-size: 18px;
+  box-shadow: 0 0 24px rgba(255, 214, 10, 0.4);
+  animation: start-pulse 1.6s ease-in-out infinite;
 }
 
 #start:focus-visible {
@@ -300,6 +403,21 @@ html.down body {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 16px;
+}
+
+@keyframes pop-in {
+  from {
+    transform: translateY(40%) scale(0.7);
+  }
+  60% {
+    transform: translateY(-6%) scale(1.12);
+  }
+}
+
+@keyframes start-pulse {
+  50% {
+    box-shadow: 0 0 40px rgba(255, 214, 10, 0.7);
+  }
 }
 
 @keyframes flash-bad {
@@ -336,7 +454,9 @@ html.down body {
     transition: none;
   }
 
-  .board.flash-bad {
+  .board.flash-bad,
+  .hole.up .who,
+  #start {
     animation: none;
   }
 }
@@ -405,76 +525,76 @@ html[data-glitch] .challenge {
 }
 
 /* 2 · Things tilt and jump / Las cosas se tuercen y saltan */
-html[data-glitch="2"] .page-title,
-html[data-glitch="3"] .page-title,
-html[data-glitch="4"] .page-title,
-html[data-glitch="5"] .page-title {
+html[data-glitch~="2"] .page-title,
+html[data-glitch~="3"] .page-title,
+html[data-glitch~="4"] .page-title,
+html[data-glitch~="5"] .page-title {
   transform: rotate(-3.5deg) skewX(-4deg);
   display: inline-block;
 }
-html[data-glitch="2"] .hud > div:nth-child(odd),
-html[data-glitch="3"] .hud > div:nth-child(odd),
-html[data-glitch="4"] .hud > div:nth-child(odd),
-html[data-glitch="5"] .hud > div:nth-child(odd) {
+html[data-glitch~="2"] .hud > div:nth-child(odd),
+html[data-glitch~="3"] .hud > div:nth-child(odd),
+html[data-glitch~="4"] .hud > div:nth-child(odd),
+html[data-glitch~="5"] .hud > div:nth-child(odd) {
   transform: rotate(2deg) translateY(4px);
 }
-html[data-glitch="2"] .hud > div:nth-child(even),
-html[data-glitch="3"] .hud > div:nth-child(even),
-html[data-glitch="4"] .hud > div:nth-child(even),
-html[data-glitch="5"] .hud > div:nth-child(even) {
+html[data-glitch~="2"] .hud > div:nth-child(even),
+html[data-glitch~="3"] .hud > div:nth-child(even),
+html[data-glitch~="4"] .hud > div:nth-child(even),
+html[data-glitch~="5"] .hud > div:nth-child(even) {
   transform: rotate(-2deg) translateY(-4px);
 }
-html[data-glitch="2"] .site-nav,
-html[data-glitch="3"] .site-nav,
-html[data-glitch="4"] .site-nav,
-html[data-glitch="5"] .site-nav {
+html[data-glitch~="2"] .site-nav,
+html[data-glitch~="3"] .site-nav,
+html[data-glitch~="4"] .site-nav,
+html[data-glitch~="5"] .site-nav {
   letter-spacing: 0.3em;
   word-spacing: 1em;
 }
 
 /* 3 · Psychedelic colours / Colores psicodélicos */
-html[data-glitch="3"] body,
-html[data-glitch="4"] body,
-html[data-glitch="5"] body {
+html[data-glitch~="3"] body,
+html[data-glitch~="4"] body,
+html[data-glitch~="5"] body {
   --bg-glow: #3b0b4f;
   --accent: #ff4fd8;
 }
-html[data-glitch="3"] .page-title,
-html[data-glitch="4"] .page-title,
-html[data-glitch="5"] .page-title {
+html[data-glitch~="3"] .page-title,
+html[data-glitch~="4"] .page-title,
+html[data-glitch~="5"] .page-title {
   color: #ffef5c;
   text-shadow:
     4px 4px 0 #ff00aa,
     -4px -3px 0 #00e5ff,
     8px 0 0 #ff0000;
 }
-html[data-glitch="3"] .hud,
-html[data-glitch="4"] .hud,
-html[data-glitch="5"] .hud {
+html[data-glitch~="3"] .hud,
+html[data-glitch~="4"] .hud,
+html[data-glitch~="5"] .hud {
   filter: hue-rotate(90deg) saturate(2);
 }
-html[data-glitch="3"] .feed,
-html[data-glitch="4"] .feed,
-html[data-glitch="5"] .feed {
+html[data-glitch~="3"] .feed,
+html[data-glitch~="4"] .feed,
+html[data-glitch~="5"] .feed {
   color: #ff4fd8;
   font-size: 15px;
 }
 
 /* 4 · Header shakes, nav flips, scoreboard mirrors / Sacudidas, nav al revés, marcador espejo */
-html[data-glitch="4"] .top,
-html[data-glitch="5"] .top {
+html[data-glitch~="4"] .top,
+html[data-glitch~="5"] .top {
   animation: glitch-shake 0.25s steps(3) infinite;
 }
-html[data-glitch="4"] .hud > div:nth-child(2),
-html[data-glitch="5"] .hud > div:nth-child(2) {
+html[data-glitch~="4"] .hud > div:nth-child(2),
+html[data-glitch~="5"] .hud > div:nth-child(2) {
   transform: scaleX(-1);
 }
-html[data-glitch="4"] .site-nav,
-html[data-glitch="5"] .site-nav {
+html[data-glitch~="4"] .site-nav,
+html[data-glitch~="5"] .site-nav {
   transform: rotate(180deg);
 }
-html[data-glitch="4"] body,
-html[data-glitch="5"] body {
+html[data-glitch~="4"] body,
+html[data-glitch~="5"] body {
   animation: glitch-shift 0.6s steps(2) infinite;
 }
 @keyframes glitch-shift {
@@ -485,30 +605,30 @@ html[data-glitch="5"] body {
 }
 
 /* 5 · Full Javier: total chaos, stripes, spinning, banner / Javier total: caos absoluto */
-html[data-glitch="5"] body {
+html[data-glitch~="5"] body {
   background:
     repeating-linear-gradient(45deg, rgba(255, 255, 0, 0.15) 0 24px, rgba(255, 0, 255, 0.15) 24px 48px),
     radial-gradient(circle at 50% 0, var(--bg-glow), var(--bg) 900px) no-repeat var(--bg);
   animation: glitch-shift 0.3s steps(2) infinite;
 }
-html[data-glitch="5"] .page-title {
+html[data-glitch~="5"] .page-title {
   animation:
     glitch-hue 1s linear infinite,
     glitch-shake 0.4s steps(2) infinite;
 }
-html[data-glitch="5"] .hud {
+html[data-glitch~="5"] .hud {
   filter: hue-rotate(90deg) saturate(3) contrast(1.5);
   animation: glitch-shake 0.5s steps(2) infinite;
 }
-html[data-glitch="5"] .site-nav {
+html[data-glitch~="5"] .site-nav {
   transform: rotate(180deg) scaleX(-1);
   background: #ff00ff;
   color: #00ff00;
 }
-html[data-glitch="5"] body {
+html[data-glitch~="5"] body {
   padding-bottom: 48px;
 }
-html[data-glitch="5"] body::after {
+html[data-glitch~="5"] body::after {
   content: "🔥 git push --force by Javier · !important everywhere · it works on my machine · Comic Sans is best 🔥";
   position: fixed;
   left: 0;
@@ -523,6 +643,240 @@ html[data-glitch="5"] body::after {
     cursive;
   text-align: center;
   animation: glitch-shift 0.4s steps(1) infinite;
+}
+
+/* 6 · Broken: colour shadows and spaced labels / Roto: sombras de color y etiquetas separadas */
+html[data-glitch~="6"] .hud > div {
+  box-shadow:
+    3px 0 0 #ff00aa,
+    -3px 0 0 #00e5ff;
+}
+html[data-glitch~="6"] .label {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* 7 · Interference: scanlines over the page (they never block clicks) / Interferencias: líneas de TV (no bloquean clics) */
+html[data-glitch~="7"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.08;
+  background: repeating-linear-gradient(0deg, #000 0 2px, transparent 2px 4px);
+}
+html[data-glitch~="7"] .feed {
+  animation: glitch-shake 0.3s steps(2) infinite;
+}
+
+/* 8 · Full Javier: the numbers flicker too / Javier total: hasta los números parpadean */
+html[data-glitch~="8"] .hud b {
+  animation: glitch-hue 2s linear infinite;
+}
+html[data-glitch~="8"] .combo {
+  animation: glitch-shake 0.4s steps(2) infinite;
+}
+
+/* 9 · Hacked: green terminal, monospace everywhere / Hackeado: terminal verde, todo en monoespaciado */
+html[data-glitch~="9"] body {
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 255, 65, 0.07) 0 1px, transparent 1px 3px),
+    radial-gradient(circle at 50% 0, #003b12, #000 900px) no-repeat #000;
+  animation: none;
+}
+html[data-glitch~="9"] .page-title,
+html[data-glitch~="9"] .page-lead,
+html[data-glitch~="9"] .label,
+html[data-glitch~="9"] .feed,
+html[data-glitch~="9"] .hud b,
+html[data-glitch~="9"] .combo,
+html[data-glitch~="9"] .status,
+html[data-glitch~="9"] .site-nav,
+html[data-glitch~="9"] .challenge {
+  font-family: "Courier New", Consolas, monospace;
+  color: #00ff41;
+  text-shadow: 0 0 8px #00ff41;
+}
+html[data-glitch~="9"] .site-nav {
+  background: #001a07;
+  transform: none;
+}
+html[data-glitch~="9"] .hud {
+  filter: none;
+  animation: none;
+}
+html[data-glitch~="9"] .hud > div {
+  border-color: #00ff41;
+  box-shadow: 0 0 10px #00ff41;
+  background: #000;
+}
+html[data-glitch~="9"] body::after {
+  content: "root@prod:~# rm -rf / --no-preserve-root  ·  ACCESS GRANTED  ·  JAVIER OWNS YOUR PROD  ·  sudo make me a sandwich";
+  background: #000;
+  color: #00ff41;
+  font:
+    700 14px/1.4 "Courier New",
+    monospace;
+  text-shadow: 0 0 8px #00ff41;
+}
+
+/* 10 · Rain of code and RGB split / Lluvia de código y colores separados */
+html[data-glitch~="10"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 14px, rgba(0, 255, 65, 0.55) 14px 16px, transparent 16px 31px),
+    repeating-linear-gradient(0deg, #000 0 6px, transparent 6px 22px);
+  background-blend-mode: multiply;
+  animation: code-rain 1.2s linear infinite;
+}
+html[data-glitch~="10"] .page-title,
+html[data-glitch~="10"] .status {
+  text-shadow:
+    3px 0 0 #ff0040,
+    -3px 0 0 #00e5ff,
+    0 0 12px #00ff41;
+}
+/* Small shadow on the numbers so they stay readable. / Sombra pequeña en los números para que se lean. */
+html[data-glitch~="10"] .hud b {
+  text-shadow:
+    1px 0 0 #ff0040,
+    -1px 0 0 #00e5ff;
+}
+html[data-glitch~="10"] .page-title,
+html[data-glitch~="10"] .page-lead,
+html[data-glitch~="10"] .hud {
+  animation: glitch-tear 0.9s steps(1) infinite;
+}
+html[data-glitch~="10"] .site-nav {
+  animation: glitch-tear 1.3s steps(1) infinite;
+}
+
+/* 11 · Total hack: HACKED watermark, fake terminal, blinking cursor / Hackeo total */
+html[data-glitch~="11"] body {
+  cursor: crosshair;
+}
+html[data-glitch~="11"] .status::after {
+  content: " █";
+  animation: cursor-blink 0.7s steps(1) infinite;
+}
+html[data-glitch~="11"] .page-title::after {
+  content: " [HACKED]";
+  font-size: 0.35em;
+  color: #ff0040;
+  text-shadow: 0 0 10px #ff0040;
+  animation: cursor-blink 1s steps(1) infinite;
+}
+html[data-glitch~="11"]::after {
+  content: "> connecting to prod...\A> bypassing tests... OK\A> deleting CI... OK\A> git push --force origin main\A> 0 reviewers found\A> ACCESS GRANTED\A> pwned by Javier_";
+  position: fixed;
+  right: 12px;
+  top: 90px;
+  z-index: 2;
+  pointer-events: none;
+  white-space: pre;
+  padding: 8px 12px;
+  border: 1px solid #00ff41;
+  background: rgba(0, 0, 0, 0.75);
+  color: #00ff41;
+  font:
+    12px/1.5 "Courier New",
+    monospace;
+  opacity: 0.8;
+}
+@media (max-width: 1000px) {
+  html[data-glitch~="11"]::after {
+    display: none; /* too small to fit without covering the board / no cabe sin tapar el tablero */
+  }
+}
+
+/* Board effects: they only paint on top and never catch clicks or hide text.
+   Efectos del tablero: solo pintan encima, nunca capturan clics ni tapan el texto. */
+
+/* 6 · Server LEDs flicker, faster as the page breaks more / Los LED parpadean, más rápido cuanto más roto */
+html[data-glitch~="6"] .hole::after {
+  animation: led-flicker 1.2s steps(1) infinite;
+}
+html[data-glitch~="9"] .hole::after {
+  animation: led-flicker 0.5s steps(1) infinite;
+}
+html[data-glitch~="11"] .hole::after {
+  animation: led-flicker 0.2s steps(1) infinite;
+}
+
+/* 8 · Cracked glass over the board / Cristal agrietado sobre el tablero */
+html[data-glitch~="8"] .board {
+  position: relative;
+}
+html[data-glitch~="8"] .board::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.35;
+  background:
+    linear-gradient(118deg, transparent 49.7%, #fff 50%, transparent 50.3%),
+    linear-gradient(32deg, transparent 39.8%, #fff 40%, transparent 40.2%),
+    linear-gradient(76deg, transparent 69.8%, #fff 70%, transparent 70.2%);
+}
+
+/* 10 · A green scan bar sweeps down the board / Una barra verde de escaneo baja por el tablero */
+html[data-glitch~="10"] .board::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 40px;
+  pointer-events: none;
+  background: linear-gradient(transparent, rgba(0, 255, 65, 0.25), transparent);
+  animation: scan-bar 2.4s linear infinite;
+}
+
+/* 11 · Red alarm frame around the whole board / Marco rojo de alarma alrededor del tablero */
+html[data-glitch~="11"] .arena::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  border: 2px solid #ff0040;
+  border-radius: 24px;
+  box-shadow: 0 0 18px #ff0040;
+  animation: alarm-blink 0.6s steps(1) infinite;
+}
+
+/* Skipped warning: the flashing stops, the effects stay still. / Aviso saltado: los destellos se paran, los efectos se quedan quietos. */
+html[data-calm] .hole::after,
+html[data-calm] .board::before,
+html[data-calm] .arena::before {
+  animation: none;
+}
+
+@keyframes led-flicker {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes scan-bar {
+  from {
+    transform: translateY(-40px);
+  }
+  to {
+    transform: translateY(calc(100% + 40px));
+  }
+}
+
+@keyframes alarm-blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 /* The board is NEVER broken: Javier needs you to keep playing.
@@ -554,11 +908,56 @@ html[data-glitch] .overlay * {
   }
 }
 
+/* The screen "tears": a block jumps sideways for an instant. / La pantalla se "parte": un bloque salta de lado. */
+@keyframes glitch-tear {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  8% {
+    translate: -12px 0;
+    skew: 8deg;
+  }
+  12% {
+    translate: 14px 0;
+  }
+  16% {
+    translate: 0 0;
+  }
+  60% {
+    translate: 6px -2px;
+    skew: -5deg;
+  }
+  64% {
+    translate: 0 0;
+  }
+}
+
+@keyframes code-rain {
+  to {
+    background-position:
+      0 0,
+      0 44px;
+  }
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html[data-glitch] .top,
-  html[data-glitch] .page-title,
-  html[data-glitch] body {
-    animation: none;
+  html[data-glitch],
+  html[data-glitch]::before,
+  html[data-glitch]::after,
+  html[data-glitch] * {
+    animation: none !important;
+  }
+  html[data-glitch] .hole::after,
+  html[data-glitch] .board::before,
+  html[data-glitch] .arena::before {
+    animation: none !important;
   }
 }
 

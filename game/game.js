@@ -7,6 +7,7 @@ import {
   catchJavier,
   challengeResult,
   createGame,
+  extraPopupChance,
   glitchLevel,
   hitResult,
   hitTeammate,
@@ -26,7 +27,13 @@ import { $, createScheduler, el, pick, safeStorage } from "../shared/utils.js";
 const RECORD_KEY = "jv-catch-record";
 const CERT_MIN_SCORE = 500;
 const CERT_KEY = "jv-cert-score";
-const FATALITY_DURATION_MS = 20_000;
+// Short burst of chaos, then the results. / Estallido corto de caos y después los resultados.
+const FATALITY_DURATION_MS = 3_000;
+// Level where the LEDs start to flicker: the first flashing effect of a game.
+// Nivel en que los LED empiezan a parpadear: el primer efecto con destellos de la partida.
+const FLASH_LEVEL = 6;
+const WATCH_EFFECTS = "✨ Watch the effects / Ver los efectos";
+const WATCH_FATALITY = "💀 Watch the fatality / Ver el fatality";
 const CAUGHT_VISIBLE_MS = 250;
 const FEED_LINES = 4;
 
@@ -44,13 +51,15 @@ const CHARACTERS = {
       "Friday deploy 🚀",
       "rm -rf tests/",
       "works on my machine",
+      "it's just a typo 🙈",
+      "I didn't touch prod 🫣",
     ],
   },
   teammate: {
     face: "🧪",
     tag: "TEAM",
     label: "teammate / compañero",
-    lines: ["Writing tests ✅", "Code review 👀", "Fixing Javier's bug", "Reading the docs 📚"],
+    lines: ["Writing tests ✅", "Code review 👀", "Fixing Javier's bug", "Reading the docs 📚", "Asking for review 🙏"],
   },
 };
 const CAUGHT_LINES = [
@@ -58,6 +67,7 @@ const CAUGHT_LINES = [
   "Blocked! / ¡Bloqueado!",
   "PR rejected / PR rechazada",
   "Not today / Hoy no",
+  "Force push denied / Force push denegado",
 ];
 
 const RANKS = {
@@ -87,6 +97,7 @@ const ui = {
   damage: $("#damage"),
   damageBar: $("#damage-bar"),
   combo: $("#combo"),
+  status: $("#status"),
   record: $("#record"),
   start: $("#start"),
   overlay: $("#overlay"),
@@ -100,14 +111,37 @@ const ui = {
   fatalityCountdown: $("#fatality-countdown"),
 };
 
-// What Javier says each time the page breaks a bit more (level 1 to 5).
-// Lo que dice Javier cada vez que la página se rompe un poco más (nivel 1 a 5).
+// What Javier says each time the page breaks a bit more (level 1 to 8).
+// Lo que dice Javier cada vez que la página se rompe un poco más (nivel 1 a 8).
 const GLITCH_MESSAGES = [
   "🔤 Javier: “Comic Sans is more readable.” / “La Comic Sans se lee mejor.”",
   "🙃 Javier: “It's not crooked, it's dynamic.” / “No está torcido, es dinámico.”",
   "🌈 Javier: “I've improved the colours.” / “He mejorado los colores.”",
   "📳 Javier: “It's a responsive animation.” / “Es una animación responsive.”",
   "💀 Javier: “Tests are optional. I've deleted them.” / “Los tests son opcionales. Los he borrado.”",
+  "🌊 Javier: “Deleting the CSS is a refactor.” / “Borrar el CSS es un refactor.”",
+  "📺 Javier: “The noise is a feature.” / “El ruido es una función.”",
+  "👑 Javier: “Production is my test environment.” / “Producción es mi entorno de pruebas.”",
+  "🧑‍💻 Javier: “I'm in. Don't worry, I'm a professional.” / “Estoy dentro. Tranquilo, soy profesional.”",
+  "🌧️ Javier: “It's not a bug, it's the Matrix.” / “No es un bug, es la Matrix.”",
+  "☠️ Javier: “I've hacked myself. Again.” / “Me he hackeado a mí mismo. Otra vez.”",
+];
+
+// Name of each level, shown on screen. Index = level (0 = clean).
+// Nombre de cada nivel, en pantalla. Índice = nivel (0 = limpio).
+const GLITCH_NAMES = [
+  "🟢 Stable / Estable",
+  "🟡 Odd / Raro",
+  "🟠 Crooked / Torcido",
+  "🟣 Psychedelic / Psicodélico",
+  "🔴 Shaking / Temblando",
+  "🌀 Broken / Roto",
+  "🌊 Melting / Derritiéndose",
+  "📺 Interference / Interferencias",
+  "💀 Full Javier / Javier total",
+  "🧑‍💻 Hacked / Hackeado",
+  "🌧️ Matrix / Matrix",
+  "☠️ Total hack / Hackeo total",
 ];
 
 // What we say when Javier is caught and the page gets repaired (one message per level repaired).
@@ -245,13 +279,16 @@ function flash() {
 }
 
 let shownGlitch = 0;
+// True once the photosensitivity warning has shown for this game. / True si el aviso ya salió en esta partida.
+let warnedFlash = false;
 
 /** Breaks the page a bit more when the level goes up. / Rompe un poco más la página al subir de nivel. */
 function renderGlitch() {
   const level = glitchLevel(game);
   if (level === shownGlitch) return;
+  // Lists every level reached ("1 2 3") so the CSS effects add up. / Lista los niveles alcanzados para que los efectos se sumen.
   if (level === 0) document.documentElement.removeAttribute("data-glitch");
-  else document.documentElement.dataset.glitch = String(level);
+  else document.documentElement.dataset.glitch = Array.from({ length: level }, (_, i) => i + 1).join(" ");
   if (level > shownGlitch) {
     say(GLITCH_MESSAGES[level - 1]);
     sound.play("glitch");
@@ -265,6 +302,7 @@ function renderGlitch() {
 
 function render() {
   renderGlitch();
+  ui.status.textContent = `Production / Producción: ${GLITCH_NAMES[glitchLevel(game)]}`;
   ui.score.textContent = game.score;
   ui.time.textContent = game.timeLeft;
   ui.damage.textContent = `${game.damage}%`;
@@ -277,21 +315,31 @@ function apply(next) {
   game = next;
   render();
   if (game.over) end();
+  else if (!warnedFlash && glitchLevel(game) >= FLASH_LEVEL) showFlashWarning();
 }
 
 // ----- Game loop / Bucle de juego -----
+
+function startClock() {
+  timers.every(1000, () => {
+    apply(tick(game));
+    if (!game.over && game.timeLeft <= 5) sound.play("tick");
+  });
+  scheduleSpawn();
+}
 
 function scheduleSpawn() {
   // Faster as time runs out / Más rápido según pasa el tiempo
   const delay = Math.max(320, 900 - (GAME_SECONDS - game.timeLeft) * 18);
   timers.after(delay, () => {
     popUp();
-    if (!game.over && Math.random() < 0.25) popUp();
+    // A broken page sends more extra Javiers. / Una página rota manda más Javieres extra.
+    if (!game.over && Math.random() < extraPopupChance(glitchLevel(game))) popUp();
     if (!game.over) scheduleSpawn();
   });
 }
 
-// ----- Fatality: the page goes down for 20 seconds / Fatality: la página cae 20 segundos -----
+// ----- Fatality: the page goes down for 3 seconds / Fatality: la página cae 3 segundos -----
 
 function spawnFatalityPopup() {
   const popup = el(
@@ -319,7 +367,7 @@ function stopFatality() {
   document.querySelectorAll(".fatality-popup").forEach((node) => node.remove());
 }
 
-/** Runs the chaos for 20 seconds, then calls onDone. / Ejecuta el caos 20 segundos y luego llama a onDone. */
+/** Runs the chaos for a few seconds, then calls onDone. / Ejecuta el caos unos segundos y luego llama a onDone. */
 function startFatality(onDone) {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.setAttribute("data-fatality", "1");
@@ -342,16 +390,20 @@ function startFatality(onDone) {
   });
 }
 
-/** Photosensitivity warning first; then the fatality (or straight to the end if skipped). */
-function showFatalityWarning(callback) {
+/**
+ * Photosensitivity warning. "Watch" runs onWatch, "Skip" runs onSkip.
+ * Aviso de fotosensibilidad. "Ver" ejecuta whenWatch y "Saltar" ejecuta whenSkip.
+ */
+function askPhotosensitivity(watchLabel, whenWatch, whenSkip) {
   const dialog = ui.fatalityDialog;
   const confirm = document.getElementById("fatality-confirm");
   const skip = document.getElementById("fatality-skip");
   let answered = false;
+  confirm.textContent = watchLabel;
 
   function cleanup() {
     confirm.removeEventListener("click", onConfirm);
-    skip.removeEventListener("click", onSkip);
+    skip.removeEventListener("click", onSkipClick);
     dialog.removeEventListener("close", onClose);
   }
 
@@ -359,15 +411,15 @@ function showFatalityWarning(callback) {
     answered = true;
     cleanup();
     dialog.close();
-    if (watch) startFatality(callback);
-    else callback();
+    if (watch) whenWatch();
+    else whenSkip();
   }
 
   function onConfirm() {
     answer(true);
   }
 
-  function onSkip() {
+  function onSkipClick() {
     answer(false);
   }
 
@@ -378,10 +430,40 @@ function showFatalityWarning(callback) {
   }
 
   confirm.addEventListener("click", onConfirm);
-  skip.addEventListener("click", onSkip);
+  skip.addEventListener("click", onSkipClick);
   dialog.addEventListener("close", onClose);
   dialog.showModal();
   skip.focus();
+}
+
+/** Stops the clock and locks the servers while the warning is open. / Para el reloj y bloquea los servidores mientras sale el aviso. */
+function pauseGame() {
+  timers.clear();
+  for (const hole of holes) {
+    hide(hole);
+    hole.button.disabled = true;
+  }
+}
+
+function resumeGame() {
+  for (const hole of holes) hole.button.disabled = false;
+  startClock();
+}
+
+/** First flashing effect of the game: warn, pause, then carry on. / Primer efecto con destellos: avisa, pausa y sigue. */
+function showFlashWarning() {
+  warnedFlash = true;
+  pauseGame();
+  askPhotosensitivity(WATCH_EFFECTS, resumeGame, () => {
+    // Skip: no flashing effects for the rest of the game. / Saltar: sin efectos con destellos el resto de la partida.
+    document.documentElement.dataset.calm = "";
+    resumeGame();
+  });
+}
+
+/** Fatality: warning, then the chaos (or straight to the results if skipped). / Fatality: aviso y luego el caos (o directo a resultados). */
+function showFatalityWarning(callback) {
+  askPhotosensitivity(WATCH_FATALITY, () => startFatality(callback), callback);
 }
 
 function start() {
@@ -393,8 +475,10 @@ function start() {
   ui.overlay.querySelector(".cert-btn")?.remove();
   game = createGame();
   shownGlitch = 0;
+  warnedFlash = false;
   document.documentElement.classList.remove("down");
   document.documentElement.removeAttribute("data-glitch");
+  document.documentElement.removeAttribute("data-calm");
   ui.feed.replaceChildren();
   ui.overlay.hidden = true;
   for (const hole of holes) {
@@ -405,11 +489,7 @@ function start() {
   say("🚨 Javier is online. Stop his pushes! / Javier está conectado. ¡Para sus push!");
   holes[4].button.focus();
   sound.play("start");
-  timers.every(1000, () => {
-    apply(tick(game));
-    if (!game.over && game.timeLeft <= 5) sound.play("tick");
-  });
-  scheduleSpawn();
+  startClock();
 }
 
 function end() {
@@ -452,6 +532,7 @@ function showGameOver() {
     el("h2", {}, title),
     el("p", {}, text),
     el("p", {}, stats),
+    el("p", {}, `🧨 Worst break / Peor rotura: ${GLITCH_NAMES[game.maxBroken]}`),
     isRecord && el("p", {}, "⭐ New record! / ¡Nuevo récord!"),
     certUnlocked &&
       el(

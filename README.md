@@ -513,7 +513,7 @@ Only one person? `javier blame "Javier"` filters by author. Share your score in 
 | | What | |
 | --- | --- | --- |
 | 💀 | **Demo:** break a clean website with three levels, up to The Last Push (blue screen included). And spy on Javier's phone: he's watching football. | [Open](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/) |
-| 🕹 | **Catch Javier:** 30 seconds to stop his pushes. Hit a test or let him escape and the page breaks; catch 3 in a row and it repairs itself. If production reaches 100% damage, the **fatality** starts: 20 seconds of pure chaos (with a photosensitivity warning first). Challenge a friend with your score. | [Play](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
+| 🕹 | **Catch Javier:** 30 seconds to stop his pushes. Hit a test or let him escape and the page breaks; catch 3 in a row and it repairs itself. If production reaches 100% damage, the photosensitivity warning shows when the flashing effects start (you can skip them), and the **fatality** starts at 100% damage: 3 seconds of pure chaos. Challenge a friend with your score. | [Play](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
 | 🏅 | **"I survived Javier" certificate:** not for everyone. Score **500+** in Catch Javier to earn it. As a PNG, perfect for LinkedIn. | 🔒 [Earn it](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
 | 🔥 | **Javierize any website:** drag the 🔥 Javierize button from the home page to your bookmarks. | [Home](https://jbalaguersalas.github.io/The-last-Push-ByJavier/#bookmarklet-title) |
 
