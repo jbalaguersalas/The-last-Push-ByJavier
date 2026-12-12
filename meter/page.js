@@ -113,6 +113,7 @@ function renderRules() {
         el("td", {}, el("b", {}, rule.en), el("br"), el("small", {}, rule.es)),
         el("td", {}, `${Math.round((rule.weight / total) * 100)}%`),
         el("td", {}, el("small", {}, `“${rule.javier}”`)),
+        el("td", {}, el("small", {}, rule.fix.en), el("br"), el("small", {}, rule.fix.es)),
       ),
     ),
   );
