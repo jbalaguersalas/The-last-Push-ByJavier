@@ -39,6 +39,10 @@ export const RULES = [
     en: "Images without alt text",
     es: "Imágenes sin texto alternativo",
     javier: "Blind users can imagine them. / Que se las imaginen.",
+    fix: {
+      en: 'Give every image an alt text (alt="" if it is decorative).',
+      es: 'Pon un alt a cada imagen (alt="" si es decorativa).',
+    },
     check: (f) => ratio(f.imagesWithoutAlt, f.images),
     count: (f) => f.imagesWithoutAlt,
   },
@@ -48,6 +52,10 @@ export const RULES = [
     en: "Buttons or links with no name",
     es: "Botones o enlaces sin nombre",
     javier: "The icon is self-explanatory. / El icono se explica solo.",
+    fix: {
+      en: "Give each button or link a visible text or an aria-label.",
+      es: "Pon un texto visible o un aria-label a cada botón o enlace.",
+    },
     check: (f) => ratio(f.unnamedControls, f.buttons),
     count: (f) => f.unnamedControls,
   },
@@ -57,6 +65,10 @@ export const RULES = [
     en: "Form fields without a label",
     es: "Campos de formulario sin etiqueta",
     javier: "The placeholder is enough. / Con el placeholder sobra.",
+    fix: {
+      en: "Add a <label> to each field. A placeholder is not a label.",
+      es: "Pon un <label> a cada campo. El placeholder no es una etiqueta.",
+    },
     check: (f) => ratio(f.unlabelledInputs, f.inputs),
     count: (f) => f.unlabelledInputs,
   },
@@ -66,6 +78,10 @@ export const RULES = [
     en: "No <h1>, or more than one",
     es: "Sin <h1>, o más de uno",
     javier: "Everything is important, so everything is h1. / Todo es importante, todo es h1.",
+    fix: {
+      en: "Use exactly one <h1> for the page title.",
+      es: "Usa un único <h1> para el título de la página.",
+    },
     check: (f) => (f.h1 === 1 ? 0 : 1),
     count: (f) => (f.h1 === 1 ? 0 : 1),
   },
@@ -75,6 +91,10 @@ export const RULES = [
     en: "Headings that skip levels",
     es: "Títulos que se saltan niveles",
     javier: "h4 looked nicer. / El h4 quedaba más bonito.",
+    fix: {
+      en: "Go down one level at a time: h1, h2, h3, not h1, h4.",
+      es: "Baja de nivel de uno en uno: h1, h2, h3, no h1, h4.",
+    },
     check: (f) => Math.min(1, f.headingSkips / 3),
     count: (f) => f.headingSkips,
   },
@@ -84,6 +104,10 @@ export const RULES = [
     en: "No page language (<html lang>)",
     es: "Sin idioma de la página (<html lang>)",
     javier: "The page speaks every language. / La página habla todos los idiomas.",
+    fix: {
+      en: 'Add lang="en" (or your language) to the <html> tag.',
+      es: 'Añade lang="es" (o tu idioma) a la etiqueta <html>.',
+    },
     check: (f) => (f.hasLang ? 0 : 1),
     count: (f) => (f.hasLang ? 0 : 1),
   },
@@ -93,6 +117,10 @@ export const RULES = [
     en: "No <title>",
     es: "Sin <title>",
     javier: 'Untitled document is a classic. / "Documento sin título" es un clásico.',
+    fix: {
+      en: "Add a <title> in <head> that says what the page is.",
+      es: "Añade un <title> en el <head> que diga qué es la página.",
+    },
     check: (f) => (f.hasTitle ? 0 : 1),
     count: (f) => (f.hasTitle ? 0 : 1),
   },
@@ -102,6 +130,10 @@ export const RULES = [
     en: "Not ready for mobile (no viewport)",
     es: "No preparada para móvil (sin viewport)",
     javier: "Mobile users can zoom. / En el móvil que hagan zoom.",
+    fix: {
+      en: 'Add <meta name="viewport" content="width=device-width, initial-scale=1"> in <head>.',
+      es: 'Añade <meta name="viewport" content="width=device-width, initial-scale=1"> en el <head>.',
+    },
     check: (f) => (f.hasViewport ? 0 : 1),
     count: (f) => (f.hasViewport ? 0 : 1),
   },
@@ -111,6 +143,10 @@ export const RULES = [
     en: "!important in the CSS",
     es: "!important en el CSS",
     javier: "It's punctuation. / Es un signo de puntuación.",
+    fix: {
+      en: "Fix the selectors or the CSS order instead of adding !important.",
+      es: "Arregla los selectores o el orden del CSS en vez de añadir !important.",
+    },
     check: (f) => Math.min(1, f.importantRules / 20),
     count: (f) => f.importantRules,
   },
@@ -120,6 +156,10 @@ export const RULES = [
     en: 'Inline styles (style="...")',
     es: 'Estilos en línea (style="...")',
     javier: "Closer to the element, faster. / Más cerca del elemento, más rápido.",
+    fix: {
+      en: "Move the styles to your CSS file and give the element a class.",
+      es: "Pasa los estilos a tu archivo CSS y ponle una clase al elemento.",
+    },
     check: (f) => Math.min(1, f.inlineStyles / 15),
     count: (f) => f.inlineStyles,
   },
@@ -129,6 +169,10 @@ export const RULES = [
     en: "Comic Sans",
     es: "Comic Sans",
     javier: "It's the most readable font. / Es la fuente más legible.",
+    fix: {
+      en: "Use a readable font, like system-ui or Georgia.",
+      es: "Usa una fuente legible, como system-ui o Georgia.",
+    },
     check: (f) => Math.min(1, f.comicSans / 3),
     count: (f) => f.comicSans,
   },
@@ -138,6 +182,10 @@ export const RULES = [
     en: 'target="_blank" without rel="noopener"',
     es: 'target="_blank" sin rel="noopener"',
     javier: "Security is for seniors. / La seguridad es para seniors.",
+    fix: {
+      en: 'Add rel="noopener" to every target="_blank" link.',
+      es: 'Añade rel="noopener" a cada enlace con target="_blank".',
+    },
     check: (f) => Math.min(1, f.blankTargetsUnsafe / 3),
     count: (f) => f.blankTargetsUnsafe,
   },
@@ -147,6 +195,10 @@ export const RULES = [
     en: "Insecure http:// resources",
     es: "Recursos inseguros por http://",
     javier: "The S in HTTPS is optional. / La S de HTTPS es opcional.",
+    fix: {
+      en: "Load everything over https:// (images, scripts, styles).",
+      es: "Carga todo por https:// (imágenes, scripts, estilos).",
+    },
     check: (f) => Math.min(1, f.httpResources / 2),
     count: (f) => f.httpResources,
   },
@@ -156,6 +208,10 @@ export const RULES = [
     en: "Errors in the console",
     es: "Errores en la consola",
     javier: "Red is a nice colour. / El rojo es un color bonito.",
+    fix: {
+      en: "Open the console (F12) and fix the first red error.",
+      es: "Abre la consola (F12) y arregla el primer error en rojo.",
+    },
     check: (f) => Math.min(1, f.consoleErrors / 3),
     count: (f) => f.consoleErrors,
   },
@@ -200,7 +256,7 @@ const FACT_KEYS = [
 /**
  * Javier level of a page. / Nivel Javier de una página.
  * @param {Partial<PageFacts>} rawFacts
- * @returns {{ score: number, grade: object, issues: Array<{ id: string, en: string, es: string, javier: string, count: number, penalty: number }> }}
+ * @returns {{ score: number, grade: object, issues: Array<{ id: string, en: string, es: string, javier: string, fix: { en: string, es: string }, count: number, penalty: number }> }}
  */
 export function analyse(rawFacts) {
   const facts = normaliseFacts(rawFacts);
@@ -216,6 +272,7 @@ export function analyse(rawFacts) {
       en: rule.en,
       es: rule.es,
       javier: rule.javier,
+      fix: rule.fix,
       count: rule.count(facts),
       penalty: points,
     });
