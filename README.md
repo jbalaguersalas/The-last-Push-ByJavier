@@ -20,7 +20,7 @@
 ![license](https://img.shields.io/badge/license-MIT-blue)
 [![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)
 
-**[🏠 Website](https://jbalaguersalas.github.io/The-last-Push-ByJavier/)** · **[▶️ Demo](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/)** · **[🎮 Game](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/)** · **[🏅 Certificate](https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/)** · **[📟 Javierómetro](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)** · **[🔥 The command](#-the-javier-command)** · **[🐛 Report a bug](https://github.com/jbalaguersalas/The-last-Push-ByJavier/issues/new/choose)** · **[❤️ Support](#-support-any-javier-in-the-world)**
+**[🏠 Website](https://jbalaguersalas.github.io/The-last-Push-ByJavier/)** · **[▶️ Demo](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/)** · **[🎮 Game](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/)** · **[📟 Javierómetro](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)** · **[🔥 The command](#-the-javier-command)** · **[🐛 Report a bug](https://github.com/jbalaguersalas/The-last-Push-ByJavier/issues/new/choose)** · **[❤️ Support](#-support-any-javier-in-the-world)**
 
 </div>
 
@@ -41,299 +41,55 @@ The project has two halves:
 | | What | For whom |
 | --- | --- | --- |
 | 🛠 **The useful part** | The **[📟 Javierómetro](#-javierómetro-0-javierized--perfect)**: a free quality checker for any website, in one line. Like SonarQube, but simple: it tells you what is wrong (accessibility, CSS, security, basics) and how much. **0% = perfect.** Plus [`javier blame`](#-javier-blame-how-javier-are-you), which grades your git history. | Anyone with a website, a portfolio or a repo. |
-| 😂 **The fun part** | A demo that breaks websites, a game, a certificate and the legend of Javier. | Anyone who has survived a Javier. |
+| 😂 **The fun part** | The legend of Javier: his dictionary, his stand-up, his `.gitconfig`, his LinkedIn, his bugs... And, if you get bored, a demo that breaks websites and a game. | Anyone who has survived a Javier. |
 
 **Why?** Every bug in this repo is something a real developer has done. Laughing at Javier is the easiest way to remember not to be him, and the Javierómetro turns that joke into a checklist you can actually use.
 
 ## 📑 Table of Contents
 
-**Start here**
-- [What is this?](#-what-is-this) · [Javierómetro: 0% javierized = perfect](#-javierómetro-0-javierized--perfect) · [Try it in 30 seconds](#-try-it-in-30-seconds)
-
-**Play**
-- [Demo: break a website](#-demo-break-a-website) · [The Last Push, live](#-the-last-push-live) · [Meanwhile, Javier...](#-meanwhile-javier)
-- [Game: Catch Javier](#-game-catch-javier) · [Certificate: I survived Javier](#-certificate-i-survived-javier)
-
-**The command**
-- [The `javier` command](#-the-javier-command) · [`javier blame`: how Javier are you?](#-javier-blame-how-javier-are-you)
-
-**The legend**
-- [The Javier Effect](#-the-javier-effect) · [The Javier dictionary](#-the-javier-dictionary)
-- [The Last Push](#-the-last-push) · [Hall of Shame](#-hall-of-shame) · [Javier's Bugs](#-javiers-bugs) · [New Year's Resolutions 2027](#-new-years-resolutions-2027)
-
-**Community**
-- [How to survive Javier](#-how-to-survive-javier) · [Do you have a Javier too?](#-do-you-have-a-javier-too) · [Contributing](#-contributing) · [❤️ Support any Javier in the world](#-support-any-javier-in-the-world)
-
-**Under the hood**
-- [How it's built](#-how-its-built) · [Accessibility](#-accessibility) · [Security](#-security) · [FAQ](#-faq) · [Roadmap](#-roadmap) · [Credits](#-credits) · [License](#-license)
+- **😂 The legend:** [What he does](#-what-javier-does-and--what-he-doesnt) · [A day with Javier](#-a-day-with-javier) · [His code reviews](#-javiers-code-reviews) · [The Javier Effect](#-the-javier-effect) · [Dictionary](#-the-javier-dictionary) · [HTTP codes](#-http-status-codes-according-to-javier) · [The stand-up](#-javiers-daily-stand-up) · [The Last Push](#-the-last-push) · [Hall of Shame](#-hall-of-shame) · [His .gitconfig](#-javiers-gitconfig) · [His PR template](#-javiers-pull-request-template) · [Bugs](#-javiers-bugs) · [Estimates](#-estimate-converter) · [Versioning](#-semantic-versioning-javier-edition) · [status.javier.dev](#-statusjavierdev) · [His LinkedIn](#-javiers-linkedin) · [Resolutions 2027](#-new-years-resolutions-2027)
+- **🛠 The useful part:** [Javierómetro](#-javierómetro-0-javierized--perfect) · [The `javier` command](#-the-javier-command) · [`javier blame`](#-javier-blame-how-javier-are-you)
+- **🎮 If you get bored:** [Break it yourself](#-if-you-get-bored-break-it-yourself)
+- **🤝 Community:** [How to survive](#-how-to-survive-javier) · [Do you have a Javier?](#-do-you-have-a-javier-too) · [Contributing](#-contributing) · [❤️ Support](#-support-any-javier-in-the-world)
+- **🔧 Under the hood:** [How it's built](#-how-its-built) · [Accessibility](#-accessibility) · [Security](#-security) · [FAQ](#-faq) · [Roadmap](#-roadmap) · [Credits](#-credits) · [License](#-license)
 
 ---
 
-## 📟 Javierómetro: 0% javierized = perfect
+# 📜 The legend of Javier
 
-Like SonarQube, but simple and **upside down**: paste one line, and it lists what is wrong with your page and how bad it is. The lower, the better. **0% javierized means Javier never touched your website.** Put it on your portfolio and prove it.
+## ✅ What Javier does (and ❌ what he doesn't)
 
-<p align="center">
-  <a href="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/"><b>👉 Try the Javierómetro 👈</b></a>
-</p>
-
-**1. Widget for your website or portfolio.** Paste one line before `</body>`:
-
-```html
-<script type="module" src="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/widget.js"></script>
-```
-
-A small badge appears in the corner: **💀 0% javierized**. Click it to see what Javier did, with his excuses. Options: `data-position="bottom-left"` and `data-lang="es"`.
-
-**2. Badge for your README.** Run `javier blame` in your repo and copy the line it prints at the end, or make one on the [Javierómetro page](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/#badge-title):
-
-[![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)
-
-What it checks, and how Javier explains each one:
-
-| Check | Javier says |
+| ✅ Javier does | ❌ Javier doesn't |
 | --- | --- |
-| Images without `alt` | _"Blind users can imagine them."_ |
-| Buttons or links with no name | _"The icon is self-explanatory."_ |
-| Form fields without a label | _"The placeholder is enough."_ |
-| No `<h1>`, or several | _"Everything is important, so everything is h1."_ |
-| Headings that skip levels | _"h4 looked nicer."_ |
-| No `lang`, `<title>` or mobile viewport | _"The page speaks every language."_ |
-| `!important` in your CSS | _"It's punctuation."_ |
-| Inline styles | _"Closer to the element, faster."_ |
-| Comic Sans | _"It's the most readable font."_ |
-| `target="_blank"` without `noopener` | _"Security is for seniors."_ |
-| Insecure `http://` resources | _"The S in HTTPS is optional."_ |
-| Errors in the console | _"Red is a nice colour."_ |
+| Push to `main` | Open pull requests |
+| Deploy on Friday at 17:59 | Answer Slack after 18:00 |
+| Write `// TODO: tests` | Write tests |
+| Use `!important` | Know why |
+| Say _"it works on my machine"_ | Have the same machine as production |
+| Approve his own code | Read his own code |
+| Fix bugs | Fix them without creating new ones |
 
-| Grade | Score | Verdict |
-| --- | --- | --- |
-| 🟢 **A+** | 0% | Javier never touched this. |
-| 🟢 **A** | 1-10% | Almost spotless. Keep Javier away. |
-| 🟡 **B** | 11-25% | Javier walked past. |
-| 🟠 **C** | 26-45% | Javier has commit rights. |
-| 🔴 **D** | 46-70% | Javier is the tech lead. |
-| 🔴 **F** | 71-100% | 100% Javier. Hide the production keys. |
+## 🕐 A day with Javier
 
-> 🔒 It only **reads** the page, in the visitor's browser: nothing is sent anywhere, no cookies, and it never changes your styles (it lives in its own Shadow DOM). It's a fun score, not an official audit. And yes, we eat our own dog food: every page of this project scores **0%**, except the demo, which is broken on purpose.
-
-
----
-
-## ⏱ Try it in 30 seconds
-
-Three ways to become Javier, from easiest to most dangerous:
-
-| | How | Time |
-| --- | --- | --- |
-| 🌐 | Open the **[website](https://jbalaguersalas.github.io/The-last-Push-ByJavier/)** and press **Break a website**. | 5 s |
-| 🔖 | On the website, drag the **🔥 Javierize** button to your bookmarks bar. Open any page and click it. | 15 s |
-| 💻 | Clone the repo and run `bin/javier push`, or `bin/javier blame` inside one of your projects. | 30 s |
-
-Nothing here breaks anything real: the website changes only **your** screen, and the command only simulates, copies or reads.
-
----
-
-# 🎮 Play
-
-## 🎨 Demo: break a website
-
-All the magic lives in [`javier.css`](javier.css). Add it to **any** web page and it will look exactly like Javier just pushed to it:
-
-- 🔤 Every font becomes **Comic Sans**
-- 🌈 Psychedelic striped background
-- 🔄 Headings spin forever, and the whole page is tilted
-- 🏃 Buttons and links run away
-- 🖼 Images inverted and shaking
-- 📢 A permanent banner: _"git push --force by Javier · it works on my machine"_
-
-In the **[live demo](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/)**, choose your level of destruction:
-
-| Button | What happens |
+| Time | Javier |
 | --- | --- |
-| `git push` | The classic: Comic Sans, stripes, spinning headings. **37 bugs.** |
-| `git push --force` | Cards fly away, text blurs and the "Buy" button escapes. **412 bugs.** |
-| `☢️ The Last Push` | Total colour meltdown. **Bugs: ∞.** See below. |
-| `git revert` | Undoes everything... when it works. Sometimes it fails: _"Javier pushed on top"_. |
-| `🔇 Sound` | Optional sound effects. **Off by default.** |
+| 09:47 | Arrives. _"Traffic."_ He works from home. |
+| 10:00 | Daily stand-up: _"A small fix."_ |
+| 11:30 | Opens Stack Overflow. Copies the question, not the answer. |
+| 14:00 | Lunch. Production goes down. Coincidence. |
+| 16:00 | _"Who touched my code?"_ (It was him.) |
+| 16:59 | `git push --force` |
+| 18:00 | 🟢 Out of office. |
 
-**Use it on any website** (only your screen changes, reload to fix it):
+## 💬 Javier's code reviews
 
-- **Bookmarklet:** drag the 🔥 **Javierize** button from the [website](https://jbalaguersalas.github.io/The-last-Push-ByJavier/#bookmarklet-title) to your bookmarks bar. Or create a bookmark with this URL:
+Every comment Javier has ever left on a pull request:
 
-  ```js
-  javascript:(()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/gh/jbalaguersalas/The-last-Push-ByJavier@main/javier.css';document.head.appendChild(l)})()
-  ```
-
-- **In your own page:**
-
-  ```html
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jbalaguersalas/The-last-Push-ByJavier@main/javier.css">
-  ```
-
-> Some sites (GitHub, Google, banks) block outside CSS with their own security policy, so nothing happens there.
-
-## ☢ The Last Push, live
-
-<p align="center">
-  <img src="assets/javier-meltdown.gif" alt="The Last Push: the website melts into colours, error popups and a blue screen" width="720">
-</p>
-
-What happens, in 7 seconds:
-
-- 🌈 **Colours go crazy:** the whole page spins through every hue, with a rainbow layer that inverts everything it touches.
-- 📺 **TV glitch:** scanlines and inverted bands jumping across the screen.
-- 🪟 **Error popups everywhere:** _"Segmentation fault"_, _"Merge conflict in: EVERYTHING"_, _"Are you sure you want to delete production? Javier: yes"_.
-- 🔤 **The text rots** letter by letter, and words turn into `JAVIER`.
-- 🖥 **A console floods** with `FATAL git reset --hard HEAD~47`.
-- 💀 **Rain of skulls, bugs and fire.** The cursor becomes a 🐛.
-- 🚨 **With sound on:** alarm, Windows-style error dings, glitches and a final crash.
-- 📉 **The bug counter** races to **∞** and the browser tab title flashes _"💀 JAVIER WAS HERE 💀"_.
-- 🟦 **The finale:** a blue screen of death. _"Your website ran into a problem caused by Javier"_, stuck at 47%.
-- ↩️ **`git revert`** brings everything back... **on the second try**. The first one always fails.
-
-> ⚠️ **Photosensitivity:** before starting, the demo shows a warning and asks for confirmation. If your system has "reduce motion" turned on, the effects are much calmer.
-
-## 📱 Meanwhile, Javier...
-
-While the website burns, **where is Javier?** The demo tells you live, and you can spy on his phone.
-
-- 👀 **"Javier now"** changes every 3 seconds: _watching the match_, _scrolling 𝕏_, _"compiling" (FIFA)_... When production breaks, it gets worse: _"GOOOOL! (production is on fire)"_.
-- 📱 **Press "Spy on Javier"** to open his phone, with three apps:
-
-| App | What you see |
-| --- | --- |
-| 𝕏 | Javier tweeting _"Just shipped a small CSS fix 😎"_ while the whole internet asks _"Who pushed to main on a Friday?"_ |
-| ⚽ | A live match: **Javier FC vs Deadline United**. Goals, cards and a red card for the production server. |
-| 💬 | Slack, **muted until Monday**. Messages from the tech lead, QA and the CEO (_"Who is Javier?"_). Seen: never. The unread counter explodes when you break the website. |
-
-## 🕹 Game: Catch Javier
-
-Javier pops up on the production servers ready to push. **You have 30 seconds to stop him.**
-
-<p align="center">
-  <a href="https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/"><b>👉 Play now 👈</b></a>
-</p>
-
-- 😈 **JAVIER** (red, solid border): hit him before he pushes. Each push he gets through damages production.
-- 🧪 **TEAM** (green, dashed border): **don't hit them**. They are writing tests. You lose points.
-- 🔥 **Combos:** catch several in a row for extra points. With sound on, every combo step sounds higher.
-- 🧨 **The page breaks:** every teammate you hit breaks it a level (fonts, tilts, psychedelic colours, a flipped nav and a banner at level 5). Catching Javier **repairs** it one level. Full chaos is level 5: Comic Sans everywhere, psychedelic colours, the nav upside down and a banner. The board and the buttons always stay usable.
-- ⏱ It gets faster and faster, and the last 5 seconds tick. If production reaches **100% damage**, you lose: _500 Internal Server Error_.
-- 🏆 Your record is saved in your browser. Ranks: ☕ Intern · 🐣 Junior · 🛡 Senior · 🏆 Javier hunter.
-
-Play with the mouse, by touch on mobile, or with the **numeric keypad** (7 8 9 = top row, 1 2 3 = bottom row).
-
-### 💀 Fatality
-
-If production reaches **100% damage**, Javier wins — and the page does not go quietly. After a photosensitivity warning, **20 seconds of pure chaos** begin:
-
-- 🌈 Rapid colour flashing that makes the screen pulse
-- 💻 Error popups flooding: _"JAVIER_PUSHED_TO_MAIN · 500 Internal Server Error"_, _"git reset --hard HEAD~47 · 47 commits deleted"_...
-- 💀 A countdown banner: _"JAVIER WAS HERE · 20s"_
-
-After 20 seconds, the page restores and shows the final score. Can you keep playing under those conditions? No. That's the point.
-
-> ⚠️ **Photosensitivity:** a warning is always shown before the fatality starts. Turn on "reduce motion" in your system to get a calmer version.
-
-### 📣 Challenge a friend
-
-When the game ends, press **Challenge a friend**. It shares (or copies) a message with your score and a challenge link:
-
-> 🎮 I stopped 46 of Javier's pushes and scored 890 points (combo x46). Can you beat me? https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/?beat=890
-
-Whoever opens it sees _"🎯 A friend scored 890 points. Beat them!"_, and at the end: **challenge beaten**, **tie** or **not this time**.
-
-### 🏅 Certificate unlock
-
-Score **500 or more points** to unlock the [official Javier survivor certificate](https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/). The game tells you when you've made it.
-
-## 🏅 Certificate: I survived Javier
-
-Did you survive a Javier? Get your official certificate. **You need 500 or more points in [Catch Javier](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/)** first — the game tells you when you've unlocked it and takes you straight there.
-
-<p align="center">
-  <a href="https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/"><b>👉 Get your certificate 👈</b></a>
-</p>
-
-1. Score 500+ in Catch Javier.
-2. Type your name.
-3. Choose what you survived: _The Last Push_, _a `--force` on a Friday_, _2,847 lines of `!important`_...
-4. Download it as PNG, or share it. Perfect for LinkedIn.
-
-It comes with a certificate number, the date, Javier's (very messy) signature, Shema's signature and an official **SURVIVOR** stamp. In English or Spanish.
-
-> 🔒 The certificate is created **in your browser**. Your name is never sent anywhere.
-
----
-
-# 💻 The command
-
-## 🔥 The `javier` command
-
-```bash
-git clone https://github.com/jbalaguersalas/The-last-Push-ByJavier.git
-cd The-last-Push-ByJavier
-chmod +x bin/javier
-export PATH="$PATH:$(pwd)/bin"   # optional: summon Javier from anywhere
-```
-
-Needs Bash (Linux, macOS, or Git Bash on Windows) and Git.
-
-```bash
-javier push                  # Simulate a Javier push
-javier css page.html         # Create a "javierized" copy of any web page
-javier excuse                # Get a random excuse
-javier resolution            # Javier's New Year's resolutions
-javier bugs                  # Random bug from the official catalogue
-javier last-push [--calm]    # Relive "The Last Push", ending in a colour meltdown
-javier blame [author]        # Analyse YOUR real git history: what's your "Javier level"?
-javier help                  # Help
-```
-
-<p align="center">
-  <img src="assets/javier-terminal.gif" alt="Terminal running javier push and javier last-push" width="720">
-</p>
-
-> 🛡 `javier` is **harmless**: `push` and `last-push` are simulations, `css` writes a **new copy** (`page.javier.html`) and never overwrites anything, and `blame` only **reads** git. Javier would never be this careful.
-
-Options: `--calm` skips the colour meltdown, and `NO_COLOR=1` turns off all colours.
-
-## 🕵 `javier blame`: how Javier are you?
-
-Run it inside **any** git project. It reads the real history (read-only, it changes nothing) and calculates your **Javier level**:
-
-```text
-$ javier blame
-🕵️  javier blame · your-project
-
-Analysing 8 commits...
-
-   62%  ████████████░░░░░░░░  😴 Lazy messages ("fix", "final"...) (5)
-   25%  █████░░░░░░░░░░░░░░░  🍻 Friday from 17:00 (2)
-   25%  █████░░░░░░░░░░░░░░░  🌙 From 00:00 to 05:00 (2)
-   37%  ███████░░░░░░░░░░░░░  🏖️  Weekends (3)
-   12%  ██░░░░░░░░░░░░░░░░░░  ↩️  Reverts (1)
-
-🏆 Most repeated message: "fix" ×3
-📦 Biggest commit: 8bda7b8 "fix" (31 files)
-
-Javier level: 100%  ████████████████████
-💀 THE Javier. Hide the production keys.
-```
-
-| Level | Verdict |
-| --- | --- |
-| 0-14% | 🧘 Not a Javier. Your team is lucky. |
-| 15-34% | 🐣 Javier junior. It starts with one "fix". |
-| 35-59% | 🔥 Javier senior. Your tech lead knows your name. |
-| 60-100% | 💀 THE Javier. Hide the production keys. |
-
-Only one person? `javier blame "Javier"` filters by author. Share your score in the [Wall of Javiers](#-do-you-have-a-javier-too).
-
----
-
-# 📜 The legend
+- _"LGTM 👍"_ (2,847 files changed)
+- _"nit: I'd do it differently"_ (doesn't say how)
+- _"Why didn't you just use `!important`?"_
+- _"Works on my machine, approved."_ (He didn't pull the branch.)
+- _"Can we merge this today? It's Friday."_
 
 ## 🌀 The Javier Effect
 
@@ -362,6 +118,41 @@ What Javier says, and what it really means:
 | _"Who touched my code?"_ | He did. Last Friday. |
 | _"LGTM 👍"_ | He didn't read it. |
 | _"It's not a bug, it's a feature."_ | It's a bug. |
+
+## 🌐 HTTP status codes according to Javier
+
+| Code | What the standard says | What it means with Javier |
+| --- | --- | --- |
+| `200 OK` | All good | On his machine. |
+| `201 Created` | Resource created | New bug created. |
+| `301 Moved Permanently` | Moved forever | He moved production to his laptop. |
+| `304 Not Modified` | No changes | His tests since 2019. |
+| `400 Bad Request` | Wrong request | Yours. His are never wrong. |
+| `401 Unauthorized` | No permission | Never stopped him. |
+| `404 Not Found` | Not found | The tests, the docs, and Javier during an incident. |
+| `409 Conflict` | Conflict | Solved by deleting your code. |
+| `418 I'm a teapot` | I'm a teapot | The most stable part of his API. |
+| `500 Internal Server Error` | Server error | Friday, 18:00. |
+| `503 Service Unavailable` | Service unavailable | Javier, from 18:01. |
+
+## 🗣 Javier's daily stand-up
+
+A real (more or less) transcript of every morning's meeting:
+
+```text
+Scrum master: What did you do yesterday?
+Javier:       A small fix.
+Scrum master: And today?
+Javier:       Fix the small fix.
+Scrum master: Any blockers?
+Javier:       Production.
+Tech lead:    Production has been down since yesterday.
+Javier:       Exactly, a blocker.
+QA:           What about the tests?
+Javier:       Hello? You're breaking up... I think I have lag...
+
+*** Javier has left the meeting ***
+```
 
 ## 🪦 The Last Push
 
@@ -427,6 +218,47 @@ e5f6a7b  small fix                (the one from "The Last Push")
 f6a7b8c  revert revert revert
 0a1b2c3  final_final_v2_ok_THIS_ONE
 ```
+
+## ⚙ Javier's .gitconfig
+
+Found on his laptop. Yes, the "works on my machine" one.
+
+```ini
+[user]
+    name = Javier
+    email = works@on-my-machine.dev
+[alias]
+    yolo   = push --force origin main
+    fix    = commit -am "fix"
+    oops   = reset --hard HEAD~47
+    review = merge --no-edit
+    friday = !git add -A && git commit -m final && git push --force
+[core]
+    editor = notepad
+```
+
+> He also tried `blame = !echo "Wasn't me"`. Git won't let him override `blame`. It's the only thing Git has ever refused him.
+
+## 📝 Javier's pull request template
+
+```markdown
+## What this PR does
+stuff
+
+## How to test it
+works on my machine
+
+## Checklist
+- [x] Already pushed straight to main (this PR is just for show)
+- [ ] Tests
+- [ ] I have read my own code
+- [x] It's Friday
+
+## Screenshots
+(not loading)
+```
+
+**Reviewer:** Javier · **Approved by:** Javier · **Review time:** 4 seconds.
 
 ## 🐛 Javier's Bugs
 
@@ -497,6 +329,52 @@ if (bug) {
 
 > 🐞 _Fun fact: entomologists have asked to study Javier's repositories. They have discovered 14 new species._
 
+## ⏳ Estimate converter
+
+| Javier says | Real time |
+| --- | --- |
+| _"5 minutes."_ | 1 sprint |
+| _"Almost done."_ | 2 sprints |
+| _"Tomorrow, for sure."_ | Next quarter |
+| _"It's a tiny thing."_ | Rewriting the whole app |
+| _"Done, it just needs testing."_ | It's not done. |
+| _"I'll look at it later."_ | Never |
+
+## 🔢 Semantic versioning (Javier edition)
+
+Everyone uses `MAJOR.MINOR.PATCH`. Javier uses **`FRIDAY.HOTFIX.PANIC`**:
+
+- **FRIDAY** goes up every Friday he deploys.
+- **HOTFIX** goes up every time he fixes Friday's deploy.
+- **PANIC** goes up every time the hotfix breaks something else.
+
+Current version of his project: **`52.318.∞`**.
+
+## 🚦 status.javier.dev
+
+| Service | Status |
+| --- | --- |
+| Website | 🔴 Down |
+| API | 🔴 Down |
+| Database | 🔴 Deleted (`git oops`) |
+| CI | ⚫ Disabled by Javier |
+| Tests | ⚪ Don't exist |
+| **Javier's machine** | 🟢 **Works perfectly** |
+
+Uptime over the last 90 days: **0.3%** (the three hours Javier was on holiday).
+
+## 💼 Javier's LinkedIn
+
+> **Javier** · Senior Full Stack Rockstar Ninja 10x · 🟢 Open to new opportunities (again)
+
+- **Experience:** 6 companies in 2 years. _"Each one gave me the chance to learn. And to leave."_
+- **Endorsed skills:**
+  - `git push --force` · endorsed by 0 colleagues
+  - Friday deploys · endorsed by the on-call team, in tears
+  - Working under pressure · the pressure he creates
+  - Comic Sans · endorsed by Javier
+- **Recommendation:** _"Javier left his mark on our system. We are still cleaning it up."_ — His former tech lead
+
 ## 🎆 New Year's Resolutions 2027
 
 Javier has made a commitment to the community. This year he will:
@@ -509,6 +387,139 @@ Javier has made a commitment to the community. This year he will:
 6. Leave every function half done.
 7. Resolve merge conflicts by deleting the other person's code.
 8. Commit `node_modules`. All 2.3 GB of it.
+
+---
+
+# 🛠 The useful part
+
+## 📟 Javierómetro: 0% javierized = perfect
+
+Like SonarQube, but simple and **upside down**: paste one line, and it lists what is wrong with your page and how bad it is. The lower, the better. **0% javierized means Javier never touched your website.** Put it on your portfolio and prove it.
+
+<p align="center">
+  <a href="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/"><b>👉 Try the Javierómetro 👈</b></a>
+</p>
+
+**1. Widget for your website or portfolio.** Paste one line before `</body>`:
+
+```html
+<script type="module" src="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/widget.js"></script>
+```
+
+A small badge appears in the corner: **💀 0% javierized**. Click it to see what Javier did, with his excuses. Options: `data-position="bottom-left"` and `data-lang="es"`.
+
+**2. Badge for your README.** Run `javier blame` in your repo and copy the line it prints at the end, or make one on the [Javierómetro page](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/#badge-title):
+
+[![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)
+
+What it checks, and how Javier explains each one:
+
+| Check | Javier says |
+| --- | --- |
+| Images without `alt` | _"Blind users can imagine them."_ |
+| Buttons or links with no name | _"The icon is self-explanatory."_ |
+| Form fields without a label | _"The placeholder is enough."_ |
+| No `<h1>`, or several | _"Everything is important, so everything is h1."_ |
+| Headings that skip levels | _"h4 looked nicer."_ |
+| No `lang`, `<title>` or mobile viewport | _"The page speaks every language."_ |
+| `!important` in your CSS | _"It's punctuation."_ |
+| Inline styles | _"Closer to the element, faster."_ |
+| Comic Sans | _"It's the most readable font."_ |
+| `target="_blank"` without `noopener` | _"Security is for seniors."_ |
+| Insecure `http://` resources | _"The S in HTTPS is optional."_ |
+| Errors in the console | _"Red is a nice colour."_ |
+
+| Grade | Score | Verdict |
+| --- | --- | --- |
+| 🟢 **A+** | 0% | Javier never touched this. |
+| 🟢 **A** | 1-10% | Almost spotless. Keep Javier away. |
+| 🟡 **B** | 11-25% | Javier walked past. |
+| 🟠 **C** | 26-45% | Javier has commit rights. |
+| 🔴 **D** | 46-70% | Javier is the tech lead. |
+| 🔴 **F** | 71-100% | 100% Javier. Hide the production keys. |
+
+> 🔒 It only **reads** the page, in the visitor's browser: nothing is sent anywhere, no cookies, and it never changes your styles (it lives in its own Shadow DOM). It's a fun score, not an official audit. And yes, we eat our own dog food: every page of this project scores **0%**, except the demo, which is broken on purpose.
+
+## 🔥 The `javier` command
+
+```bash
+git clone https://github.com/jbalaguersalas/The-last-Push-ByJavier.git
+cd The-last-Push-ByJavier
+chmod +x bin/javier
+export PATH="$PATH:$(pwd)/bin"   # optional: summon Javier from anywhere
+```
+
+Needs Bash (Linux, macOS, or Git Bash on Windows) and Git.
+
+```bash
+javier push                  # Simulate a Javier push
+javier css page.html         # Create a "javierized" copy of any web page
+javier excuse                # Get a random excuse
+javier resolution            # Javier's New Year's resolutions
+javier bugs                  # Random bug from the official catalogue
+javier last-push [--calm]    # Relive "The Last Push", ending in a colour meltdown
+javier blame [author]        # Analyse YOUR real git history: what's your "Javier level"?
+javier help                  # Help
+```
+
+<p align="center">
+  <img src="assets/javier-terminal.gif" alt="Terminal running javier push and javier last-push" width="720">
+</p>
+
+> 🛡 `javier` is **harmless**: `push` and `last-push` are simulations, `css` writes a **new copy** (`page.javier.html`) and never overwrites anything, and `blame` only **reads** git. Javier would never be this careful.
+
+Options: `--calm` skips the colour meltdown, and `NO_COLOR=1` turns off all colours.
+
+## 🕵 `javier blame`: how Javier are you?
+
+Run it inside **any** git project. It reads the real history (read-only, it changes nothing) and calculates your **Javier level**:
+
+```text
+$ javier blame
+🕵️  javier blame · your-project
+
+Analysing 8 commits...
+
+   62%  ████████████░░░░░░░░  😴 Lazy messages ("fix", "final"...) (5)
+   25%  █████░░░░░░░░░░░░░░░  🍻 Friday from 17:00 (2)
+   25%  █████░░░░░░░░░░░░░░░  🌙 From 00:00 to 05:00 (2)
+   37%  ███████░░░░░░░░░░░░░  🏖️  Weekends (3)
+   12%  ██░░░░░░░░░░░░░░░░░░  ↩️  Reverts (1)
+
+🏆 Most repeated message: "fix" ×3
+📦 Biggest commit: 8bda7b8 "fix" (31 files)
+
+Javier level: 100%  ████████████████████
+💀 THE Javier. Hide the production keys.
+```
+
+| Level | Verdict |
+| --- | --- |
+| 0-14% | 🧘 Not a Javier. Your team is lucky. |
+| 15-34% | 🐣 Javier junior. It starts with one "fix". |
+| 35-59% | 🔥 Javier senior. Your tech lead knows your name. |
+| 60-100% | 💀 THE Javier. Hide the production keys. |
+
+Only one person? `javier blame "Javier"` filters by author. Share your score in the [Wall of Javiers](#-do-you-have-a-javier-too).
+
+---
+
+# 🎮 If you get bored, break it yourself
+
+<p align="center">
+  <img src="assets/javier-meltdown.gif" alt="The Last Push: the website melts into colours, error popups and a blue screen" width="720">
+</p>
+
+| | What | |
+| --- | --- | --- |
+| 💀 | **Demo:** break a clean website with three levels, up to The Last Push (blue screen included). And spy on Javier's phone: he's watching football. | [Open](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/) |
+| 🕹 | **Catch Javier:** 30 seconds to stop his pushes. Hit a test or let him escape and the page breaks; catch 3 in a row and it repairs itself. If production reaches 100% damage, the **fatality** starts: 20 seconds of pure chaos (with a photosensitivity warning first). Challenge a friend with your score. | [Play](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
+| 🏅 | **"I survived Javier" certificate:** not for everyone. Score **500+** in Catch Javier to earn it. As a PNG, perfect for LinkedIn. | 🔒 [Earn it](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
+| 🔥 | **Javierize any website:** drag the 🔥 Javierize button from the home page to your bookmarks. | [Home](https://jbalaguersalas.github.io/The-last-Push-ByJavier/#bookmarklet-title) |
+
+Or in your own page: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jbalaguersalas/The-last-Push-ByJavier@main/javier.css">`
+
+> None of this breaks anything for real: it only changes **your** screen. The Last Push warns you first, for photosensitivity.
 
 ---
 
