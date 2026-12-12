@@ -1,5 +1,6 @@
 // "Catch Javier": DOM, timers and effects. The rules live in game-logic.js (tested).
 // "Atrapa a Javier": DOM, temporizadores y efectos. Las reglas están en game-logic.js (con tests).
+import { JAVIER_FACES, TEAMMATE_FACES, drawFace } from "./faces.js";
 import {
   GAME_SECONDS,
   HOLES,
@@ -13,6 +14,7 @@ import {
   hitTeammate,
   holeForKey,
   javierEscaped,
+  lookalikeChance,
   nextCharacter,
   parseChallenge,
   parseRecord,
@@ -41,7 +43,6 @@ const FEED_LINES = 4;
 // Cada personaje tiene cara, etiqueta y borde distintos: el color nunca es la única pista.
 const CHARACTERS = {
   javier: {
-    face: "😈",
     tag: "JAVIER",
     label: "Javier!",
     lines: [
@@ -56,7 +57,6 @@ const CHARACTERS = {
     ],
   },
   teammate: {
-    face: "🧪",
     tag: "TEAM",
     label: "teammate / compañero",
     lines: ["Writing tests ✅", "Code review 👀", "Fixing Javier's bug", "Reading the docs 📚", "Asking for review 🙏"],
@@ -214,15 +214,24 @@ function hide(hole) {
   hole.button.setAttribute("aria-label", hole.label);
 }
 
+/**
+ * Picks the face to draw. Late in the game a teammate may wear a Javier face (a decoy).
+ * Elige la cara. Al final, un compañero puede llevar cara de Javier (un señuelo).
+ */
+function faceFor(who) {
+  if (who === "javier") return pick(JAVIER_FACES);
+  return Math.random() < lookalikeChance(game.timeLeft) ? pick(JAVIER_FACES) : pick(TEAMMATE_FACES);
+}
+
 function popUp() {
   const free = holes.filter((hole) => !hole.who);
   if (!free.length || game.over) return;
   const hole = pick(free);
-  const who = nextCharacter();
+  const who = nextCharacter(Math.random(), game.timeLeft);
   const character = CHARACTERS[who];
 
   hole.who = who;
-  hole.face.textContent = character.face;
+  hole.face.replaceChildren(drawFace(faceFor(who)));
   hole.tag.textContent = character.tag;
   hole.bubble.textContent = pick(character.lines);
   hole.button.classList.add("up", who);

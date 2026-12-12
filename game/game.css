@@ -212,13 +212,19 @@ html.down body {
 }
 
 .who {
-  font-size: clamp(36px, 9vw, 60px);
   line-height: 1;
   opacity: 0;
   transform: translateY(60%);
   transition:
     transform 0.15s ease-out,
     opacity 0.1s;
+}
+
+/* The meme face, drawn as SVG by faces.js / La cara de meme, dibujada en SVG por faces.js */
+.face {
+  display: block;
+  width: clamp(44px, 9vw, 64px);
+  height: auto;
 }
 
 .bubble {
