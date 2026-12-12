@@ -851,6 +851,13 @@ html[data-glitch~="11"] .arena::before {
   animation: alarm-blink 0.6s steps(1) infinite;
 }
 
+/* Skipped warning: the flashing stops, the effects stay still. / Aviso saltado: los destellos se paran, los efectos se quedan quietos. */
+html[data-calm] .hole::after,
+html[data-calm] .board::before,
+html[data-calm] .arena::before {
+  animation: none;
+}
+
 @keyframes led-flicker {
   50% {
     opacity: 0.15;

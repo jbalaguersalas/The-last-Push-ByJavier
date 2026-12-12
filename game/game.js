@@ -27,7 +27,13 @@ import { $, createScheduler, el, pick, safeStorage } from "../shared/utils.js";
 const RECORD_KEY = "jv-catch-record";
 const CERT_MIN_SCORE = 500;
 const CERT_KEY = "jv-cert-score";
-const FATALITY_DURATION_MS = 20_000;
+// Short burst of chaos, then the results. / Estallido corto de caos y después los resultados.
+const FATALITY_DURATION_MS = 3_000;
+// Level where the LEDs start to flicker: the first flashing effect of a game.
+// Nivel en que los LED empiezan a parpadear: el primer efecto con destellos de la partida.
+const FLASH_LEVEL = 6;
+const WATCH_EFFECTS = "✨ Watch the effects / Ver los efectos";
+const WATCH_FATALITY = "💀 Watch the fatality / Ver el fatality";
 const CAUGHT_VISIBLE_MS = 250;
 const FEED_LINES = 4;
 
@@ -273,6 +279,8 @@ function flash() {
 }
 
 let shownGlitch = 0;
+// True once the photosensitivity warning has shown for this game. / True si el aviso ya salió en esta partida.
+let warnedFlash = false;
 
 /** Breaks the page a bit more when the level goes up. / Rompe un poco más la página al subir de nivel. */
 function renderGlitch() {
@@ -307,9 +315,18 @@ function apply(next) {
   game = next;
   render();
   if (game.over) end();
+  else if (!warnedFlash && glitchLevel(game) >= FLASH_LEVEL) showFlashWarning();
 }
 
 // ----- Game loop / Bucle de juego -----
+
+function startClock() {
+  timers.every(1000, () => {
+    apply(tick(game));
+    if (!game.over && game.timeLeft <= 5) sound.play("tick");
+  });
+  scheduleSpawn();
+}
 
 function scheduleSpawn() {
   // Faster as time runs out / Más rápido según pasa el tiempo
@@ -322,7 +339,7 @@ function scheduleSpawn() {
   });
 }
 
-// ----- Fatality: the page goes down for 20 seconds / Fatality: la página cae 20 segundos -----
+// ----- Fatality: the page goes down for 3 seconds / Fatality: la página cae 3 segundos -----
 
 function spawnFatalityPopup() {
   const popup = el(
@@ -350,7 +367,7 @@ function stopFatality() {
   document.querySelectorAll(".fatality-popup").forEach((node) => node.remove());
 }
 
-/** Runs the chaos for 20 seconds, then calls onDone. / Ejecuta el caos 20 segundos y luego llama a onDone. */
+/** Runs the chaos for a few seconds, then calls onDone. / Ejecuta el caos unos segundos y luego llama a onDone. */
 function startFatality(onDone) {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.setAttribute("data-fatality", "1");
@@ -373,16 +390,20 @@ function startFatality(onDone) {
   });
 }
 
-/** Photosensitivity warning first; then the fatality (or straight to the end if skipped). */
-function showFatalityWarning(callback) {
+/**
+ * Photosensitivity warning. "Watch" runs onWatch, "Skip" runs onSkip.
+ * Aviso de fotosensibilidad. "Ver" ejecuta whenWatch y "Saltar" ejecuta whenSkip.
+ */
+function askPhotosensitivity(watchLabel, whenWatch, whenSkip) {
   const dialog = ui.fatalityDialog;
   const confirm = document.getElementById("fatality-confirm");
   const skip = document.getElementById("fatality-skip");
   let answered = false;
+  confirm.textContent = watchLabel;
 
   function cleanup() {
     confirm.removeEventListener("click", onConfirm);
-    skip.removeEventListener("click", onSkip);
+    skip.removeEventListener("click", onSkipClick);
     dialog.removeEventListener("close", onClose);
   }
 
@@ -390,15 +411,15 @@ function showFatalityWarning(callback) {
     answered = true;
     cleanup();
     dialog.close();
-    if (watch) startFatality(callback);
-    else callback();
+    if (watch) whenWatch();
+    else whenSkip();
   }
 
   function onConfirm() {
     answer(true);
   }
 
-  function onSkip() {
+  function onSkipClick() {
     answer(false);
   }
 
@@ -409,10 +430,40 @@ function showFatalityWarning(callback) {
   }
 
   confirm.addEventListener("click", onConfirm);
-  skip.addEventListener("click", onSkip);
+  skip.addEventListener("click", onSkipClick);
   dialog.addEventListener("close", onClose);
   dialog.showModal();
   skip.focus();
+}
+
+/** Stops the clock and locks the servers while the warning is open. / Para el reloj y bloquea los servidores mientras sale el aviso. */
+function pauseGame() {
+  timers.clear();
+  for (const hole of holes) {
+    hide(hole);
+    hole.button.disabled = true;
+  }
+}
+
+function resumeGame() {
+  for (const hole of holes) hole.button.disabled = false;
+  startClock();
+}
+
+/** First flashing effect of the game: warn, pause, then carry on. / Primer efecto con destellos: avisa, pausa y sigue. */
+function showFlashWarning() {
+  warnedFlash = true;
+  pauseGame();
+  askPhotosensitivity(WATCH_EFFECTS, resumeGame, () => {
+    // Skip: no flashing effects for the rest of the game. / Saltar: sin efectos con destellos el resto de la partida.
+    document.documentElement.dataset.calm = "";
+    resumeGame();
+  });
+}
+
+/** Fatality: warning, then the chaos (or straight to the results if skipped). / Fatality: aviso y luego el caos (o directo a resultados). */
+function showFatalityWarning(callback) {
+  askPhotosensitivity(WATCH_FATALITY, () => startFatality(callback), callback);
 }
 
 function start() {
@@ -424,8 +475,10 @@ function start() {
   ui.overlay.querySelector(".cert-btn")?.remove();
   game = createGame();
   shownGlitch = 0;
+  warnedFlash = false;
   document.documentElement.classList.remove("down");
   document.documentElement.removeAttribute("data-glitch");
+  document.documentElement.removeAttribute("data-calm");
   ui.feed.replaceChildren();
   ui.overlay.hidden = true;
   for (const hole of holes) {
@@ -436,11 +489,7 @@ function start() {
   say("🚨 Javier is online. Stop his pushes! / Javier está conectado. ¡Para sus push!");
   holes[4].button.focus();
   sound.play("start");
-  timers.every(1000, () => {
-    apply(tick(game));
-    if (!game.over && game.timeLeft <= 5) sound.play("tick");
-  });
-  scheduleSpawn();
+  startClock();
 }
 
 function end() {

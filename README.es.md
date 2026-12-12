@@ -513,7 +513,7 @@ Nivel Javier: 100%  ████████████████████
 | | Qué | |
 | --- | --- | --- |
 | 💀 | **Demo:** rompe una web limpia con tres niveles, hasta El último push (con pantalla azul). Y espía el móvil de Javier: está viendo el fútbol. | [Abrir](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/) |
-| 🕹 | **Atrapa a Javier:** 30 segundos para pararle los push. Si le das a un test o se te escapa, la página se rompe; pilla 3 seguidos y se repara. Si producción llega al 100 % de daño, empieza el **fatality**: 20 segundos de caos absoluto (con aviso de fotosensibilidad antes). Reta a un amigo con tu puntuación. | [Jugar](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
+| 🕹 | **Atrapa a Javier:** 30 segundos para pararle los push. Si le das a un test o se te escapa, la página se rompe; pilla 3 seguidos y se repara. Si producción llega al 100 % de daño, el aviso de fotosensibilidad sale justo cuando empiezan los efectos con destellos (puedes saltarlos), y si producción llega al 100 % de daño empieza el **fatality**: 3 segundos de caos absoluto. Reta a un amigo con tu puntuación. | [Jugar](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
 | 🏅 | **Certificado "Sobreviví a Javier":** no es para cualquiera. Haz **500 puntos o más** en Atrapa a Javier para ganártelo. En PNG, perfecto para LinkedIn. | 🔒 [Ganártelo](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
 | 🔥 | **Javieriza cualquier web:** arrastra el botón 🔥 Javierize de la portada a tus marcadores. | [Portada](https://jbalaguersalas.github.io/The-last-Push-ByJavier/#bookmarklet-title) |
 
