@@ -13,6 +13,17 @@ html.down body {
   max-width: 780px;
 }
 
+/* Compact header so the board is visible without scrolling. / Cabecera compacta: el tablero se ve sin hacer scroll. */
+.page-title {
+  font-size: clamp(26px, 4.5vw, 36px);
+  text-shadow: 0 0 24px rgba(255, 214, 10, 0.25);
+}
+
+.page-lead {
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
 /* ----- HUD / Marcador ----- */
 
 .hud {
@@ -24,15 +35,34 @@ html.down body {
 .hud > div {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 10px 12px;
-  background: var(--surface);
+  gap: 2px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
   border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
   border-radius: var(--radius);
 }
 
+/* One colour per number: easy to find at a glance. / Un color por número: se encuentran de un vistazo. */
+.hud > div:nth-child(1) {
+  border-top-color: var(--accent);
+}
+
+.hud > div:nth-child(2) {
+  border-top-color: #5ac8fa;
+}
+
+.hud > div:nth-child(3) {
+  border-top-color: #bf5af2;
+}
+
+.hud > div.damage {
+  border-top-color: #ff5a4f;
+}
+
 .hud b {
-  font-size: 24px;
+  font-size: 30px;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
@@ -87,18 +117,26 @@ html.down body {
 
 /* Production status line, above the scoreboard. / Línea de estado de producción, encima del marcador. */
 .status {
-  margin: 0 0 10px;
+  width: fit-content;
+  margin: 0 auto 12px;
+  padding: 4px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
   color: var(--text-muted);
+  font-size: 14px;
   font-weight: 700;
   text-align: center;
 }
 
 .combo {
-  height: 24px;
+  height: 28px;
   margin: 10px 0 6px;
   color: #ffd60a;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 800;
   text-align: center;
+  text-shadow: 0 0 14px rgba(255, 214, 10, 0.6);
 }
 
 /* ----- Board / Tablero ----- */
@@ -107,36 +145,61 @@ html.down body {
   position: relative;
 }
 
+/* The board looks like a server room floor: a faint grid on a dark panel.
+   El tablero parece el suelo de una sala de servidores: una rejilla tenue sobre un panel oscuro. */
 .board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   padding: 14px;
-  background: #121522;
+  background:
+    linear-gradient(rgba(90, 200, 250, 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(90, 200, 250, 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+    #0f1220;
   border: 1px solid #2a3047;
-  border-radius: 16px;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
 }
 
 .board.flash-bad {
   animation: flash-bad 0.4s;
 }
 
+/* Each hole is a server unit with a status LED (bottom left). / Cada hueco es un servidor con un LED de estado (abajo a la izquierda). */
 .hole {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  aspect-ratio: 1 / 0.8;
+  aspect-ratio: 1 / 0.75;
   padding: 8px;
   overflow: hidden;
-  background: linear-gradient(#1b2033, #0f1220);
+  background: radial-gradient(circle at 50% 100%, #262d47, transparent 70%), linear-gradient(#1b2033, #0f1220);
   border: 2px solid #2a3047;
   border-radius: 14px;
   color: inherit;
   font: inherit;
   cursor: pointer;
   touch-action: manipulation;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.hole::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3a4160;
+}
+
+.hole:not(:disabled):hover {
+  border-color: #5a6590;
 }
 
 .hole:disabled {
@@ -221,9 +284,21 @@ html.down body {
   opacity: 1;
 }
 
+.hole.up .who {
+  animation: pop-in 0.22s ease-out;
+}
+
 .hole.javier {
   border-color: #ff3b30;
-  box-shadow: 0 0 18px rgba(255, 59, 48, 0.35) inset;
+  background: radial-gradient(circle at 50% 100%, #5a1612, transparent 75%), linear-gradient(#2a1316, #140a0d);
+  box-shadow:
+    0 0 18px rgba(255, 59, 48, 0.35) inset,
+    0 0 20px rgba(255, 59, 48, 0.3);
+}
+
+.hole.javier::after {
+  background: #ff3b30;
+  box-shadow: 0 0 8px #ff3b30;
 }
 
 .hole.javier .bubble {
@@ -236,6 +311,11 @@ html.down body {
   border-style: dashed;
 }
 
+.hole.teammate::after {
+  background: #34c759;
+  box-shadow: 0 0 8px #34c759;
+}
+
 .hole.teammate .bubble {
   background: #1f6f3a;
   color: #e9ffe9;
@@ -243,6 +323,12 @@ html.down body {
 
 .hole.caught {
   border-color: #ffd60a;
+  box-shadow: 0 0 22px rgba(255, 214, 10, 0.45);
+}
+
+.hole.caught::after {
+  background: #ffd60a;
+  box-shadow: 0 0 8px #ffd60a;
 }
 
 .hole.caught .who {
@@ -265,8 +351,8 @@ html.down body {
   justify-content: center;
   gap: 16px;
   padding: 20px;
-  background: rgba(8, 10, 16, 0.88);
-  border-radius: 16px;
+  background: radial-gradient(circle at 50% 40%, rgba(40, 30, 60, 0.9), rgba(8, 10, 16, 0.95));
+  border-radius: 18px;
   text-align: center;
 }
 
@@ -275,17 +361,26 @@ html.down body {
 }
 
 .result h2 {
-  margin: 0 0 8px;
-  font-size: 24px;
+  margin: 0 0 10px;
+  font-size: clamp(26px, 6vw, 36px);
+  text-shadow: 0 0 20px rgba(255, 214, 10, 0.35);
 }
 
 .result p {
   margin: 6px 0;
   color: #c9cdda;
+  font-size: 14px;
+}
+
+.result .glitch-warning {
+  color: #ffb347;
 }
 
 #start {
-  font-size: 16px;
+  padding: 14px 32px;
+  font-size: 18px;
+  box-shadow: 0 0 24px rgba(255, 214, 10, 0.4);
+  animation: start-pulse 1.6s ease-in-out infinite;
 }
 
 #start:focus-visible {
@@ -308,6 +403,21 @@ html.down body {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 16px;
+}
+
+@keyframes pop-in {
+  from {
+    transform: translateY(40%) scale(0.7);
+  }
+  60% {
+    transform: translateY(-6%) scale(1.12);
+  }
+}
+
+@keyframes start-pulse {
+  50% {
+    box-shadow: 0 0 40px rgba(255, 214, 10, 0.7);
+  }
 }
 
 @keyframes flash-bad {
@@ -344,7 +454,9 @@ html.down body {
     transition: none;
   }
 
-  .board.flash-bad {
+  .board.flash-bad,
+  .hole.up .who,
+  #start {
     animation: none;
   }
 }
