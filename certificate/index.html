@@ -46,52 +46,67 @@
         Type your name and download your official certificate. / Escribe tu nombre y descarga tu certificado oficial.
       </p>
 
-      <form id="form">
-        <label>
-          Your name / Tu nombre
-          <input
-            id="name"
-            maxlength="40"
-            spellcheck="false"
-            aria-describedby="hint"
-            autocomplete="name"
-            placeholder="Ada Lovelace"
-          />
-        </label>
-        <label>
-          What did you survive? / ¿A qué sobreviviste?
-          <select id="feat">
-            <option value="0">The Last Push (31/12/2027)</option>
-            <option value="1">A git push --force on a Friday / Un git push --force en viernes</option>
-            <option value="2">2,847 lines of !important / 2.847 líneas de !important</option>
-            <option value="3">A code review from Javier / Una code review de Javier</option>
-            <option value="4">Javier's "small CSS fix" / El "pequeño fix de CSS" de Javier</option>
-          </select>
-        </label>
-        <label>
-          Language / Idioma
-          <select id="lang">
-            <option value="es">Español</option>
-            <option value="en">English</option>
-          </select>
-        </label>
-      </form>
-
-      <canvas
-        id="cert"
-        width="1600"
-        height="1130"
-        role="img"
-        aria-label="Certificate preview / Vista previa del certificado"
-      ></canvas>
-
-      <div class="actions">
-        <button type="button" class="btn" id="download">⬇️ Download PNG / Descargar PNG</button>
-        <button type="button" class="btn secondary" id="share">🔗 Share / Compartir</button>
+      <!-- Locked: needs 500+ in the game / Bloqueado: necesita 500+ en el juego -->
+      <div id="cert-locked" hidden>
+        <p class="cert-locked-msg">
+          🔒 This certificate is earned by scoring <strong>500 or more points</strong> in
+          <a href="../game/">Catch Javier</a>.<br />
+          <span lang="es"
+            >🔒 Este certificado se gana sacando <strong>500 puntos o más</strong> en
+            <a href="../game/">Atrapa a Javier</a>.</span
+          >
+        </p>
+        <a class="btn" href="../game/">🎮 Play Catch Javier / Jugar Atrapa a Javier</a>
       </div>
-      <p class="hint" id="hint" aria-live="polite">
-        Perfect for LinkedIn. Javier will not be tagged. / Perfecto para LinkedIn. Javier no saldrá etiquetado.
-      </p>
+
+      <div id="cert-content">
+        <form id="form">
+          <label>
+            Your name / Tu nombre
+            <input
+              id="name"
+              maxlength="40"
+              spellcheck="false"
+              aria-describedby="hint"
+              autocomplete="name"
+              placeholder="Ada Lovelace"
+            />
+          </label>
+          <label>
+            What did you survive? / ¿A qué sobreviviste?
+            <select id="feat">
+              <option value="0">The Last Push (31/12/2027)</option>
+              <option value="1">A git push --force on a Friday / Un git push --force en viernes</option>
+              <option value="2">2,847 lines of !important / 2.847 líneas de !important</option>
+              <option value="3">A code review from Javier / Una code review de Javier</option>
+              <option value="4">Javier's "small CSS fix" / El "pequeño fix de CSS" de Javier</option>
+            </select>
+          </label>
+          <label>
+            Language / Idioma
+            <select id="lang">
+              <option value="es">Español</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+        </form>
+
+        <canvas
+          id="cert"
+          width="1600"
+          height="1130"
+          role="img"
+          aria-label="Certificate preview / Vista previa del certificado"
+        ></canvas>
+
+        <div class="actions">
+          <button type="button" class="btn" id="download">⬇️ Download PNG / Descargar PNG</button>
+          <button type="button" class="btn secondary" id="share">🔗 Share / Compartir</button>
+        </div>
+        <p class="hint" id="hint" aria-live="polite">
+          Perfect for LinkedIn. Javier will not be tagged. / Perfecto para LinkedIn. Javier no saldrá etiquetado.
+        </p>
+      </div>
     </main>
     <footer class="site-footer">
       © 2026 Shema · <a href="https://github.com/jbalaguersalas/The-last-Push-ByJavier">GitHub</a> ·

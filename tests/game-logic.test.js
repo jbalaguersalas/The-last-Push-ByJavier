@@ -119,15 +119,15 @@ test("hitting a test breaks the page one level / golpear un test rompe la págin
   assert.equal(glitchLevel(repeat(hitTeammate, 3)), 3);
 });
 
-test("doing well also breaks the page: Javier's revenge / hacerlo bien también la rompe", () => {
-  assert.equal(glitchLevel(repeat(catchJavier, 9)), 0);
-  assert.equal(glitchLevel(repeat(catchJavier, 10)), 1);
-  assert.equal(glitchLevel(repeat(catchJavier, 30)), 3);
-  assert.equal(glitchLevel(hitTeammate(repeat(catchJavier, 10))), 2, "both add up / se suman");
+test("catching Javier repairs the page by one level / pillar a Javier repara la página un nivel", () => {
+  const broken = repeat(hitTeammate, 3);
+  assert.equal(glitchLevel(broken), 3);
+  assert.equal(glitchLevel(catchJavier(broken)), 2);
+  assert.equal(glitchLevel(repeat(catchJavier, 100)), 0, "cannot repair below zero / no puede bajar de cero");
 });
 
 test("the page never breaks beyond the max level / la página nunca pasa del nivel máximo", () => {
-  assert.equal(glitchLevel({ ...createGame(), testsHit: 40, caught: 200 }), MAX_GLITCH);
+  assert.equal(glitchLevel(repeat(hitTeammate, 100)), MAX_GLITCH);
 });
 
 test("share text includes the score and a challenge link / el texto incluye la nota y un enlace de reto", () => {

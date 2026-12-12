@@ -49,6 +49,14 @@ canvas {
 .hint.error {
   color: #ff8a80;
 }
+.cert-locked-msg {
+  margin: 24px 0 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  line-height: 1.6;
+}
 @media (max-width: 700px) {
   form {
     grid-template-columns: 1fr;

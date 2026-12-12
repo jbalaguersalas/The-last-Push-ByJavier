@@ -29,23 +29,21 @@ export function createGame() {
     caught: 0,
     escaped: 0,
     testsHit: 0,
+    brokenLevel: 0,
     timeLeft: GAME_SECONDS,
     over: false,
   };
 }
 
-// ----- The page breaks too / La página también se rompe -----
-// Hitting a test breaks the page one level. Doing things right also breaks it:
-// every CATCHES_PER_GLITCH Javiers caught, he takes revenge.
-// Golpear un test rompe la página un nivel. Hacerlo bien también la rompe:
-// cada CATCHES_PER_GLITCH Javieres pillados, se venga.
+// ----- The page breaks / La página se rompe -----
+// Hitting a test breaks the page one level. Catching Javier repairs it one level.
+// Golpear un test rompe la página un nivel. Pillar a Javier la repara un nivel.
 
 export const MAX_GLITCH = 5;
-const CATCHES_PER_GLITCH = 10;
 
 /** How broken the page is, from 0 (clean) to MAX_GLITCH. / Cuánto se ha roto la página, de 0 a MAX_GLITCH. */
 export function glitchLevel(game) {
-  return Math.min(MAX_GLITCH, game.testsHit + Math.floor(game.caught / CATCHES_PER_GLITCH));
+  return game.brokenLevel;
 }
 
 /** How long Javier stays visible: shorter as time runs out. / Cuánto se ve a Javier: menos según pasa el tiempo. */
@@ -86,6 +84,7 @@ export function catchJavier(game) {
     combo,
     bestCombo: Math.max(game.bestCombo, combo),
     caught: game.caught + 1,
+    brokenLevel: Math.max(0, game.brokenLevel - 1),
     score: game.score + POINTS_PER_CATCH + bonus,
   });
 }
@@ -108,6 +107,7 @@ export function hitTeammate(game) {
     ...game,
     combo: 0,
     testsHit: game.testsHit + 1,
+    brokenLevel: Math.min(MAX_GLITCH, game.brokenLevel + 1),
     score: Math.max(0, game.score + POINTS_PER_TEAMMATE),
     damage: Math.min(MAX_DAMAGE, game.damage + DAMAGE_PER_TEAMMATE),
   });

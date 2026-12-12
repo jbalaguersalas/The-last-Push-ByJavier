@@ -272,5 +272,25 @@ document.getElementById("download").addEventListener("click", download);
 document.getElementById("share").addEventListener("click", share);
 
 if (!navigator.language.startsWith("es")) form.lang.value = "en";
+// Check if the player has earned the certificate in the game (500+ points).
+// Comprobar si el jugador ha ganado el certificado en el juego (500+ puntos).
+const CERT_KEY = "jv-cert-score";
+const CERT_MIN = 500;
+
+function getCertScore() {
+  try {
+    const val = parseInt(localStorage.getItem(CERT_KEY), 10);
+    return Number.isFinite(val) ? val : 0;
+  } catch {
+    // Storage blocked: the certificate stays locked. / Almacenamiento bloqueado: el certificado sigue bloqueado.
+    return 0;
+  }
+}
+
+if (getCertScore() < CERT_MIN) {
+  document.getElementById("cert-locked").hidden = false;
+  document.getElementById("cert-content").hidden = true;
+}
+
 document.fonts.ready.then(update);
 update();

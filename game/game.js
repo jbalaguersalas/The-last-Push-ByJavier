@@ -24,6 +24,9 @@ import { bindSoundToggle, createSound } from "../shared/sound.js";
 import { $, createScheduler, el, pick, safeStorage } from "../shared/utils.js";
 
 const RECORD_KEY = "jv-catch-record";
+const CERT_MIN_SCORE = 500;
+const CERT_KEY = "jv-cert-score";
+const FATALITY_DURATION_MS = 20_000;
 const CAUGHT_VISIBLE_MS = 250;
 const FEED_LINES = 4;
 
@@ -93,6 +96,8 @@ const ui = {
   share: $("#share"),
   shareHint: $("#share-hint"),
   challenge: $("#challenge"),
+  fatalityDialog: $("#fatality-dialog"),
+  fatalityCountdown: $("#fatality-countdown"),
 };
 
 // What Javier says each time the page breaks a bit more (level 1 to 5).
@@ -105,6 +110,16 @@ const GLITCH_MESSAGES = [
   "💀 Javier: “Tests are optional. I've deleted them.” / “Los tests son opcionales. Los he borrado.”",
 ];
 
+// What we say when Javier is caught and the page gets repaired (one message per level repaired).
+// Lo que decimos cuando pillamos a Javier y la página se repara (un mensaje por nivel reparado).
+const REPAIR_MESSAGES = [
+  "🔧 Javier captured! One level repaired. / ¡Javier pillado! Un nivel reparado.",
+  "✅ Nice catch! Page recovering. / ¡Buen atrape! La página se recupera.",
+  "🛡️ Javier stopped! Reverting damage. / ¡Javier detenido! Daño revertido.",
+  "💪 Combo power! Fixing Javier's mess. / ¡Fuerza del combo! Arreglando el desastre.",
+  "🏆 Outstanding! Full repair. / ¡Excepcional! Reparación total.",
+];
+
 const CHALLENGE_VERDICTS = {
   beaten: "🏆 Challenge beaten! / ¡Reto superado!",
   tie: "🤝 Exact tie. Rematch? / Empate exacto. ¿Revancha?",
@@ -113,7 +128,22 @@ const CHALLENGE_VERDICTS = {
 
 const store = safeStorage(() => localStorage);
 const timers = createScheduler();
+const fatalityTimers = createScheduler();
 const holes = [];
+
+// Fake error popups shown during the fatality. / Falsos avisos de error durante el fatality.
+const FATALITY_POPUPS = [
+  "JAVIER_PUSHED_TO_MAIN · 500 Internal Server Error",
+  "Merge conflict in: EVERYTHING",
+  "git reset --hard HEAD~47 · 47 commits deleted",
+  "FATAL: !important !important !important",
+  "Segmentation fault · Source: Javier",
+  "Warning: Comic Sans detected in production",
+  "Critical: 2847 !important rules active",
+  "ERROR: Tests deleted by rm -rf tests/",
+  "Database: DROP TABLE users · by Javier (accidental)",
+  "Friday 17:59 · deploy started · no rollback plan",
+];
 let game = createGame();
 let record = parseRecord(store.get(RECORD_KEY));
 const challenge = parseChallenge(location.search);
@@ -226,6 +256,10 @@ function renderGlitch() {
     say(GLITCH_MESSAGES[level - 1]);
     sound.play("glitch");
   }
+  if (level < shownGlitch) {
+    say(REPAIR_MESSAGES[Math.min(shownGlitch - level - 1, REPAIR_MESSAGES.length - 1)]);
+    sound.play("catch"); // reuses the catch sound as positive feedback / reutiliza el sonido de catch como feedback positivo
+  }
   shownGlitch = level;
 }
 
@@ -257,12 +291,110 @@ function scheduleSpawn() {
   });
 }
 
+// ----- Fatality: the page goes down for 20 seconds / Fatality: la página cae 20 segundos -----
+
+function spawnFatalityPopup() {
+  const popup = el(
+    "div",
+    {
+      class: "fatality-popup",
+      "aria-hidden": "true",
+      style: {
+        left: `${Math.max(0, Math.floor(Math.random() * (window.innerWidth - 290)))}px`,
+        top: `${Math.max(40, Math.floor(Math.random() * (window.innerHeight - 120)))}px`,
+      },
+    },
+    el("div", { class: "fatality-popup-title" }, el("span", {}, "⚠️ javier.exe"), el("span", {}, "✕")),
+    el("div", { class: "fatality-popup-body" }, pick(FATALITY_POPUPS)),
+  );
+  document.body.appendChild(popup);
+  // Removed after a while so popups don't pile up. / Se quita al rato para que no se acumulen.
+  setTimeout(() => popup.remove(), 3000 + Math.random() * 3000);
+}
+
+function stopFatality() {
+  fatalityTimers.clear();
+  document.documentElement.removeAttribute("data-fatality");
+  ui.fatalityCountdown.hidden = true;
+  document.querySelectorAll(".fatality-popup").forEach((node) => node.remove());
+}
+
+/** Runs the chaos for 20 seconds, then calls onDone. / Ejecuta el caos 20 segundos y luego llama a onDone. */
+function startFatality(onDone) {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.setAttribute("data-fatality", "1");
+  ui.fatalityCountdown.hidden = false;
+
+  let seconds = Math.round(FATALITY_DURATION_MS / 1000);
+  ui.fatalityCountdown.textContent = `💀 JAVIER WAS HERE · ${seconds}s`;
+
+  // Reduced motion: no popups, the calmer colour loop is set in CSS. / Movimiento reducido: sin popups.
+  if (!calm) fatalityTimers.every(350, spawnFatalityPopup);
+
+  fatalityTimers.every(1000, () => {
+    seconds -= 1;
+    if (seconds <= 0) {
+      stopFatality();
+      onDone();
+      return;
+    }
+    ui.fatalityCountdown.textContent = `💀 JAVIER WAS HERE · ${seconds}s`;
+  });
+}
+
+/** Photosensitivity warning first; then the fatality (or straight to the end if skipped). */
+function showFatalityWarning(callback) {
+  const dialog = ui.fatalityDialog;
+  const confirm = document.getElementById("fatality-confirm");
+  const skip = document.getElementById("fatality-skip");
+  let answered = false;
+
+  function cleanup() {
+    confirm.removeEventListener("click", onConfirm);
+    skip.removeEventListener("click", onSkip);
+    dialog.removeEventListener("close", onClose);
+  }
+
+  function answer(watch) {
+    answered = true;
+    cleanup();
+    dialog.close();
+    if (watch) startFatality(callback);
+    else callback();
+  }
+
+  function onConfirm() {
+    answer(true);
+  }
+
+  function onSkip() {
+    answer(false);
+  }
+
+  // Escape closes the dialog without a button: treat it as skip, or the game would hang.
+  // Escape cierra el diálogo sin botón: lo tratamos como saltar, si no la partida se quedaría colgada.
+  function onClose() {
+    if (!answered) answer(false);
+  }
+
+  confirm.addEventListener("click", onConfirm);
+  skip.addEventListener("click", onSkip);
+  dialog.addEventListener("close", onClose);
+  dialog.showModal();
+  skip.focus();
+}
+
 function start() {
   timers.clear();
+  stopFatality();
   ui.share.hidden = true;
   ui.shareHint.textContent = "";
+  // Remove the certificate button added by the last game. / Quita el botón de certificado de la partida anterior.
+  ui.overlay.querySelector(".cert-btn")?.remove();
   game = createGame();
+  shownGlitch = 0;
   document.documentElement.classList.remove("down");
+  document.documentElement.removeAttribute("data-glitch");
   ui.feed.replaceChildren();
   ui.overlay.hidden = true;
   for (const hole of holes) {
@@ -287,11 +419,28 @@ function end() {
     hole.button.disabled = true;
   }
 
+  if (game.damage >= MAX_DAMAGE) {
+    // Production is down: warning, then the fatality, then the results.
+    // Producción caída: aviso, luego el fatality y después los resultados.
+    showFatalityWarning(() => {
+      document.documentElement.classList.add("down");
+      showGameOver();
+    });
+  } else {
+    showGameOver();
+  }
+}
+
+function showGameOver() {
   const isRecord = game.score > record;
   if (isRecord) {
     record = game.score;
     store.set(RECORD_KEY, String(record));
   }
+
+  // The certificate unlocks at 500 points. / El certificado se desbloquea con 500 puntos.
+  const certUnlocked = game.score >= CERT_MIN_SCORE;
+  if (certUnlocked) store.set(CERT_KEY, String(game.score));
 
   const finalRank = rank(game);
   sound.play(finalRank === "down" ? "down" : finalRank === "legend" || isRecord ? "win" : "end");
@@ -304,11 +453,22 @@ function end() {
     el("p", {}, text),
     el("p", {}, stats),
     isRecord && el("p", {}, "⭐ New record! / ¡Nuevo récord!"),
+    certUnlocked &&
+      el(
+        "p",
+        { class: "cert-unlock" },
+        "🏅 500+ score unlocked your certificate! / ¡Certificado desbloqueado con 500+!",
+      ),
     verdict && el("p", { class: "verdict" }, verdict),
   );
   ui.share.hidden = false;
   ui.shareHint.textContent = "";
   ui.start.textContent = "🔁 Play again / Jugar otra vez";
+  if (certUnlocked) {
+    ui.overlay
+      .querySelector(".overlay-actions")
+      .append(el("a", { class: "btn cert-btn", href: "../certificate/" }, "🏅 Get your certificate / Tu certificado"));
+  }
   ui.overlay.hidden = false;
   ui.start.focus();
   document.documentElement.classList.toggle("down", game.damage >= MAX_DAMAGE);
@@ -346,6 +506,8 @@ document.addEventListener("keydown", (event) => {
   // Don't steal browser shortcuts (Ctrl+1 switches tab) or repeat on a held key.
   // No robar atajos del navegador (Ctrl+1 cambia de pestaña) ni repetir con la tecla pulsada.
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || !ui.overlay.hidden) return;
+  // Keys do nothing while the warning dialog is open. / Las teclas no hacen nada con el aviso abierto.
+  if (ui.fatalityDialog.open) return;
   const index = holeForKey(event.key);
   if (index !== null) hit(index);
 });

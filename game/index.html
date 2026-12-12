@@ -102,14 +102,32 @@
       </ul>
 
       <nav class="links" aria-label="More / Más">
-        <a class="btn secondary" href="../certificate/"
-          >🏅 Survived? Get your certificate / ¿Sobreviviste? Tu certificado</a
-        >
+        <a class="btn secondary" href="../certificate/" id="cert-link">🏅 Get your certificate! / ¡Tu certificado!</a>
       </nav>
     </main>
     <footer class="site-footer">
       © 2026 Shema · <a href="https://github.com/jbalaguersalas/The-last-Push-ByJavier">GitHub</a> ·
       <a href="https://github.com/jbalaguersalas/The-last-Push-ByJavier/blob/main/LICENSE">MIT</a>
     </footer>
+
+    <!-- Photosensitivity warning before the fatality / Aviso antes del fatality -->
+    <dialog id="fatality-dialog" aria-labelledby="fatality-title">
+      <h2 id="fatality-title">⚠️ Photosensitivity warning / Aviso de fotosensibilidad</h2>
+      <p>
+        The following effect contains rapid flashing colours that may affect people with photosensitive epilepsy.
+        <br />
+        <span lang="es"
+          >El siguiente efecto contiene destellos rápidos que pueden afectar a personas con epilepsia
+          fotosensible.</span
+        >
+      </p>
+      <div class="dialog-actions">
+        <button class="btn secondary" id="fatality-skip">Skip / Saltar</button>
+        <button class="btn" id="fatality-confirm">💀 Watch the fatality</button>
+      </div>
+    </dialog>
+
+    <!-- Fatality countdown banner / Cuenta atrás del fatality -->
+    <div class="fatality-countdown" id="fatality-countdown" hidden aria-live="assertive" aria-atomic="true"></div>
   </body>
 </html>

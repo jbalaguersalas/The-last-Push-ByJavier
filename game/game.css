@@ -394,28 +394,45 @@ html.down body {
    Each level adds to the previous one. The board and the buttons always stay usable.
    Cada nivel se suma al anterior. El tablero y los botones siempre se pueden usar. */
 
-/* 1 · Comic Sans creeps in / Se cuela la Comic Sans */
+/* 1 · Comic Sans invades everything / La Comic Sans lo invade todo */
 html[data-glitch] .page-title,
 html[data-glitch] .page-lead,
-html[data-glitch] .label {
+html[data-glitch] .label,
+html[data-glitch] .feed,
+html[data-glitch] .hud b,
+html[data-glitch] .challenge {
   font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive;
 }
 
-/* 2 · The text starts to tilt / El texto empieza a torcerse */
+/* 2 · Things tilt and jump / Las cosas se tuercen y saltan */
 html[data-glitch="2"] .page-title,
 html[data-glitch="3"] .page-title,
 html[data-glitch="4"] .page-title,
 html[data-glitch="5"] .page-title {
-  transform: rotate(-2.5deg);
+  transform: rotate(-3.5deg) skewX(-4deg);
+  display: inline-block;
 }
 html[data-glitch="2"] .hud > div:nth-child(odd),
 html[data-glitch="3"] .hud > div:nth-child(odd),
 html[data-glitch="4"] .hud > div:nth-child(odd),
 html[data-glitch="5"] .hud > div:nth-child(odd) {
-  transform: rotate(1.5deg) translateY(3px);
+  transform: rotate(2deg) translateY(4px);
+}
+html[data-glitch="2"] .hud > div:nth-child(even),
+html[data-glitch="3"] .hud > div:nth-child(even),
+html[data-glitch="4"] .hud > div:nth-child(even),
+html[data-glitch="5"] .hud > div:nth-child(even) {
+  transform: rotate(-2deg) translateY(-4px);
+}
+html[data-glitch="2"] .site-nav,
+html[data-glitch="3"] .site-nav,
+html[data-glitch="4"] .site-nav,
+html[data-glitch="5"] .site-nav {
+  letter-spacing: 0.3em;
+  word-spacing: 1em;
 }
 
-/* 3 · Colours get weird / Los colores se vuelven raros */
+/* 3 · Psychedelic colours / Colores psicodélicos */
 html[data-glitch="3"] body,
 html[data-glitch="4"] body,
 html[data-glitch="5"] body {
@@ -427,14 +444,26 @@ html[data-glitch="4"] .page-title,
 html[data-glitch="5"] .page-title {
   color: #ffef5c;
   text-shadow:
-    3px 3px 0 #ff00aa,
-    -3px -2px 0 #00e5ff;
+    4px 4px 0 #ff00aa,
+    -4px -3px 0 #00e5ff,
+    8px 0 0 #ff0000;
+}
+html[data-glitch="3"] .hud,
+html[data-glitch="4"] .hud,
+html[data-glitch="5"] .hud {
+  filter: hue-rotate(90deg) saturate(2);
+}
+html[data-glitch="3"] .feed,
+html[data-glitch="4"] .feed,
+html[data-glitch="5"] .feed {
+  color: #ff4fd8;
+  font-size: 15px;
 }
 
-/* 4 · The header shakes and the scoreboard flips / La cabecera tiembla y el marcador se gira */
+/* 4 · Header shakes, nav flips, scoreboard mirrors / Sacudidas, nav al revés, marcador espejo */
 html[data-glitch="4"] .top,
 html[data-glitch="5"] .top {
-  animation: glitch-shake 0.4s steps(2) infinite;
+  animation: glitch-shake 0.25s steps(3) infinite;
 }
 html[data-glitch="4"] .hud > div:nth-child(2),
 html[data-glitch="5"] .hud > div:nth-child(2) {
@@ -444,22 +473,43 @@ html[data-glitch="4"] .site-nav,
 html[data-glitch="5"] .site-nav {
   transform: rotate(180deg);
 }
+html[data-glitch="4"] body,
+html[data-glitch="5"] body {
+  animation: glitch-shift 0.6s steps(2) infinite;
+}
+@keyframes glitch-shift {
+  50% {
+    filter: hue-rotate(60deg) brightness(1.3);
+    letter-spacing: 0.05em;
+  }
+}
 
-/* 5 · Full Javier: stripes, rainbow and a banner / Javier total: rayas, arcoíris y un banner */
+/* 5 · Full Javier: total chaos, stripes, spinning, banner / Javier total: caos absoluto */
 html[data-glitch="5"] body {
   background:
-    repeating-linear-gradient(45deg, rgba(255, 255, 0, 0.1) 0 24px, rgba(255, 0, 255, 0.1) 24px 48px),
+    repeating-linear-gradient(45deg, rgba(255, 255, 0, 0.15) 0 24px, rgba(255, 0, 255, 0.15) 24px 48px),
     radial-gradient(circle at 50% 0, var(--bg-glow), var(--bg) 900px) no-repeat var(--bg);
+  animation: glitch-shift 0.3s steps(2) infinite;
 }
 html[data-glitch="5"] .page-title {
-  animation: glitch-hue 2s linear infinite;
+  animation:
+    glitch-hue 1s linear infinite,
+    glitch-shake 0.4s steps(2) infinite;
 }
-/* Room for the banner so it never covers the board. / Espacio para el banner: nunca tapa el tablero. */
+html[data-glitch="5"] .hud {
+  filter: hue-rotate(90deg) saturate(3) contrast(1.5);
+  animation: glitch-shake 0.5s steps(2) infinite;
+}
+html[data-glitch="5"] .site-nav {
+  transform: rotate(180deg) scaleX(-1);
+  background: #ff00ff;
+  color: #00ff00;
+}
 html[data-glitch="5"] body {
   padding-bottom: 48px;
 }
 html[data-glitch="5"] body::after {
-  content: "🔥 git push --force by Javier · tests are optional · it works on my machine 🔥";
+  content: "🔥 git push --force by Javier · !important everywhere · it works on my machine · Comic Sans is best 🔥";
   position: fixed;
   left: 0;
   right: 0;
@@ -472,20 +522,29 @@ html[data-glitch="5"] body::after {
     700 14px/1.4 "Comic Sans MS",
     cursive;
   text-align: center;
+  animation: glitch-shift 0.4s steps(1) infinite;
 }
 
-/* The board is never broken: Javier needs you to keep playing.
-   El tablero nunca se rompe: Javier necesita que sigas jugando. */
+/* The board is NEVER broken: Javier needs you to keep playing.
+   El tablero NUNCA se rompe: Javier necesita que sigas jugando. */
 html[data-glitch] .board,
 html[data-glitch] .board *,
 html[data-glitch] .overlay,
 html[data-glitch] .overlay * {
   font-family: var(--font);
+  animation: none;
+  filter: none;
+  transform: none;
+  letter-spacing: initial;
+  word-spacing: initial;
 }
 
 @keyframes glitch-shake {
-  50% {
-    translate: 3px -2px;
+  33% {
+    translate: 4px -3px;
+  }
+  66% {
+    translate: -3px 2px;
   }
 }
 
@@ -497,7 +556,131 @@ html[data-glitch] .overlay * {
 
 @media (prefers-reduced-motion: reduce) {
   html[data-glitch] .top,
-  html[data-glitch] .page-title {
+  html[data-glitch] .page-title,
+  html[data-glitch] body {
     animation: none;
   }
+}
+
+/* ----- Fatality warning dialog / Diálogo de aviso ----- */
+
+#fatality-dialog {
+  max-width: 460px;
+  padding: 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+#fatality-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+#fatality-dialog h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* ----- Fatality: 20 seconds of chaos / 20 segundos de caos ----- */
+
+.fatality-countdown {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  padding: 10px 16px;
+  background: #ff0000;
+  color: #fff;
+  font:
+    900 18px/1.3 "Comic Sans MS",
+    cursive;
+  text-align: center;
+  animation: fatality-banner 0.4s steps(1) infinite;
+}
+
+@keyframes fatality-banner {
+  50% {
+    background: #000;
+    color: #ff0;
+  }
+}
+
+html[data-fatality] body {
+  animation: fatality-flash 0.18s steps(2) infinite;
+  overflow: hidden;
+}
+
+@keyframes fatality-flash {
+  0% {
+    filter: hue-rotate(0deg) invert(0) brightness(1.4) contrast(1.2);
+  }
+  50% {
+    filter: hue-rotate(180deg) invert(1) brightness(0.6) contrast(1.5);
+  }
+}
+
+.fatality-popup {
+  position: fixed;
+  min-width: 200px;
+  max-width: 280px;
+  background: #c0c0c0;
+  border: 2px solid #fff;
+  border-top-color: #000;
+  border-left-color: #000;
+  border-right-color: #808080;
+  border-bottom-color: #808080;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+.fatality-popup-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 6px;
+  background: #000080;
+  color: #fff;
+  font:
+    700 11px/1.4 system-ui,
+    sans-serif;
+}
+
+.fatality-popup-body {
+  padding: 10px 12px;
+  font:
+    12px/1.5 system-ui,
+    sans-serif;
+  color: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-fatality] body {
+    animation: fatality-calm 3s linear infinite;
+  }
+
+  @keyframes fatality-calm {
+    to {
+      filter: hue-rotate(360deg);
+    }
+  }
+
+  .fatality-countdown {
+    animation: none;
+  }
+}
+
+/* Certificate unlock message / Mensaje de desbloqueo del certificado */
+.cert-unlock {
+  color: #ffd60a;
+  font-weight: 700;
 }
