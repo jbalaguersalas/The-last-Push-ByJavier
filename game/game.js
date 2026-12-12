@@ -116,6 +116,9 @@ const GLITCH_MESSAGES = [
   "🌊 Javier: “Deleting the CSS is a refactor.” / “Borrar el CSS es un refactor.”",
   "📺 Javier: “The noise is a feature.” / “El ruido es una función.”",
   "👑 Javier: “Production is my test environment.” / “Producción es mi entorno de pruebas.”",
+  "🧑‍💻 Javier: “I'm in. Don't worry, I'm a professional.” / “Estoy dentro. Tranquilo, soy profesional.”",
+  "🌧️ Javier: “It's not a bug, it's the Matrix.” / “No es un bug, es la Matrix.”",
+  "☠️ Javier: “I've hacked myself. Again.” / “Me he hackeado a mí mismo. Otra vez.”",
 ];
 
 // Name of each level, shown on screen. Index = level (0 = clean).
@@ -130,6 +133,9 @@ const GLITCH_NAMES = [
   "🌊 Melting / Derritiéndose",
   "📺 Interference / Interferencias",
   "💀 Full Javier / Javier total",
+  "🧑‍💻 Hacked / Hackeado",
+  "🌧️ Matrix / Matrix",
+  "☠️ Total hack / Hackeo total",
 ];
 
 // What we say when Javier is caught and the page gets repaired (one message per level repaired).

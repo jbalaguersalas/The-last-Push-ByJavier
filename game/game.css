@@ -566,6 +566,123 @@ html[data-glitch~="8"] .combo {
   animation: glitch-shake 0.4s steps(2) infinite;
 }
 
+/* 9 · Hacked: green terminal, monospace everywhere / Hackeado: terminal verde, todo en monoespaciado */
+html[data-glitch~="9"] body {
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 255, 65, 0.07) 0 1px, transparent 1px 3px),
+    radial-gradient(circle at 50% 0, #003b12, #000 900px) no-repeat #000;
+  animation: none;
+}
+html[data-glitch~="9"] .page-title,
+html[data-glitch~="9"] .page-lead,
+html[data-glitch~="9"] .label,
+html[data-glitch~="9"] .feed,
+html[data-glitch~="9"] .hud b,
+html[data-glitch~="9"] .combo,
+html[data-glitch~="9"] .status,
+html[data-glitch~="9"] .site-nav,
+html[data-glitch~="9"] .challenge {
+  font-family: "Courier New", Consolas, monospace;
+  color: #00ff41;
+  text-shadow: 0 0 8px #00ff41;
+}
+html[data-glitch~="9"] .site-nav {
+  background: #001a07;
+  transform: none;
+}
+html[data-glitch~="9"] .hud {
+  filter: none;
+  animation: none;
+}
+html[data-glitch~="9"] .hud > div {
+  border-color: #00ff41;
+  box-shadow: 0 0 10px #00ff41;
+  background: #000;
+}
+html[data-glitch~="9"] body::after {
+  content: "root@prod:~# rm -rf / --no-preserve-root  ·  ACCESS GRANTED  ·  JAVIER OWNS YOUR PROD  ·  sudo make me a sandwich";
+  background: #000;
+  color: #00ff41;
+  font:
+    700 14px/1.4 "Courier New",
+    monospace;
+  text-shadow: 0 0 8px #00ff41;
+}
+
+/* 10 · Rain of code and RGB split / Lluvia de código y colores separados */
+html[data-glitch~="10"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 14px, rgba(0, 255, 65, 0.55) 14px 16px, transparent 16px 31px),
+    repeating-linear-gradient(0deg, #000 0 6px, transparent 6px 22px);
+  background-blend-mode: multiply;
+  animation: code-rain 1.2s linear infinite;
+}
+html[data-glitch~="10"] .page-title,
+html[data-glitch~="10"] .status {
+  text-shadow:
+    3px 0 0 #ff0040,
+    -3px 0 0 #00e5ff,
+    0 0 12px #00ff41;
+}
+/* Small shadow on the numbers so they stay readable. / Sombra pequeña en los números para que se lean. */
+html[data-glitch~="10"] .hud b {
+  text-shadow:
+    1px 0 0 #ff0040,
+    -1px 0 0 #00e5ff;
+}
+html[data-glitch~="10"] .page-title,
+html[data-glitch~="10"] .page-lead,
+html[data-glitch~="10"] .hud {
+  animation: glitch-tear 0.9s steps(1) infinite;
+}
+html[data-glitch~="10"] .site-nav {
+  animation: glitch-tear 1.3s steps(1) infinite;
+}
+
+/* 11 · Total hack: HACKED watermark, fake terminal, blinking cursor / Hackeo total */
+html[data-glitch~="11"] body {
+  cursor: crosshair;
+}
+html[data-glitch~="11"] .status::after {
+  content: " █";
+  animation: cursor-blink 0.7s steps(1) infinite;
+}
+html[data-glitch~="11"] .page-title::after {
+  content: " [HACKED]";
+  font-size: 0.35em;
+  color: #ff0040;
+  text-shadow: 0 0 10px #ff0040;
+  animation: cursor-blink 1s steps(1) infinite;
+}
+html[data-glitch~="11"]::after {
+  content: "> connecting to prod...\A> bypassing tests... OK\A> deleting CI... OK\A> git push --force origin main\A> 0 reviewers found\A> ACCESS GRANTED\A> pwned by Javier_";
+  position: fixed;
+  right: 12px;
+  top: 90px;
+  z-index: 2;
+  pointer-events: none;
+  white-space: pre;
+  padding: 8px 12px;
+  border: 1px solid #00ff41;
+  background: rgba(0, 0, 0, 0.75);
+  color: #00ff41;
+  font:
+    12px/1.5 "Courier New",
+    monospace;
+  opacity: 0.8;
+}
+@media (max-width: 1000px) {
+  html[data-glitch~="11"]::after {
+    display: none; /* too small to fit without covering the board / no cabe sin tapar el tablero */
+  }
+}
+
 /* The board is NEVER broken: Javier needs you to keep playing.
    El tablero NUNCA se rompe: Javier necesita que sigas jugando. */
 html[data-glitch] .board,
@@ -595,11 +712,51 @@ html[data-glitch] .overlay * {
   }
 }
 
+/* The screen "tears": a block jumps sideways for an instant. / La pantalla se "parte": un bloque salta de lado. */
+@keyframes glitch-tear {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  8% {
+    translate: -12px 0;
+    skew: 8deg;
+  }
+  12% {
+    translate: 14px 0;
+  }
+  16% {
+    translate: 0 0;
+  }
+  60% {
+    translate: 6px -2px;
+    skew: -5deg;
+  }
+  64% {
+    translate: 0 0;
+  }
+}
+
+@keyframes code-rain {
+  to {
+    background-position:
+      0 0,
+      0 44px;
+  }
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html[data-glitch] .top,
-  html[data-glitch] .page-title,
-  html[data-glitch] body {
-    animation: none;
+  html[data-glitch],
+  html[data-glitch]::before,
+  html[data-glitch]::after,
+  html[data-glitch] * {
+    animation: none !important;
   }
 }
 

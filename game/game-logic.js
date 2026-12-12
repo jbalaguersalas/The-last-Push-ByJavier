@@ -40,7 +40,7 @@ export function createGame() {
 // Hitting a test breaks the page one level. Catching Javier repairs it one level.
 // Golpear un test rompe la página un nivel. Pillar a Javier la repara un nivel.
 
-export const MAX_GLITCH = 8;
+export const MAX_GLITCH = 11;
 
 /** How broken the page is, from 0 (clean) to MAX_GLITCH. / Cuánto se ha roto la página, de 0 a MAX_GLITCH. */
 export function glitchLevel(game) {
