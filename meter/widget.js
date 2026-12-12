@@ -13,10 +13,26 @@
 // Vive en un Shadow DOM: nunca toca los estilos de la web donde se pega.
 
 import { analyse } from "./rules.js";
-import { scanPage } from "./scan.js";
+import { findProblems, scanPage } from "./scan.js";
 
 const HOME = "https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/";
 const ROOT_TAG = "javier-meter";
+
+// Which list of elements each rule points at. Rules with no single element (like a missing <title>) are not here.
+// Qué lista de elementos señala cada regla. Las reglas sin un elemento concreto no están aquí.
+const ELEMENTS_OF_RULE = {
+  alt: "alt",
+  names: "names",
+  labels: "labels",
+  inline: "inline",
+  comic: "comic",
+  blank: "blank",
+  http: "http",
+};
+
+// Enough boxes to see the problem, not so many that the page slows down.
+// Suficientes recuadros para ver el fallo, sin ralentizar la página.
+const MAX_MARKS = 50;
 
 // Errors seen while the page is open (only counted, never sent). / Errores vistos (solo se cuentan, nunca se envían).
 let consoleErrors = 0;
@@ -38,6 +54,9 @@ const TEXT = {
     more: "What is this?",
     close: "Close",
     javier: "Javier says",
+    fix: "How to fix it",
+    show: "Show where",
+    hide: "Hide marks",
   },
   es: {
     label: "javierizado",
@@ -47,6 +66,9 @@ const TEXT = {
     more: "¿Qué es esto?",
     close: "Cerrar",
     javier: "Javier dice",
+    fix: "Cómo arreglarlo",
+    show: "Ver dónde",
+    hide: "Ocultar marcas",
   },
 };
 
@@ -80,10 +102,87 @@ function mount() {
     chipText,
   );
   const panel = el("section", { class: "panel", id: "jm-panel", "aria-label": t.title, hidden: "" });
+
+  // Boxes drawn over the page to show where a problem is. They live in our Shadow DOM, so the page never changes.
+  // Recuadros sobre la página para ver dónde está un fallo. Viven en nuestro Shadow DOM: la página no cambia.
+  const marks = el("div", { class: "marks", "aria-hidden": "true" });
+  let marked = null; // id of the rule shown on the page / regla que se señala en la página
+  let markedNodes = [];
+
   shadow.append(
     el("link", { rel: "stylesheet", href: STYLES_URL }),
+    marks,
     el("div", { class: `wrap ${options.position}` }, panel, chip),
   );
+
+  function drawMarks() {
+    const boxes = markedNodes
+      .slice(0, MAX_MARKS)
+      .map((node) => node.getBoundingClientRect())
+      .filter((box) => box.width > 0 && box.height > 0); // hidden elements have no box / los ocultos no tienen recuadro
+    marks.replaceChildren(
+      ...boxes.map((box) => {
+        const mark = el("div", { class: "mark" });
+        Object.assign(mark.style, {
+          left: `${box.left}px`,
+          top: `${box.top}px`,
+          width: `${box.width}px`,
+          height: `${box.height}px`,
+        });
+        return mark;
+      }),
+    );
+  }
+
+  function clearMarks() {
+    marked = null;
+    markedNodes = [];
+    marks.replaceChildren();
+  }
+
+  // Shows the boxes of one rule, or hides them if they are already shown.
+  // Muestra los recuadros de una regla, o los oculta si ya se ven.
+  function toggleMarks(id) {
+    if (marked === id) {
+      clearMarks();
+    } else {
+      marked = id;
+      markedNodes = findProblems(document, { ignore })[ELEMENTS_OF_RULE[id]];
+      markedNodes[0]?.scrollIntoView({ block: "center" });
+      drawMarks();
+    }
+    render();
+  }
+
+  // Keep the boxes on their elements while the page scrolls or resizes.
+  // Los recuadros siguen a su elemento al hacer scroll o cambiar el tamaño.
+  for (const type of ["scroll", "resize"]) {
+    addEventListener(
+      type,
+      () => {
+        if (marked) drawMarks();
+      },
+      { capture: true, passive: true },
+    );
+  }
+
+  // One rule in the list: what Javier did, the fix, and a button to see it on the page.
+  // Un fallo de la lista: lo que hizo Javier, cómo arreglarlo y un botón para verlo en la página.
+  function issueItem(issue) {
+    const item = el(
+      "li",
+      {},
+      el("b", {}, `${issue[options.lang]} · ${issue.count}`),
+      el("small", {}, `${t.javier}: “${issue.javier}”`),
+      el("p", { class: "fix" }, `🔧 ${t.fix}: ${issue.fix[options.lang]}`),
+    );
+    if (ELEMENTS_OF_RULE[issue.id]) {
+      const show = el("button", { class: "act", type: "button" }, marked === issue.id ? t.hide : t.show);
+      show.addEventListener("click", () => toggleMarks(issue.id));
+      item.append(show);
+    }
+    return item;
+  }
 
   function render() {
     const { score, grade, issues } = analyse(scanPage(document, { ignore, consoleErrors }));
@@ -91,25 +190,15 @@ function mount() {
     chipText.textContent = `💀 ${score}% ${t.label}`;
     chip.setAttribute("aria-label", `${t.title}: ${score}% ${t.label}, ${grade.letter}`);
 
-    const list = issues.length
-      ? el(
-          "ul",
-          {},
-          ...issues.map((issue) =>
-            el(
-              "li",
-              {},
-              el("b", {}, `${issue[options.lang]} · ${issue.count}`),
-              el("small", {}, `${t.javier}: “${issue.javier}”`),
-            ),
-          ),
-        )
-      : el("p", { class: "verdict" }, t.none);
+    const list = issues.length ? el("ul", {}, ...issues.map(issueItem)) : el("p", { class: "verdict" }, t.none);
 
     const gradeBadge = el("span", { class: "grade" }, grade.letter);
     gradeBadge.style.background = grade.colour;
     const rescan = el("button", { class: "act", type: "button" }, `🔁 ${t.rescan}`);
-    rescan.addEventListener("click", render);
+    rescan.addEventListener("click", () => {
+      clearMarks();
+      render();
+    });
     const close = el("button", { class: "act", type: "button" }, t.close);
     close.addEventListener("click", () => toggle(false));
 
@@ -131,8 +220,12 @@ function mount() {
   function toggle(open = panel.hidden) {
     panel.hidden = !open;
     chip.setAttribute("aria-expanded", String(open));
-    if (open) render();
-    else chip.focus();
+    if (open) {
+      render();
+    } else {
+      clearMarks();
+      chip.focus();
+    }
   }
 
   chip.addEventListener("click", () => toggle());

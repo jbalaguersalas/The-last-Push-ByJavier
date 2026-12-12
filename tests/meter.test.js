@@ -58,6 +58,13 @@ test("issues are sorted from worst to least bad / los fallos van del peor al men
   assert.ok(issues[0].penalty >= issues[1].penalty);
 });
 
+test("every rule has a fix tip in English and Spanish / cada regla tiene un consejo en inglés y español", () => {
+  for (const rule of RULES) {
+    assert.ok(rule.fix.en.length > 0, `${rule.id} needs an English fix`);
+    assert.ok(rule.fix.es.length > 0, `${rule.id} needs a Spanish fix`);
+  }
+});
+
 test("partial problems give a partial score / los fallos parciales dan una nota parcial", () => {
   const { score } = analyse({ ...CLEAN, imagesWithoutAlt: 5 });
   assert.ok(score > 0 && score < 25, String(score));

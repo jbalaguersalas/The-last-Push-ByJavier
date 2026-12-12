@@ -110,8 +110,8 @@ Insignia para el README: `javier blame` la imprime con la nota real, o se crea e
 `[![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)`
 
 ### Cómo funciona
-- **`scan.js`** lee la página **solo en el navegador** (`scanPage(document, { ignore, consoleErrors })`) y devuelve una lista de números (`PageFacts`).
-- **`rules.js`** convierte esos números en una nota con `analyse(facts)`, que devuelve `{ score, grade, issues }`. Es una función pura, con tests.
+- **`scan.js`** lee la página **solo en el navegador** (`scanPage(document, { ignore, consoleErrors })`) y devuelve una lista de números (`PageFacts`). `findProblems` devuelve los elementos que fallan, para poder señalarlos.
+- **`rules.js`** convierte esos números en una nota con `analyse(facts)`, que devuelve `{ score, grade, issues }`. Cada fallo trae su consejo (`fix`). Es una función pura, con tests.
 - **`widget.js`** monta la insignia en un **Shadow DOM** (no toca los estilos de la web que lo usa) y carga `widget.css` desde un archivo, así que funciona aunque la web tenga una CSP estricta. No envía nada.
 
 ### Las 14 reglas y su peso (suman 100)
@@ -153,8 +153,8 @@ Insignia para el README: `javier blame` la imprime con la nota real, o se crea e
    - Fuentes de más de 3 familias.
    - Textos de enlace tipo "click aquí".
    - IDs duplicados.
-3. **Resaltar en la página** el elemento que falla al pulsar un fallo, con un contorno y desplazándose hasta él.
-4. **Cómo arreglarlo:** un consejo corto y un ejemplo de código en cada fallo.
+3. ~~**Resaltar en la página** el elemento que falla~~ ✅ Hecho: botón "Ver dónde" (máx. 50 recuadros, dibujados en el Shadow DOM). Solo en las reglas con elementos concretos (`alt`, `names`, `labels`, `inline`, `comic`, `blank`, `http`).
+4. ~~**Cómo arreglarlo:** un consejo corto en cada fallo~~ ✅ Hecho (campo `fix` EN/ES en cada regla). Falta un ejemplo de código.
 5. **Informe compartible:** "Mi portfolio: 4 % javierizado (A)", con enlace, imagen y certificado del Javierómetro.
 6. **Modo CI / CLI:** `npx javierometro https://miweb.com` con Playwright, que falle si pasa de X %. Como un "quality gate" de SonarQube, pero al revés.
 7. **Historial:** guardar la nota en `localStorage` y mostrar "↓ 12 % desde la última vez".

@@ -58,39 +58,67 @@ function importantRules(doc, ignore) {
   return count;
 }
 
+/** Elements matching a selector, without the ones the widget ignores. / Elementos que cumplen el selector, sin los del propio widget. */
+function select(doc, selector, ignore) {
+  return [...doc.querySelectorAll(selector)].filter((el) => !ignore(el));
+}
+
+/**
+ * The elements that break each rule, so the widget can point at them.
+ * Rules with no single element (like a missing <title>) are not listed.
+ * Los elementos que rompen cada regla, para señalarlos. Las reglas sin un elemento concreto no salen aquí.
+ *
+ * @param {Document} doc
+ * @param {{ ignore?: (node: Node | null) => boolean }} [options]
+ */
+export function findProblems(doc = document, { ignore = () => false } = {}) {
+  const controls = select(doc, CONTROL_SELECTOR, ignore);
+  const inputs = select(doc, INPUT_SELECTOR, ignore);
+  const isHttps = doc.location?.protocol === "https:";
+
+  return {
+    alt: select(doc, "img", ignore).filter((img) => !img.hasAttribute("alt")),
+    names: controls.filter((el) => !accessibleName(el, doc)),
+    labels: inputs.filter((input) => !hasLabel(input, doc)),
+    inline: select(doc, "[style]", ignore),
+    comic: select(doc, "body *", ignore)
+      .slice(0, 2000)
+      .filter((el) => /comic sans/i.test(getComputedStyle(el).fontFamily)),
+    blank: select(doc, 'a[target="_blank"]', ignore).filter((a) => !/noopener|noreferrer/i.test(a.rel)),
+    http: isHttps
+      ? select(doc, "img[src^='http:'], script[src^='http:'], link[href^='http:'], iframe[src^='http:']", ignore)
+      : [],
+  };
+}
+
 /**
  * @param {Document} doc
  * @param {{ ignore?: (node: Node | null) => boolean, consoleErrors?: number }} [options]
  *   ignore: skip the Javierómetro's own elements. / ignore: salta los elementos del propio Javierómetro.
  */
 export function scanPage(doc = document, { ignore = () => false, consoleErrors = 0 } = {}) {
-  const all = (selector) => [...doc.querySelectorAll(selector)].filter((el) => !ignore(el));
-  const images = all("img");
-  const controls = all(CONTROL_SELECTOR);
-  const inputs = all(INPUT_SELECTOR);
-  const isHttps = doc.location?.protocol === "https:";
+  const images = select(doc, "img", ignore);
+  const controls = select(doc, CONTROL_SELECTOR, ignore);
+  const inputs = select(doc, INPUT_SELECTOR, ignore);
+  const problems = findProblems(doc, { ignore });
 
   return {
     images: images.length,
-    imagesWithoutAlt: images.filter((img) => !img.hasAttribute("alt")).length,
+    imagesWithoutAlt: problems.alt.length,
     buttons: controls.length,
-    unnamedControls: controls.filter((el) => !accessibleName(el, doc)).length,
+    unnamedControls: problems.names.length,
     inputs: inputs.length,
-    unlabelledInputs: inputs.filter((input) => !hasLabel(input, doc)).length,
-    h1: all("h1").length,
+    unlabelledInputs: problems.labels.length,
+    h1: select(doc, "h1", ignore).length,
     headingSkips: headingSkips(doc),
     hasLang: doc.documentElement.lang ? 1 : 0,
     hasTitle: doc.title.trim() ? 1 : 0,
     hasViewport: doc.querySelector('meta[name="viewport"]') ? 1 : 0,
     importantRules: importantRules(doc, ignore),
-    inlineStyles: all("[style]").length,
-    comicSans: all("body *")
-      .slice(0, 2000)
-      .filter((el) => /comic sans/i.test(getComputedStyle(el).fontFamily)).length,
-    blankTargetsUnsafe: all('a[target="_blank"]').filter((a) => !/noopener|noreferrer/i.test(a.rel)).length,
-    httpResources: isHttps
-      ? all("img[src^='http:'], script[src^='http:'], link[href^='http:'], iframe[src^='http:']").length
-      : 0,
+    inlineStyles: problems.inline.length,
+    comicSans: problems.comic.length,
+    blankTargetsUnsafe: problems.blank.length,
+    httpResources: problems.http.length,
     consoleErrors,
   };
 }
