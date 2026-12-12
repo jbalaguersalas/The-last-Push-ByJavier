@@ -13,12 +13,14 @@ import {
   hitTeammate,
   holeForKey,
   javierEscaped,
+  lookalikeChance,
   nextCharacter,
   parseChallenge,
   parseRecord,
   rank,
   shareText,
   showTime,
+  teammateChance,
   tick,
 } from "../game/game-logic.js";
 
@@ -67,6 +69,22 @@ test("characters and ranks / personajes y rangos", () => {
   assert.equal(nextCharacter(0.9), "javier");
   assert.equal(rank({ ...createGame(), score: 300 }), "legend");
   assert.equal(rank({ ...createGame(), score: 10 }), "intern");
+});
+
+test("teammates get more common as time runs out / los compañeros salen más según pasa el tiempo", () => {
+  assert.equal(teammateChance(GAME_SECONDS), 0.2);
+  assert.equal(teammateChance(0), 0.4);
+  // Same roll, different moment: a teammate at the end, Javier at the start.
+  // Misma tirada, distinto momento: al final sale un compañero, al principio Javier.
+  assert.equal(nextCharacter(0.3, 0), "teammate");
+  assert.equal(nextCharacter(0.3, GAME_SECONDS), "javier");
+});
+
+test("lookalike teammates only in the second half / compañeros con cara de Javier solo en la segunda mitad", () => {
+  assert.equal(lookalikeChance(GAME_SECONDS), 0);
+  assert.equal(lookalikeChance(20), 0);
+  assert.equal(lookalikeChance(15), 0.5);
+  assert.equal(lookalikeChance(0), 0.5);
 });
 
 test("a double click on a caught Javier does nothing / un doble clic sobre un Javier pillado no hace nada", () => {

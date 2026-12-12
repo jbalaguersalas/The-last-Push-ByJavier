@@ -18,7 +18,11 @@ const POINTS_PER_TEAMMATE = -15;
 const DAMAGE_PER_TEAMMATE = 8;
 const MIN_SHOW_MS = 650;
 const START_SHOW_MS = 1400;
-const TEAMMATE_CHANCE = 0.2;
+// Teammates get more common, and some wear Javier's face, as the game goes on.
+// Los compañeros son más frecuentes, y algunos llevan la cara de Javier, según avanza la partida.
+const TEAMMATE_CHANCE_START = 0.2;
+const TEAMMATE_CHANCE_END = 0.4;
+const LOOKALIKE_CHANCE = 0.5;
 
 export function createGame() {
   return {
@@ -50,14 +54,29 @@ export function glitchLevel(game) {
 /** More broken page, more extra popups. / Página más rota, más avisos extra. */
 export const extraPopupChance = (brokenLevel) => 0.25 + brokenLevel * 0.05;
 
+/** How far the game has gone, from 0 (start) to 1 (time up). / Cuánto ha avanzado la partida, de 0 a 1. */
+const progressOf = (timeLeft) => 1 - timeLeft / GAME_SECONDS;
+
 /** How long Javier stays visible: shorter as time runs out. / Cuánto se ve a Javier: menos según pasa el tiempo. */
 export function showTime(timeLeft) {
-  const progress = 1 - timeLeft / GAME_SECONDS;
+  const progress = progressOf(timeLeft);
   return Math.round(START_SHOW_MS - (START_SHOW_MS - MIN_SHOW_MS) * progress);
 }
 
+/** Chance that a popup is a teammate: grows as time runs out. / Probabilidad de compañero: sube según pasa el tiempo. */
+export function teammateChance(timeLeft) {
+  return TEAMMATE_CHANCE_START + (TEAMMATE_CHANCE_END - TEAMMATE_CHANCE_START) * progressOf(timeLeft);
+}
+
 /** Decides who pops up: Javier most of the time, sometimes a teammate. / Decide quién sale: casi siempre Javier. */
-export const nextCharacter = (random = Math.random()) => (random < TEAMMATE_CHANCE ? "teammate" : "javier");
+export const nextCharacter = (random = Math.random(), timeLeft = GAME_SECONDS) =>
+  random < teammateChance(timeLeft) ? "teammate" : "javier";
+
+/**
+ * In the second half, some teammates wear a Javier face. Their tag and border still say TEAM.
+ * En la segunda mitad, algunos compañeros llevan cara de Javier. Su etiqueta y borde siguen diciendo TEAM.
+ */
+export const lookalikeChance = (timeLeft) => (progressOf(timeLeft) >= 0.5 ? LOOKALIKE_CHANCE : 0);
 
 function finish(game) {
   return { ...game, over: game.timeLeft <= 0 || game.damage >= MAX_DAMAGE };
