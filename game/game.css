@@ -85,6 +85,14 @@ html.down body {
   background: linear-gradient(90deg, #ff8800, #ff3b30);
 }
 
+/* Production status line, above the scoreboard. / Línea de estado de producción, encima del marcador. */
+.status {
+  margin: 0 0 10px;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-align: center;
+}
+
 .combo {
   height: 24px;
   margin: 10px 0 6px;
@@ -405,76 +413,76 @@ html[data-glitch] .challenge {
 }
 
 /* 2 · Things tilt and jump / Las cosas se tuercen y saltan */
-html[data-glitch="2"] .page-title,
-html[data-glitch="3"] .page-title,
-html[data-glitch="4"] .page-title,
-html[data-glitch="5"] .page-title {
+html[data-glitch~="2"] .page-title,
+html[data-glitch~="3"] .page-title,
+html[data-glitch~="4"] .page-title,
+html[data-glitch~="5"] .page-title {
   transform: rotate(-3.5deg) skewX(-4deg);
   display: inline-block;
 }
-html[data-glitch="2"] .hud > div:nth-child(odd),
-html[data-glitch="3"] .hud > div:nth-child(odd),
-html[data-glitch="4"] .hud > div:nth-child(odd),
-html[data-glitch="5"] .hud > div:nth-child(odd) {
+html[data-glitch~="2"] .hud > div:nth-child(odd),
+html[data-glitch~="3"] .hud > div:nth-child(odd),
+html[data-glitch~="4"] .hud > div:nth-child(odd),
+html[data-glitch~="5"] .hud > div:nth-child(odd) {
   transform: rotate(2deg) translateY(4px);
 }
-html[data-glitch="2"] .hud > div:nth-child(even),
-html[data-glitch="3"] .hud > div:nth-child(even),
-html[data-glitch="4"] .hud > div:nth-child(even),
-html[data-glitch="5"] .hud > div:nth-child(even) {
+html[data-glitch~="2"] .hud > div:nth-child(even),
+html[data-glitch~="3"] .hud > div:nth-child(even),
+html[data-glitch~="4"] .hud > div:nth-child(even),
+html[data-glitch~="5"] .hud > div:nth-child(even) {
   transform: rotate(-2deg) translateY(-4px);
 }
-html[data-glitch="2"] .site-nav,
-html[data-glitch="3"] .site-nav,
-html[data-glitch="4"] .site-nav,
-html[data-glitch="5"] .site-nav {
+html[data-glitch~="2"] .site-nav,
+html[data-glitch~="3"] .site-nav,
+html[data-glitch~="4"] .site-nav,
+html[data-glitch~="5"] .site-nav {
   letter-spacing: 0.3em;
   word-spacing: 1em;
 }
 
 /* 3 · Psychedelic colours / Colores psicodélicos */
-html[data-glitch="3"] body,
-html[data-glitch="4"] body,
-html[data-glitch="5"] body {
+html[data-glitch~="3"] body,
+html[data-glitch~="4"] body,
+html[data-glitch~="5"] body {
   --bg-glow: #3b0b4f;
   --accent: #ff4fd8;
 }
-html[data-glitch="3"] .page-title,
-html[data-glitch="4"] .page-title,
-html[data-glitch="5"] .page-title {
+html[data-glitch~="3"] .page-title,
+html[data-glitch~="4"] .page-title,
+html[data-glitch~="5"] .page-title {
   color: #ffef5c;
   text-shadow:
     4px 4px 0 #ff00aa,
     -4px -3px 0 #00e5ff,
     8px 0 0 #ff0000;
 }
-html[data-glitch="3"] .hud,
-html[data-glitch="4"] .hud,
-html[data-glitch="5"] .hud {
+html[data-glitch~="3"] .hud,
+html[data-glitch~="4"] .hud,
+html[data-glitch~="5"] .hud {
   filter: hue-rotate(90deg) saturate(2);
 }
-html[data-glitch="3"] .feed,
-html[data-glitch="4"] .feed,
-html[data-glitch="5"] .feed {
+html[data-glitch~="3"] .feed,
+html[data-glitch~="4"] .feed,
+html[data-glitch~="5"] .feed {
   color: #ff4fd8;
   font-size: 15px;
 }
 
 /* 4 · Header shakes, nav flips, scoreboard mirrors / Sacudidas, nav al revés, marcador espejo */
-html[data-glitch="4"] .top,
-html[data-glitch="5"] .top {
+html[data-glitch~="4"] .top,
+html[data-glitch~="5"] .top {
   animation: glitch-shake 0.25s steps(3) infinite;
 }
-html[data-glitch="4"] .hud > div:nth-child(2),
-html[data-glitch="5"] .hud > div:nth-child(2) {
+html[data-glitch~="4"] .hud > div:nth-child(2),
+html[data-glitch~="5"] .hud > div:nth-child(2) {
   transform: scaleX(-1);
 }
-html[data-glitch="4"] .site-nav,
-html[data-glitch="5"] .site-nav {
+html[data-glitch~="4"] .site-nav,
+html[data-glitch~="5"] .site-nav {
   transform: rotate(180deg);
 }
-html[data-glitch="4"] body,
-html[data-glitch="5"] body {
+html[data-glitch~="4"] body,
+html[data-glitch~="5"] body {
   animation: glitch-shift 0.6s steps(2) infinite;
 }
 @keyframes glitch-shift {
@@ -485,30 +493,30 @@ html[data-glitch="5"] body {
 }
 
 /* 5 · Full Javier: total chaos, stripes, spinning, banner / Javier total: caos absoluto */
-html[data-glitch="5"] body {
+html[data-glitch~="5"] body {
   background:
     repeating-linear-gradient(45deg, rgba(255, 255, 0, 0.15) 0 24px, rgba(255, 0, 255, 0.15) 24px 48px),
     radial-gradient(circle at 50% 0, var(--bg-glow), var(--bg) 900px) no-repeat var(--bg);
   animation: glitch-shift 0.3s steps(2) infinite;
 }
-html[data-glitch="5"] .page-title {
+html[data-glitch~="5"] .page-title {
   animation:
     glitch-hue 1s linear infinite,
     glitch-shake 0.4s steps(2) infinite;
 }
-html[data-glitch="5"] .hud {
+html[data-glitch~="5"] .hud {
   filter: hue-rotate(90deg) saturate(3) contrast(1.5);
   animation: glitch-shake 0.5s steps(2) infinite;
 }
-html[data-glitch="5"] .site-nav {
+html[data-glitch~="5"] .site-nav {
   transform: rotate(180deg) scaleX(-1);
   background: #ff00ff;
   color: #00ff00;
 }
-html[data-glitch="5"] body {
+html[data-glitch~="5"] body {
   padding-bottom: 48px;
 }
-html[data-glitch="5"] body::after {
+html[data-glitch~="5"] body::after {
   content: "🔥 git push --force by Javier · !important everywhere · it works on my machine · Comic Sans is best 🔥";
   position: fixed;
   left: 0;
@@ -523,6 +531,39 @@ html[data-glitch="5"] body::after {
     cursive;
   text-align: center;
   animation: glitch-shift 0.4s steps(1) infinite;
+}
+
+/* 6 · Broken: colour shadows and spaced labels / Roto: sombras de color y etiquetas separadas */
+html[data-glitch~="6"] .hud > div {
+  box-shadow:
+    3px 0 0 #ff00aa,
+    -3px 0 0 #00e5ff;
+}
+html[data-glitch~="6"] .label {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* 7 · Interference: scanlines over the page (they never block clicks) / Interferencias: líneas de TV (no bloquean clics) */
+html[data-glitch~="7"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.08;
+  background: repeating-linear-gradient(0deg, #000 0 2px, transparent 2px 4px);
+}
+html[data-glitch~="7"] .feed {
+  animation: glitch-shake 0.3s steps(2) infinite;
+}
+
+/* 8 · Full Javier: the numbers flicker too / Javier total: hasta los números parpadean */
+html[data-glitch~="8"] .hud b {
+  animation: glitch-hue 2s linear infinite;
+}
+html[data-glitch~="8"] .combo {
+  animation: glitch-shake 0.4s steps(2) infinite;
 }
 
 /* The board is NEVER broken: Javier needs you to keep playing.

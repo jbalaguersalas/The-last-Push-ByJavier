@@ -7,6 +7,7 @@ import {
   catchJavier,
   challengeResult,
   createGame,
+  extraPopupChance,
   glitchLevel,
   hitResult,
   hitTeammate,
@@ -44,13 +45,15 @@ const CHARACTERS = {
       "Friday deploy 🚀",
       "rm -rf tests/",
       "works on my machine",
+      "it's just a typo 🙈",
+      "I didn't touch prod 🫣",
     ],
   },
   teammate: {
     face: "🧪",
     tag: "TEAM",
     label: "teammate / compañero",
-    lines: ["Writing tests ✅", "Code review 👀", "Fixing Javier's bug", "Reading the docs 📚"],
+    lines: ["Writing tests ✅", "Code review 👀", "Fixing Javier's bug", "Reading the docs 📚", "Asking for review 🙏"],
   },
 };
 const CAUGHT_LINES = [
@@ -58,6 +61,7 @@ const CAUGHT_LINES = [
   "Blocked! / ¡Bloqueado!",
   "PR rejected / PR rechazada",
   "Not today / Hoy no",
+  "Force push denied / Force push denegado",
 ];
 
 const RANKS = {
@@ -87,6 +91,7 @@ const ui = {
   damage: $("#damage"),
   damageBar: $("#damage-bar"),
   combo: $("#combo"),
+  status: $("#status"),
   record: $("#record"),
   start: $("#start"),
   overlay: $("#overlay"),
@@ -100,14 +105,31 @@ const ui = {
   fatalityCountdown: $("#fatality-countdown"),
 };
 
-// What Javier says each time the page breaks a bit more (level 1 to 5).
-// Lo que dice Javier cada vez que la página se rompe un poco más (nivel 1 a 5).
+// What Javier says each time the page breaks a bit more (level 1 to 8).
+// Lo que dice Javier cada vez que la página se rompe un poco más (nivel 1 a 8).
 const GLITCH_MESSAGES = [
   "🔤 Javier: “Comic Sans is more readable.” / “La Comic Sans se lee mejor.”",
   "🙃 Javier: “It's not crooked, it's dynamic.” / “No está torcido, es dinámico.”",
   "🌈 Javier: “I've improved the colours.” / “He mejorado los colores.”",
   "📳 Javier: “It's a responsive animation.” / “Es una animación responsive.”",
   "💀 Javier: “Tests are optional. I've deleted them.” / “Los tests son opcionales. Los he borrado.”",
+  "🌊 Javier: “Deleting the CSS is a refactor.” / “Borrar el CSS es un refactor.”",
+  "📺 Javier: “The noise is a feature.” / “El ruido es una función.”",
+  "👑 Javier: “Production is my test environment.” / “Producción es mi entorno de pruebas.”",
+];
+
+// Name of each level, shown on screen. Index = level (0 = clean).
+// Nombre de cada nivel, en pantalla. Índice = nivel (0 = limpio).
+const GLITCH_NAMES = [
+  "🟢 Stable / Estable",
+  "🟡 Odd / Raro",
+  "🟠 Crooked / Torcido",
+  "🟣 Psychedelic / Psicodélico",
+  "🔴 Shaking / Temblando",
+  "🌀 Broken / Roto",
+  "🌊 Melting / Derritiéndose",
+  "📺 Interference / Interferencias",
+  "💀 Full Javier / Javier total",
 ];
 
 // What we say when Javier is caught and the page gets repaired (one message per level repaired).
@@ -250,8 +272,9 @@ let shownGlitch = 0;
 function renderGlitch() {
   const level = glitchLevel(game);
   if (level === shownGlitch) return;
+  // Lists every level reached ("1 2 3") so the CSS effects add up. / Lista los niveles alcanzados para que los efectos se sumen.
   if (level === 0) document.documentElement.removeAttribute("data-glitch");
-  else document.documentElement.dataset.glitch = String(level);
+  else document.documentElement.dataset.glitch = Array.from({ length: level }, (_, i) => i + 1).join(" ");
   if (level > shownGlitch) {
     say(GLITCH_MESSAGES[level - 1]);
     sound.play("glitch");
@@ -265,6 +288,7 @@ function renderGlitch() {
 
 function render() {
   renderGlitch();
+  ui.status.textContent = `Production / Producción: ${GLITCH_NAMES[glitchLevel(game)]}`;
   ui.score.textContent = game.score;
   ui.time.textContent = game.timeLeft;
   ui.damage.textContent = `${game.damage}%`;
@@ -286,7 +310,8 @@ function scheduleSpawn() {
   const delay = Math.max(320, 900 - (GAME_SECONDS - game.timeLeft) * 18);
   timers.after(delay, () => {
     popUp();
-    if (!game.over && Math.random() < 0.25) popUp();
+    // A broken page sends more extra Javiers. / Una página rota manda más Javieres extra.
+    if (!game.over && Math.random() < extraPopupChance(glitchLevel(game))) popUp();
     if (!game.over) scheduleSpawn();
   });
 }
@@ -452,6 +477,7 @@ function showGameOver() {
     el("h2", {}, title),
     el("p", {}, text),
     el("p", {}, stats),
+    el("p", {}, `🧨 Worst break / Peor rotura: ${GLITCH_NAMES[game.maxBroken]}`),
     isRecord && el("p", {}, "⭐ New record! / ¡Nuevo récord!"),
     certUnlocked &&
       el(
