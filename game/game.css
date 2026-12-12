@@ -795,6 +795,83 @@ html[data-glitch~="11"]::after {
   }
 }
 
+/* Board effects: they only paint on top and never catch clicks or hide text.
+   Efectos del tablero: solo pintan encima, nunca capturan clics ni tapan el texto. */
+
+/* 6 · Server LEDs flicker, faster as the page breaks more / Los LED parpadean, más rápido cuanto más roto */
+html[data-glitch~="6"] .hole::after {
+  animation: led-flicker 1.2s steps(1) infinite;
+}
+html[data-glitch~="9"] .hole::after {
+  animation: led-flicker 0.5s steps(1) infinite;
+}
+html[data-glitch~="11"] .hole::after {
+  animation: led-flicker 0.2s steps(1) infinite;
+}
+
+/* 8 · Cracked glass over the board / Cristal agrietado sobre el tablero */
+html[data-glitch~="8"] .board {
+  position: relative;
+}
+html[data-glitch~="8"] .board::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.35;
+  background:
+    linear-gradient(118deg, transparent 49.7%, #fff 50%, transparent 50.3%),
+    linear-gradient(32deg, transparent 39.8%, #fff 40%, transparent 40.2%),
+    linear-gradient(76deg, transparent 69.8%, #fff 70%, transparent 70.2%);
+}
+
+/* 10 · A green scan bar sweeps down the board / Una barra verde de escaneo baja por el tablero */
+html[data-glitch~="10"] .board::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 40px;
+  pointer-events: none;
+  background: linear-gradient(transparent, rgba(0, 255, 65, 0.25), transparent);
+  animation: scan-bar 2.4s linear infinite;
+}
+
+/* 11 · Red alarm frame around the whole board / Marco rojo de alarma alrededor del tablero */
+html[data-glitch~="11"] .arena::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  border: 2px solid #ff0040;
+  border-radius: 24px;
+  box-shadow: 0 0 18px #ff0040;
+  animation: alarm-blink 0.6s steps(1) infinite;
+}
+
+@keyframes led-flicker {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes scan-bar {
+  from {
+    transform: translateY(-40px);
+  }
+  to {
+    transform: translateY(calc(100% + 40px));
+  }
+}
+
+@keyframes alarm-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 /* The board is NEVER broken: Javier needs you to keep playing.
    El tablero NUNCA se rompe: Javier necesita que sigas jugando. */
 html[data-glitch] .board,
@@ -868,6 +945,11 @@ html[data-glitch] .overlay * {
   html[data-glitch]::before,
   html[data-glitch]::after,
   html[data-glitch] * {
+    animation: none !important;
+  }
+  html[data-glitch] .hole::after,
+  html[data-glitch] .board::before,
+  html[data-glitch] .arena::before {
     animation: none !important;
   }
 }
