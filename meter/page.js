@@ -6,6 +6,12 @@ import { initLang, t } from "../shared/lang.js";
 
 initLang();
 
+// One span per language: the CSS hides the one that doesn't match the page language.
+// Un span por idioma: el CSS oculta el que no coincide con el idioma de la página.
+function bilingualSpan(text) {
+  return [el("span", { lang: "en" }, text.en), el("span", { lang: "es" }, text.es)];
+}
+
 const SITE = "https://jbalaguersalas.github.io/The-last-Push-ByJavier";
 const WIDGET_SNIPPET = `<script type="module" src="${SITE}/meter/widget.js"></script>`;
 
@@ -114,18 +120,22 @@ function updateBadge() {
 
 function renderRules() {
   const total = RULES.reduce((sum, rule) => sum + rule.weight, 0);
+
+  // Render rule rows: Check | Weight | Javier says | How to fix
   $("#rules").replaceChildren(
     ...RULES.map((rule) =>
       el(
         "tr",
         {},
-        el("td", {}, t(rule)),
+        el("td", {}, bilingualSpan({ en: rule.en, es: rule.es })),
         el("td", {}, `${Math.round((rule.weight / total) * 100)}%`),
         el("td", {}, el("small", {}, `"${t(splitBilingual(rule.javier))}"`)),
         el("td", {}, el("small", {}, t(rule.fix))),
       ),
     ),
   );
+
+  // Render grade list: A+ 0% · A+ 4%, etc.
   let from = 0;
   $("#grades").replaceChildren(
     ...GRADES.map((grade) => {
