@@ -39,12 +39,14 @@ Un homenaje de humor (en **inglés y español**) a **Javier**, un desarrollador 
   - **☠️ Fatality-push**: ojos, arañas, ventanas de error, jumpscare y memes clásicos recreados con CSS (hitmarkers, MLG, logro desbloqueado, DEAL WITH IT, SUBSCRIBE, WASTED, Continuará, Dirigido por). Dura unos 20 s, sin acciones reales; se restaura con un botón o recargando. Sin imágenes con derechos.
 - **🕹 Juego "Atrapa a Javier"** (`game/`): tablero de 9 servidores, 30 segundos, combos, daño en producción, récord y rangos.
   - Teclado numérico, ratón o táctil.
-  - Javier 😈 "JAVIER" contra compañero 🧪 "TEAM", distinguibles sin depender del color.
-  - **La página se rompe**: golpea un test (2 niveles) o deja escapar a Javier (1 nivel); cada 3 Javieres seguidos reparan 1 nivel. Hay 7 niveles.
+  - Caras SVG propias (`game/faces.js`), sin imágenes de terceros. Javier y compañero se distinguen por la etiqueta "JAVIER"/"TEAM" y el borde, no solo por el color.
+  - **La página se rompe**: golpear un compañero rompe un nivel más (−15 puntos y 8 % de daño); pillar a Javier repara un nivel; si escapa, sube el daño en producción (12 %). Hay 12 niveles (0 a 11).
+  - **Dificultad**: según pasa el tiempo sale más compañero (20 % → 40 %), y en la segunda mitad algunos compañeros llevan cara de Javier.
+  - **Fotosensibilidad**: a partir del nivel 6 sale un aviso. "Saltar" activa el modo tranquilo, y `prefers-reduced-motion` también lo activa.
   - **Reto a un amigo** con `?beat=puntos`.
   - Sonidos opcionales.
   - **☠️ Fatality-push**: ojos, arañas, ventanas de error, jumpscare y memes clásicos recreados con CSS (hitmarkers, MLG, logro desbloqueado, DEAL WITH IT, SUBSCRIBE, WASTED, Continuará, Dirigido por). Sin imágenes con derechos.
-- **🏅 Certificado** (`certificate/`): "Sobreviví a Javier" dibujado en `<canvas>`, en PNG, en EN/ES y con número de certificado.
+- **🏅 Certificado** (`certificate/`): "Sobreviví a Javier" dibujado en `<canvas>`, en PNG, en EN/ES y con número de certificado. Se desbloquea con 500 puntos en el juego.
 - **📟 Javierómetro** (`meter/`): explicado en detalle en la sección 5.
 - **💖 Donaciones**: 3 niveles (3 €, 10 € y 25 €). Hay botón de Ko-fi en la portada y en los README, y botón **Sponsor** en GitHub (`.github/FUNDING.yml`).
 
