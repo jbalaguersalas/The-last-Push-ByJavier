@@ -177,7 +177,7 @@ const FATALITY_POPUPS = [
   "Critical: 2847 !important rules active",
   "ERROR: Tests deleted by rm -rf tests/",
   "Database: DROP TABLE users · by Javier (accidental)",
-  "Friday 17:59 · deploy started · no rollback plan",
+  "Friday 16:59 · deploy started · no rollback plan",
 ];
 let game = createGame();
 let record = parseRecord(store.get(RECORD_KEY));

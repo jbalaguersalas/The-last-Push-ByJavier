@@ -5,10 +5,10 @@ import { fridayStatus } from "../shared/delight.js";
 // Real dates: 31/12/2027 is a Friday (The Last Push). / Fechas reales: el 31/12/2027 es viernes.
 const at = (iso) => new Date(iso);
 
-test("17:59 on a Friday is the moment / el viernes a las 17:59 es el momento", () => {
-  const status = fridayStatus(at("2027-12-31T17:59:00"));
+test("16:59 on a Friday is the moment / el viernes a las 16:59 es el momento", () => {
+  const status = fridayStatus(at("2027-12-31T16:59:00"));
   assert.equal(status.alarm, true);
-  assert.match(status.en, /17:59/);
+  assert.match(status.en, /16:59/);
 });
 
 test("Friday afternoon raises the alarm / el viernes por la tarde salta la alarma", () => {

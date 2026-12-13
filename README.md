@@ -32,7 +32,7 @@
 
 ## 💡 What is this?
 
-**Javier** is a developer whose `git push` breaks any project. He isn't one specific person: every team has a Javier. The one who pushes to `main` on a Friday at 17:59, puts `!important` everywhere, says _"it works on my machine"_ and leaves the tests _"for later"_.
+**Javier** is a developer whose `git push` breaks any project. He isn't one specific person: every team has a Javier. The one who pushes to `main` on a Friday at 16:59, puts `!important` everywhere, says _"it works on my machine"_ and leaves the tests _"for later"_.
 
 He doesn't write code. He writes **incidents**. This repository is a tribute to incomplete, incorrect code that can break any project, and a tool to make sure yours isn't one of them.
 
@@ -62,7 +62,7 @@ The project has two halves:
 | ✅ Javier does | ❌ Javier doesn't |
 | --- | --- |
 | Push to `main` | Open pull requests |
-| Deploy on Friday at 17:59 | Answer Slack after 17:00 |
+| Deploy on Friday at 16:59 | Answer Slack after 17:00 |
 | Write `// TODO: tests` | Write tests |
 | Use `!important` | Know why |
 | Say _"it works on my machine"_ | Have the same machine as production |
@@ -78,7 +78,7 @@ The project has two halves:
 | 11:30 | Opens Stack Overflow. Copies the question, not the answer. |
 | 14:00 | Lunch. Production goes down. Coincidence. |
 | 16:00 | _"Who touched my code?"_ (It was him.) |
-| 16:59 | `git push --force` |
+| 16:58 | `git push --force` |
 | 17:00 | 🟢 Out of office. |
 
 ## 💬 Javier's code reviews
@@ -100,7 +100,7 @@ Every comment Javier has ever left on a pull request:
 | Neutral colours | Yellow, magenta and cyan stripes |
 | Working buttons | Buttons that run away from you |
 | 100% test coverage | `// TODO: tests` |
-| `main` protected | `git push --force` on Friday at 17:59 |
+| `main` protected | `git push --force` on Friday at 16:59 |
 | Commit: `feat: add login` | Commit: `final_final_v2_ok` |
 
 ## 📖 The Javier dictionary
@@ -132,8 +132,8 @@ What Javier says, and what it really means:
 | `404 Not Found` | Not found | The tests, the docs, and Javier during an incident. |
 | `409 Conflict` | Conflict | Solved by deleting your code. |
 | `418 I'm a teapot` | I'm a teapot | The most stable part of his API. |
-| `500 Internal Server Error` | Server error | Friday, 17:00. |
-| `503 Service Unavailable` | Service unavailable | Javier, from 18:01. |
+| `500 Internal Server Error` | Server error | Friday, 23:59. |
+| `503 Service Unavailable` | Service unavailable | Javier, at 17:00. |
 
 ## 🗣 Javier's daily stand-up
 
@@ -156,28 +156,26 @@ Javier:       Hello? You're breaking up... I think I have lag...
 
 ## 🪦 The Last Push
 
-> _"It's just a small CSS change."_ — Javier, 17:58, Friday, December 31st, 2027
+> _"It's just a small CSS change."_ — Javier, 16:55, Friday, December 31st, 2027
 
 **Official incident report · Severity: 💀💀💀💀💀**
 
-It was New Year's Eve. The office was empty. Everyone was going home to eat the twelve grapes. Everyone except Javier.
+It was New Year's Eve. The office was empty. Everyone was going home to eat the twelve grapes. Javier too, but first he pushed.
 
 | Time | What happened |
 | --- | --- |
-| **17:58** | Javier opens `styles.css`. "Just one line," he says. |
-| **17:59** | He adds `* { position: absolute !important; }`. |
-| **17:59** | `git commit -m "small fix"` |
-| **17:00** | `git push --force origin main` |
-| **17:00** | CI fails. Javier disables CI. |
-| **18:01** | Every element on the website is now in the top-left corner. All at once. Stacked. |
-| **18:03** | The "Buy" button is spinning. Nobody can click it. Sales: 0. |
-| **18:05** | The logo is upside down, in Comic Sans, and 400 px wide. |
-| **18:10** | The client calls. Javier answers: _"It works on my machine."_ |
-| **18:15** | Javier tries to revert. He runs `git reset --hard HEAD~47`. |
-| **18:16** | The last 47 commits, from 6 developers, disappear. |
-| **18:20** | Javier switches off his laptop. "It's a cache problem." |
-| **23:59** | The servers ring in the New Year with a `500 Internal Server Error`. |
-| **00:00** | Javier, eating grapes, writes his first resolution: _"Push more often."_ |
+| **16:55** | Javier opens `styles.css`. "Just one line," he says. |
+| **16:56** | He adds `* { position: absolute !important; }`. |
+| **16:57** | `git commit -m "small fix"` |
+| **16:58** | `git push --force origin main`. CI fails. Javier disables CI. |
+| **16:59** | Javier tries to revert. He runs `git reset --hard HEAD~47`. The last 47 commits, from 6 developers, disappear. |
+| **17:00** | Javier switches off his laptop. "It's a cache problem." He leaves. 🟢 |
+| **17:01** | Every element on the website is now in the top-left corner. All at once. Stacked. |
+| **17:03** | The "Buy" button is spinning. Nobody can click it. Sales: 0. |
+| **17:05** | The logo is upside down, in Comic Sans, and 400 px wide. |
+| **17:10** | The client calls. Nobody answers. |
+| **23:59** | The servers ring in the New Year with a `500 Internal Server Error`. Nobody is there to fix it. |
+| **00:00** | Happy New Year. Javier is not here. Nobody writes resolutions. |
 
 ### The diff
 

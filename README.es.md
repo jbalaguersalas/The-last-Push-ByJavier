@@ -32,7 +32,7 @@
 
 ## 💡 ¿Qué es esto?
 
-**Javier** es un desarrollador cuyo `git push` rompe cualquier proyecto. No es una persona concreta: todos los equipos tienen un Javier. El que sube a `main` un viernes a las 17:59, pone `!important` por todas partes, dice _"en mi máquina funciona"_ y deja los tests _"para luego"_.
+**Javier** es un desarrollador cuyo `git push` rompe cualquier proyecto. No es una persona concreta: todos los equipos tienen un Javier. El que sube a `main` un viernes a las 16:59, pone `!important` por todas partes, dice _"en mi máquina funciona"_ y deja los tests _"para luego"_.
 
 No escribe código. Escribe **incidencias**. Este repositorio es un homenaje al código incompleto, incorrecto y capaz de romper cualquier proyecto, y una herramienta para que el tuyo no sea uno de ellos.
 
@@ -62,7 +62,7 @@ El proyecto tiene dos mitades:
 | ✅ Javier sí | ❌ Javier no |
 | --- | --- |
 | Hace push a `main` | Abre pull requests |
-| Despliega el viernes a las 17:59 | Contesta en Slack después de las 17:00 |
+| Despliega el viernes a las 16:59 | Contesta en Slack después de las 17:00 |
 | Escribe `// TODO: tests` | Escribe tests |
 | Usa `!important` | Sabe por qué |
 | Dice _"en mi máquina funciona"_ | Tiene la misma máquina que producción |
@@ -78,7 +78,7 @@ El proyecto tiene dos mitades:
 | 11:30 | Abre Stack Overflow. Copia la pregunta, no la respuesta. |
 | 14:00 | Come. Producción se cae. Casualidad. |
 | 16:00 | _"¿Quién me ha tocado el código?"_ (Fue él.) |
-| 16:59 | `git push --force` |
+| 16:58 | `git push --force` |
 | 17:00 | 🟢 Fuera de la oficina. |
 
 ## 💬 Las code reviews de Javier
@@ -100,7 +100,7 @@ Todos los comentarios que Javier ha dejado en una pull request:
 | Colores neutros | Rayas amarillas, magenta y cian |
 | Botones que funcionan | Botones que huyen de ti |
 | 100% de cobertura de tests | `// TODO: tests` |
-| `main` protegida | `git push --force` un viernes a las 17:59 |
+| `main` protegida | `git push --force` un viernes a las 16:59 |
 | Commit: `feat: add login` | Commit: `final_final_v2_ok` |
 
 ## 📖 El diccionario de Javier
@@ -132,8 +132,8 @@ Lo que dice Javier, y lo que significa de verdad:
 | `404 Not Found` | No encontrado | Los tests, la documentación y Javier cuando hay una incidencia. |
 | `409 Conflict` | Conflicto | Resuelto borrando tu código. |
 | `418 I'm a teapot` | Soy una tetera | Lo más estable de su API. |
-| `500 Internal Server Error` | Error del servidor | Viernes, 17:00. |
-| `503 Service Unavailable` | Servicio no disponible | Javier, a partir de las 18:01. |
+| `500 Internal Server Error` | Error del servidor | Viernes, 23:59. |
+| `503 Service Unavailable` | Servicio no disponible | Javier, a las 17:00. |
 
 ## 🗣 El daily de Javier
 
@@ -156,28 +156,26 @@ Javier:       ¿Hola? Se me corta... creo que tengo lag...
 
 ## 🪦 El último push
 
-> _"Es solo un pequeño cambio de CSS."_ — Javier, 17:58, viernes 31 de diciembre de 2027
+> _"Es solo un pequeño cambio de CSS."_ — Javier, 16:55, viernes 31 de diciembre de 2027
 
 **Informe oficial de incidencia · Gravedad: 💀💀💀💀💀**
 
-Era Nochevieja. La oficina estaba vacía. Todos se iban a casa a comerse las uvas. Todos menos Javier.
+Era Nochevieja. La oficina estaba vacía. Todos se iban a casa a comerse las uvas. Javier también, pero antes hizo push.
 
 | Hora | Qué pasó |
 | --- | --- |
-| **17:58** | Javier abre `styles.css`. "Solo una línea", dice. |
-| **17:59** | Añade `* { position: absolute !important; }`. |
-| **17:59** | `git commit -m "small fix"` |
-| **17:00** | `git push --force origin main` |
-| **17:00** | La CI falla. Javier desactiva la CI. |
-| **18:01** | Todos los elementos de la web están ahora en la esquina superior izquierda. A la vez. Apilados. |
-| **18:03** | El botón de "Comprar" está girando. Nadie puede pulsarlo. Ventas: 0. |
-| **18:05** | El logo está boca abajo, en Comic Sans y mide 400 px. |
-| **18:10** | Llama el cliente. Javier responde: _"En mi máquina funciona."_ |
-| **18:15** | Javier intenta revertir. Ejecuta `git reset --hard HEAD~47`. |
-| **18:16** | Desaparecen los últimos 47 commits de 6 desarrolladores. |
-| **18:20** | Javier apaga el portátil. "Es un problema de caché." |
-| **23:59** | Los servidores reciben el Año Nuevo con un `500 Internal Server Error`. |
-| **00:00** | Javier, comiéndose las uvas, escribe su primer propósito: _"Hacer más push."_ |
+| **16:55** | Javier abre `styles.css`. "Solo una línea", dice. |
+| **16:56** | Añade `* { position: absolute !important; }`. |
+| **16:57** | `git commit -m "small fix"` |
+| **16:58** | `git push --force origin main`. La CI falla. Javier desactiva la CI. |
+| **16:59** | Javier intenta revertir. Ejecuta `git reset --hard HEAD~47`. Desaparecen los últimos 47 commits de 6 desarrolladores. |
+| **17:00** | Javier apaga el portátil. "Es un problema de caché." Se va. 🟢 |
+| **17:01** | Todos los elementos de la web están ahora en la esquina superior izquierda. A la vez. Apilados. |
+| **17:03** | El botón de "Comprar" está girando. Nadie puede pulsarlo. Ventas: 0. |
+| **17:05** | El logo está boca abajo, en Comic Sans y mide 400 px. |
+| **17:10** | Llama el cliente. Nadie contesta. |
+| **23:59** | Los servidores reciben el Año Nuevo con un `500 Internal Server Error`. Nadie está para arreglarlo. |
+| **00:00** | Feliz Año Nuevo. Javier no está. Nadie escribe propósitos. |
 
 ### El diff
 
