@@ -26,7 +26,7 @@ const TEXT = {
     survived: "ha sobrevivido, con valor y sin perder la cordura, a:",
     feats: [
       "El Último Push del 31/12/2027",
-      "Un git push --force un viernes a las 17:59",
+      "Un git push --force un viernes a las 16:59",
       "2.847 líneas de !important",
       'Una code review de Javier ("LGTM, no lo he leído")',
       'El "pequeño fix de CSS" de Javier',
@@ -53,7 +53,7 @@ const TEXT = {
     survived: "has survived, bravely and without losing their mind:",
     feats: [
       "The Last Push of 31/12/2027",
-      "A git push --force on a Friday at 17:59",
+      "A git push --force on a Friday at 16:59",
       "2,847 lines of !important",
       'A code review from Javier ("LGTM, didn\'t read it")',
       'Javier\'s "small CSS fix"',

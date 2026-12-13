@@ -13,7 +13,7 @@ export const POPUPS = [
   "It works on my machine.\nEn mi máquina funciona.",
   "Error 418: I'm a teapot (and Javier)",
   "Your tests have been deleted.\nTus tests han sido borrados.",
-  "Friday 17:59 detected.\nViernes 17:59 detectado. Deploying…",
+  "Friday 16:59 detected.\nViernes 16:59 detectado. Deploying…",
 ];
 
 export const CONSOLE_LINES = [

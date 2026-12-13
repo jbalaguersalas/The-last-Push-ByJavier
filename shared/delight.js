@@ -9,8 +9,8 @@
 export function fridayStatus(date = new Date()) {
   const day = date.getDay(); // 0 Sunday … 5 Friday
   const minutes = date.getHours() * 60 + date.getMinutes();
-  if (day === 5 && minutes === 17 * 60 + 59) {
-    return { en: "It's 17:59 on a Friday. It's time.", es: "Viernes, 17:59. Ha llegado la hora.", alarm: true };
+  if (day === 5 && minutes === 16 * 60 + 59) {
+    return { en: "It's 16:59 on a Friday. It's time.", es: "Viernes, 16:59. Ha llegado la hora.", alarm: true };
   }
   if (day === 5 && minutes >= 15 * 60) {
     return {
