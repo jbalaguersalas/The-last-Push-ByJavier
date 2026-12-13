@@ -44,6 +44,14 @@ test("output path only splits the file name / la ruta de salida solo separa el n
   }
 });
 
+test("fatality push is a harmless simulation / fatality push es una simulación inocua", () => {
+  const result = javier("fatality-push");
+  assert.equal(result.code, 0);
+  assert.match(result.out, /FATALITY/);
+  assert.match(result.out, /nothing happened|no ha pasado nada/i);
+  assert.ok(!result.out.includes("\u001b"));
+});
+
 test("javier.css is injected before </head>, even on one line / se inyecta antes de </head>, incluso en una línea", () => {
   const file = path.join(work, "one-line.html");
   writeFileSync(file, "<!doctype html><html><head><title>x</title></head><body>hi</body></html>\n");

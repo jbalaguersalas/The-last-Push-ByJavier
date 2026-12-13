@@ -45,6 +45,10 @@ export function createGame() {
 // Golpear un test rompe la página un nivel. Pillar a Javier la repara un nivel.
 
 export const MAX_GLITCH = 11;
+// Score needed to unlock the certificate. The game saves it under the same key the certificate page reads.
+// Puntos necesarios para desbloquear el certificado. El juego guarda la puntuación con la clave que lee la página del certificado.
+export const CERTIFICATE_POINTS = 500;
+export const CERTIFICATE_SCORE_KEY = "jv-cert-score";
 
 /** How broken the page is, from 0 (clean) to MAX_GLITCH. / Cuánto se ha roto la página, de 0 a MAX_GLITCH. */
 export function glitchLevel(game) {
@@ -53,6 +57,9 @@ export function glitchLevel(game) {
 
 /** More broken page, more extra popups. / Página más rota, más avisos extra. */
 export const extraPopupChance = (brokenLevel) => 0.25 + brokenLevel * 0.05;
+
+/** The fatality goes calm (no popups) with reduced motion or after a skipped warning. / El fatality va tranquilo (sin avisos) con movimiento reducido o tras saltar el aviso. */
+export const isCalm = ({ reducedMotion, skipped }) => reducedMotion || skipped;
 
 /** How far the game has gone, from 0 (start) to 1 (time up). / Cuánto ha avanzado la partida, de 0 a 1. */
 const progressOf = (timeLeft) => 1 - timeLeft / GAME_SECONDS;

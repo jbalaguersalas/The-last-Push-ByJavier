@@ -190,6 +190,122 @@ cmd_last_push() {
   echo "🕯️  In memory of the 47 commits. / En memoria de los 47 commits."
 }
 
+# ----- fatality-push -----
+# A fake chain of consequences. It only prints text: no git, no files, no network.
+# Ctrl+C is mocked twice; the third time it really exits.
+# Una cadena de consecuencias falsa. Solo imprime texto: ni git, ni archivos, ni red.
+# Ctrl+C se burla dos veces; a la tercera sale de verdad.
+
+FATALITY_INTERRUPTS=0
+
+fatality_restore() {
+  [[ -t 1 ]] && tput cnorm 2>/dev/null
+  printf '%s' "$RST"
+}
+
+fatality_on_interrupt() {
+  FATALITY_INTERRUPTS=$((FATALITY_INTERRUPTS + 1))
+  if (( FATALITY_INTERRUPTS >= 3 )); then
+    printf '\n%s\n' "${GRN}Fine. You win… this time. / Vale. Has ganado… esta vez.${RST}"
+    fatality_restore
+    exit 130
+  fi
+  printf '\n%s\n' "${MAG}😈 Ctrl+C? I disabled that on Friday. / Lo desactivé el viernes. ($FATALITY_INTERRUPTS/3)${RST}"
+}
+
+# Prints [#####-----] 50% and moves forward. / Imprime una barra de progreso que avanza.
+fatality_bar() {
+  local label="$1" full="####################" empty="--------------------" i
+  # Not a terminal (a pipe, a test): just the final line. / Sin terminal (tubería, test): solo la línea final.
+  [[ -t 1 ]] || { printf '  %s [%s] 100%%\n' "$label" "$full"; return; }
+  for (( i = 0; i <= 20; i += 2 )); do
+    printf '\r  %s [%s%s] %3d%%' "$label" "${full:0:i}" "${empty:i}" $(( i * 5 ))
+    fatality_sleep 0.12
+  done
+  printf '\n'
+}
+
+# Waits, scaled by JAVIER_STEP_DELAY (0 in tests = no wait). / Espera, escalada por JAVIER_STEP_DELAY (0 en tests = sin espera).
+fatality_sleep() {
+  [[ "$STEP_DELAY" == 0 ]] && return
+  sleep "$(awk -v base="$1" -v step="$STEP_DELAY" 'BEGIN { printf "%.2f", base * step / 0.6 }')"
+}
+
+fatality_say() {
+  printf '%s\n' "$1"
+  fatality_sleep "${2:-0.7}"
+}
+
+# The jumpscare: the screen clears and Javier's face appears at once (only on a real terminal).
+# El susto: se borra la pantalla y aparece la cara de Javier de golpe (solo en una terminal real).
+fatality_jumpscare() {
+  [[ -t 1 ]] && clear
+  printf '%s\n' "${RED}${BLD}"
+  printf '%s\n' '              ▄▄████████████▄▄'
+  printf '%s\n' '           ▄██████████████████▄'
+  printf '%s\n' '          ████▀▀    ████    ▀▀████'
+  printf '%s\n' '          ███   ◉   ████   ◉   ███'
+  printf '%s\n' '          ████▄▄  ▄██████▄  ▄▄████'
+  printf '%s\n' '           ████████▀▀  ▀▀████████'
+  printf '%s\n' '            ██ ▼▼▼▼▼▼▼▼▼▼▼▼ ██'
+  printf '%s\n' '             ██ ▲▲▲▲▲▲▲▲▲▲ ██'
+  printf '%s\n' '              ▀████████████▀'
+  printf '%s\n' "${RST}"
+  printf '%s\n' "${BLD}${RED}            H E ' S   H E R E .   /   Y A   E S T Á   A Q U Í .${RST}"
+  [[ -t 1 ]] && printf '\a'
+  fatality_sleep 1.5
+}
+
+cmd_fatality_push() {
+  FATALITY_INTERRUPTS=0
+  trap fatality_on_interrupt INT
+  trap 'fatality_restore; exit 143' TERM
+  [[ -t 1 ]] && tput civis 2>/dev/null
+
+  echo "${BLD}${RED}☠️  FATALITY-PUSH${RST}  ${YEL}(simulation / simulación)${RST}"
+  echo
+  fatality_say "javier@prod:~\$ git push --fatality"
+  fatality_say "${YEL}Connected from 127.0.0.1 (Javier's house). He can see you. / Te está viendo.${RST}"
+  fatality_bar "Bypassing branch protection / Saltándose la protección "
+  fatality_bar "Disabling CI / Desactivando la CI                     "
+  fatality_say "${RED}✖ Deleting tests… 2,847 deleted / 2.847 tests borrados${RST}"
+  echo
+  echo "${BLD}Chain of consequences / Cadena de consecuencias:${RST}"
+  fatality_say "  ${RED}→${RST} !important injected into 4,382 rules / en 4.382 reglas" 0.5
+  fatality_say "  ${RED}→${RST} Database converted to Comic Sans / Base de datos en Comic Sans" 0.5
+  fatality_say "  ${RED}→${RST} node_modules (2.3 GB) uploaded to production / subido a producción" 0.5
+  fatality_say "  ${RED}→${RST} The backup was in node_modules / La copia estaba en node_modules" 0.5
+  fatality_say "  ${RED}→${RST} On-call engineer woke up. Went back to sleep. / La guardia se despertó y se volvió a dormir" 0.5
+  echo
+  fatality_say "${YEL}\$ git revert HEAD${RST}"
+  fatality_say "${RED}error: permission denied. Javier owns main now. / Ahora main es de Javier.${RST}"
+  fatality_say "${YEL}\$ git push --force (your fix / tu arreglo)${RST}"
+  fatality_say "${RED}error: rejected. Javier pushed on top. / Javier ha hecho push encima.${RST}"
+  echo
+  fatality_say "${MAG}… he is in your terminal. / … está en tu terminal.${RST}" 1.2
+  fatality_jumpscare
+  local n
+  for n in 3 2 1; do
+    fatality_say "${BLD}${RED}Production self-destruct in $n… / Autodestrucción en $n…${RST}" 1
+  done
+  echo
+  printf '%s\n' "${RED}${BLD}"
+  printf '%s\n' '  ███████  █████  ████████  █████  ██      ██ ████████ ██    ██'
+  printf '%s\n' '  ██      ██   ██    ██    ██   ██ ██      ██    ██     ██  ██ '
+  printf '%s\n' '  █████   ███████    ██    ███████ ██      ██    ██      ████  '
+  printf '%s\n' '  ██      ██   ██    ██    ██   ██ ██      ██    ██       ██   '
+  printf '%s\n' '  ██      ██   ██    ██    ██   ██ ███████ ██    ██       ██   '
+  printf '%s\n' "${RST}"
+  fatality_say "${BLD}Javier wins. Flawless deploy. / Javier gana. Despliegue impecable.${RST}" 1.5
+  echo
+  echo "${GRN}🧯 Just kidding: nothing happened. No server was harmed.${RST}"
+  echo "${GRN}   Era broma: no ha pasado nada. Ningún servidor ha sufrido daños.${RST}"
+  echo "💀 Simulation only. / Solo es una simulación."
+
+  fatality_restore
+  trap - INT TERM
+}
+
 # Terminal colour meltdown. Skipped when the output is not a terminal, with --calm or JAVIER_CALM=1.
 # Derretimiento de colores. Se salta si la salida no es una terminal, con --calm o con JAVIER_CALM=1.
 meltdown() {
@@ -388,6 +504,7 @@ ${BLD}Usage / Uso:${RST}
   javier resolution            New Year's resolutions 2027   / Propósitos de Año Nuevo 2027
   javier bugs                  Random bug from the catalogue / Bug aleatorio del catálogo
   javier last-push [--calm]    Relive The Last Push          / Revive El último push
+  javier fatality-push         ☠️ A fake hack you can't stop / Hackeo falso imparable
   javier blame [author]        Your real "Javier level"      / Tu "nivel Javier" real
   javier help                  This help                     / Esta ayuda
 
@@ -408,6 +525,7 @@ main() {
     resolution) cmd_resolution ;;
     bugs) cmd_bugs ;;
     last-push) cmd_last_push "${1:-}" ;;
+    fatality-push) cmd_fatality_push ;;
     blame) cmd_blame "${1:-}" ;;
     -v | --version | version) echo "$VERSION" ;;
     help | -h | --help) cmd_help ;;

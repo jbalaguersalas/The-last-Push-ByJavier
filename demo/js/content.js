@@ -45,92 +45,116 @@ export const STORY = [
 
 export const STATUS = {
   calm: [
-    "⚽ Watching the match / Viendo el partido",
-    "🐦 Scrolling 𝕏 / Haciendo scroll en 𝕏",
-    '🎮 "Compiling" (FIFA) / "Compilando" (FIFA)',
-    "☕ 4th coffee break / 4º descanso para café",
-    "📱 Replying to a meme / Respondiendo a un meme",
-    "🔕 Slack on mute / Slack silenciado",
+    { en: "🏎️ Watching drift videos", es: "🏎️ Viendo vídeos de derrapes" },
+    { en: "📺 Watching À Punt Motor", es: "📺 Viendo À Punt Motor" },
+    { en: "🔍 Searching 'used Lamborghini cheap'", es: "🔍 Buscando 'Lamborghini segunda mano barato'" },
+    { en: "☕ 4th coffee break", es: "☕ 4.º descanso para café" },
+    { en: "📱 Liking car memes", es: "📱 Dando like a memes de coches" },
+    { en: "🔕 Slack on mute", es: "🔕 Slack silenciado" },
   ],
   disaster: [
-    "⚽ GOOOOL! (production is on fire) / ¡GOOOOL! (producción arde)",
-    '🐦 Tweeting "just shipped 🚀" / Tuiteando "recién desplegado 🚀"',
-    "🔕 47 unread messages. Ignoring. / 47 sin leer. Ignorando.",
-    "📱 Still on 𝕏. Hasn't noticed. / Sigue en 𝕏. No se ha enterado.",
+    { en: "🏎️ Watching a Lambo drift (production is on fire)", es: "🏎️ Viendo derrapar un Lambo (producción arde)" },
+    { en: '🐦 Posting "just shipped 🚀"', es: '🐦 Publicando "recién desplegado 🚀"' },
+    { en: "🔕 47 unread messages. Ignoring.", es: "🔕 47 sin leer. Ignorando." },
+    { en: "📺 À Punt Motor at full volume. Hasn't noticed.", es: "📺 À Punt Motor a todo volumen. No se ha enterado." },
   ],
 };
 
-const JAVIER = { who: "Javier 🚀", at: "@javier_dev" };
+const JAVIER = { who: "Javier 🏎️", at: "@javier_drift" };
 
+// Javier's 𝕏 timeline: cars, drifts and Lambos. / El 𝕏 de Javier: coches, derrapes y Lambos.
 export const TWEETS = {
   calm: [
     {
       ...JAVIER,
       likes: 3,
-      text: "Just shipped a small CSS fix 😎 Friday deploys hit different. / Recién subido un pequeño fix de CSS 😎",
+      en: "Pushed to main and went to watch drifts. Multitasking 😎",
+      es: "Push a main y a ver derrapes. Multitarea 😎",
+    },
+    {
+      who: "Lambo Spotter",
+      at: "@lambospotter",
+      likes: 48211,
+      en: "🟡 Lamborghini Huracán STO spotted in Valencia. V10 sound at 7am.",
+      es: "🟡 Lamborghini Huracán STO visto en València. Sonido V10 a las 7 de la mañana.",
     },
     {
       ...JAVIER,
       likes: 1,
-      text: "Tests are for people who don't trust their code. / Los tests son para quien no confía en su código.",
+      en: "Saving for a Lambo. 2,847 years to go. Tests can wait.",
+      es: "Ahorrando para un Lambo. Me faltan 2.847 años. Los tests pueden esperar.",
+    },
+    {
+      who: "Drift Kings",
+      at: "@driftkings",
+      likes: 120340,
+      en: "Full sideways at 140 km/h, one hand on the wheel 🔥 #drift",
+      es: "Cruzado entero a 140 km/h con una mano en el volante 🔥 #drift",
+    },
+    {
+      who: "À Punt Motor",
+      at: "@apuntmedia",
+      likes: 3210,
+      en: "📺 Tonight on À Punt: Cheste circuit, drifts and engines. Don't miss it!",
+      es: "📺 Esta noche en À Punt: circuito de Cheste, derrapes y motores. ¡No te lo pierdas!",
     },
     {
       ...JAVIER,
       likes: 0,
-      text: "Hot take: !important is a design pattern. / Opinión: !important es un patrón de diseño.",
-    },
-    {
-      ...JAVIER,
-      likes: 2,
-      text: "My team keeps calling me. Must be to congratulate me. / Mi equipo no para de llamarme. Será para felicitarme.",
-    },
-    {
-      who: "Senior Dev",
-      at: "@senior_dev",
-      likes: 4821,
-      text: "Who pushed to main on a Friday? / ¿Quién ha hecho push a main un viernes?",
-    },
-    {
-      who: "CSS Facts",
-      at: "@cssfacts",
-      likes: 12043,
-      text: "Reminder: Comic Sans is not a fallback font. / Recordatorio: Comic Sans no es una fuente de respaldo.",
+      en: "My code is like my drifts: nobody knows how, but it ends up sideways.",
+      es: "Mi código es como mis derrapes: nadie sabe cómo, pero acaba de lado.",
     },
   ],
   disaster: [
     {
       ...JAVIER,
       likes: 0,
-      text: "Why is everyone saying the website is down? Works on my machine 🤷 / ¿Por qué dice todo el mundo que la web está caída? En mi máquina funciona 🤷",
+      en: "Why does everyone say the website is down? I'm watching À Punt Motor 🤷",
+      es: "¿Por qué dice todo el mundo que la web está caída? Estoy viendo À Punt Motor 🤷",
     },
     {
       who: "Clean Project™",
       at: "@cleanproject",
       likes: 9999,
-      text: "We are aware of the issue. A developer has been located. / Somos conscientes del problema. Hemos localizado a un desarrollador.",
+      en: "We are aware of the issue. The developer is watching a Lamborghini drift.",
+      es: "Somos conscientes del problema. El desarrollador está viendo derrapar un Lamborghini.",
     },
   ],
 };
 
 export const SLACK = [
-  { who: "Laura (Tech Lead)", text: "Javier, did you push to main? / Javier, ¿has hecho push a main?" },
-  { who: "Carlos (QA)", text: "Why is everything in Comic Sans? / ¿Por qué está todo en Comic Sans?" },
+  { who: "Laura (Tech Lead)", en: "Javier, did you push to main?", es: "Javier, ¿has hecho push a main?" },
+  { who: "Carlos (QA)", en: "Why is everything in Comic Sans?", es: "¿Por qué está todo en Comic Sans?" },
   {
     who: "Ana (Product)",
-    text: 'The "Buy" button is running away from the clients. / El botón "Comprar" huye de los clientes.',
+    en: 'The "Buy" button is running away from the clients.',
+    es: 'El botón "Comprar" huye de los clientes.',
   },
-  { who: "Laura (Tech Lead)", text: "JAVIER. CALL ME. NOW. / JAVIER. LLÁMAME. YA." },
-  { who: "CEO", text: "Who is Javier? / ¿Quién es Javier?" },
+  { who: "Laura (Tech Lead)", en: "JAVIER. TURN OFF À PUNT. CALL ME.", es: "JAVIER. APAGA À PUNT. LLÁMAME." },
+  {
+    who: "CEO",
+    en: "Who is Javier? And why is he expensing a Lambo?",
+    es: "¿Quién es Javier? ¿Y por qué pasa un Lambo como gasto?",
+  },
 ];
 
-export const MATCH_EVENTS = [
-  { minute: 12, goal: true, text: "⚽ 12' GOAL! Javier FC 1-0 / ¡GOL!" },
+// À Punt Motor, live: a drift championship. / À Punt Motor en directo: un campeonato de derrapes.
+export const RACE_EVENTS = [
+  { lap: 2, en: "🏎️ Lap 2: the yellow Lambo takes the lead", es: "🏎️ Vuelta 2: el Lambo amarillo se pone primero" },
   {
-    minute: 27,
-    goal: false,
-    text: "🟨 27' Yellow card for the referee (according to Javier) / Amarilla al árbitro (según Javier)",
+    lap: 4,
+    en: "💨 Lap 4: 90° drift in the Cheste hairpin",
+    es: "💨 Vuelta 4: derrape de 90° en la horquilla de Cheste",
   },
-  { minute: 44, goal: true, text: "⚽ 44' GOAL! Javier FC 2-0" },
-  { minute: 61, goal: false, text: "🟥 61' Red card: Production Server / Roja: Servidor de Producción" },
-  { minute: 89, goal: true, text: '⚽ 89\' GOAL! Javier FC 3-0. Javier: "best Friday ever" / "el mejor viernes"' },
+  { lap: 6, en: "🔥 Lap 6: tyres on fire. Javier claps.", es: "🔥 Vuelta 6: neumáticos ardiendo. Javier aplaude." },
+  {
+    lap: 8,
+    en: "🟥 Lap 8: red flag. Production Server crashed into the wall.",
+    es: "🟥 Vuelta 8: bandera roja. El Servidor de Producción se ha estrellado.",
+  },
+  {
+    lap: 10,
+    en: '🏁 Lap 10: Lambo wins. Javier: "best Friday ever"',
+    es: '🏁 Vuelta 10: gana el Lambo. Javier: "el mejor viernes"',
+  },
 ];

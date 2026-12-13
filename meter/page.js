@@ -1,7 +1,10 @@
 // Javierómetro page: live samples, install snippets and the README badge maker.
 // Página del Javierómetro: ejemplos en directo, código para instalar y creador de insignias.
-import { GRADES, RULES, analyse, badgeSvg, gradeFor } from "./rules.js";
+import { GRADES, RULES, analyse, badgeSvg, gradeFor, splitBilingual } from "./rules.js";
 import { $, el } from "../shared/utils.js";
+import { initLang, t } from "../shared/lang.js";
+
+initLang();
 
 const SITE = "https://jbalaguersalas.github.io/The-last-Push-ByJavier";
 const WIDGET_SNIPPET = `<script type="module" src="${SITE}/meter/widget.js"></script>`;
@@ -56,8 +59,14 @@ function showReport(sampleId) {
   const gradeTag = el("span", { class: `grade grade-${gradeClass(grade)}` }, grade.letter);
   $("#report").replaceChildren(
     el("p", { class: "site" }, sample.name),
-    el("div", { class: "score" }, el("b", {}, `${score}%`), gradeTag, el("span", {}, "javierized / javierizado")),
-    el("p", { class: "muted" }, `${grade.en} / ${grade.es}`),
+    el(
+      "div",
+      { class: "score" },
+      el("b", {}, `${score}%`),
+      gradeTag,
+      el("span", {}, t({ en: "javierized", es: "javierizado" })),
+    ),
+    el("p", { class: "muted" }, t(grade)),
     issues.length
       ? el(
           "ul",
@@ -66,12 +75,12 @@ function showReport(sampleId) {
             el(
               "li",
               {},
-              el("b", {}, `${issue.en} · ${issue.count}`),
-              el("small", {}, `${issue.es} — “${issue.javier}”`),
+              el("b", {}, `${issue[document.documentElement.dataset.lang]} · ${issue.count}`),
+              el("small", {}, `"${t(splitBilingual(issue.javier))}"`),
             ),
           ),
         )
-      : el("p", {}, "✅ Nothing to report. / Nada que reportar."),
+      : el("p", {}, t({ en: "✅ Nothing to report.", es: "✅ Nada que reportar." })),
   );
   document.querySelectorAll("[data-sample]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.sample === sampleId));
@@ -85,9 +94,9 @@ async function copy(button) {
   const original = button.textContent;
   try {
     await navigator.clipboard.writeText(text);
-    button.textContent = "✅ Copied / Copiado";
+    button.textContent = `📋 ${t({ en: "Copied", es: "Copiado" })}`;
   } catch {
-    button.textContent = "Select and copy / Selecciona y copia";
+    button.textContent = t({ en: "Select and copy", es: "Selecciona y copia" });
   }
   setTimeout(() => (button.textContent = original), 1800);
 }
@@ -110,10 +119,10 @@ function renderRules() {
       el(
         "tr",
         {},
-        el("td", {}, el("b", {}, rule.en), el("br"), el("small", {}, rule.es)),
+        el("td", {}, t(rule)),
         el("td", {}, `${Math.round((rule.weight / total) * 100)}%`),
-        el("td", {}, el("small", {}, `“${rule.javier}”`)),
-        el("td", {}, el("small", {}, rule.fix.en), el("br"), el("small", {}, rule.fix.es)),
+        el("td", {}, el("small", {}, `"${t(splitBilingual(rule.javier))}"`)),
+        el("td", {}, el("small", {}, t(rule.fix))),
       ),
     ),
   );
@@ -126,7 +135,7 @@ function renderRules() {
         "li",
         {},
         el("span", { class: `grade grade-${gradeClass(grade)}` }, grade.letter),
-        ` ${range} · ${grade.en} / ${grade.es}`,
+        ` ${range} · ${t(grade)}`,
       );
     }),
   );
@@ -142,3 +151,7 @@ $("#badge-score").addEventListener("input", updateBadge);
 renderRules();
 updateBadge();
 showReport("javier");
+document.addEventListener("langchange", () => {
+  renderRules();
+  showReport(document.querySelector('[data-sample][aria-pressed="true"]')?.dataset.sample ?? "javier");
+});

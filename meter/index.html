@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -30,27 +30,35 @@
     <script type="module" src="page.js"></script>
   </head>
   <body>
-    <nav class="site-nav" aria-label="Main / Principal">
+    <nav class="site-nav" aria-label="Main" data-label-en="Main" data-label-es="Principal">
       <a class="brand" href="../">💀 The-last-Push-ByJavier</a>
       <ul>
         <li><a href="../demo/">Demo</a></li>
-        <li><a href="../game/">Game / Juego</a></li>
-        <li><a href="../certificate/">Certificate / Certificado</a></li>
+        <li>
+          <a href="../game/"><span lang="en">Game</span><span lang="es">Juego</span></a>
+        </li>
         <li><a href="./" aria-current="page">Javierómetro</a></li>
-        <li><a href="../#support">❤️ Support / Apoyar</a></li>
+        <li>
+          <a href="../#support">💖 <span lang="en">Support</span><span lang="es">Apoyar</span></a>
+        </li>
       </ul>
+      <div class="lang-switch" role="group" aria-label="Language / Idioma">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+      </div>
     </nav>
 
     <main class="page">
       <header>
         <h1 class="page-title">
           💀 Javierómetro
-          <span class="en-es">How javierized is your website? / ¿Cuánto Javier tiene tu web?</span>
+          <span lang="en">How javierized is your website?</span><span lang="es">¿Cuánto Javier tiene tu web?</span>
         </h1>
         <p class="page-lead">
-          Like a code-quality report, but upside down: <b>0% javierized means perfect</b>. Paste one line in your
-          website or portfolio and a small badge shows how much Javier there is in it.
-          <br />
+          <span lang="en"
+            >Like a code-quality report, but upside down: <b>0% javierized means perfect</b>. Paste one line in your
+            website or portfolio and a small badge shows how much Javier there is in it.</span
+          >
           <span lang="es"
             >Como un informe de calidad de código, pero al revés: <b>0 % javierizado es perfecto</b>. Pega una línea en
             tu web o portfolio y una insignia muestra cuánto Javier hay en ella.</span
@@ -60,44 +68,60 @@
 
       <section class="try" aria-labelledby="try-title">
         <div>
-          <h2 class="section-title" id="try-title">Try it live <span class="en-es">Pruébalo en directo</span></h2>
-          <p>Analyse two sample websites, right here. / Analiza dos webs de ejemplo, aquí mismo.</p>
-          <div class="samples" role="group" aria-label="Sample websites / Webs de ejemplo">
-            <button type="button" class="btn secondary" data-sample="clean">✨ Clean website / Web limpia</button>
+          <h2 class="section-title" id="try-title">
+            <span lang="en">Try it live</span><span lang="es">Pruébalo en directo</span>
+          </h2>
+          <p>
+            <span lang="en">Analyse two sample websites, right here.</span
+            ><span lang="es">Analiza dos webs de ejemplo, aquí mismo.</span>
+          </p>
+          <div
+            class="samples"
+            role="group"
+            aria-label="Sample websites"
+            data-label-en="Sample websites"
+            data-label-es="Webs de ejemplo"
+          >
+            <button type="button" class="btn secondary" data-sample="clean">
+              ✨ <span lang="en">Clean website</span><span lang="es">Web limpia</span>
+            </button>
             <button type="button" class="btn secondary" data-sample="javier">
-              💀 Javier's website / Web de Javier
+              💀 <span lang="en">Javier's website</span><span lang="es">Web de Javier</span>
             </button>
           </div>
         </div>
         <div class="report" id="report" aria-live="polite">
-          <p class="muted">Choose a sample. / Elige un ejemplo.</p>
+          <p class="muted"><span lang="en">Choose a sample.</span><span lang="es">Elige un ejemplo.</span></p>
         </div>
       </section>
 
       <section aria-labelledby="install-title">
         <h2 class="section-title" id="install-title">
-          Add it to your website <span class="en-es">Añádelo a tu web</span>
+          <span lang="en">Add it to your website</span><span lang="es">Añádelo a tu web</span>
         </h2>
         <ol class="steps">
           <li>
             <p>
-              Paste this line before <code>&lt;/body&gt;</code>. / Pega esta línea antes de <code>&lt;/body&gt;</code>.
+              <span lang="en">Paste this line before <code>&lt;/body&gt;</code>.</span
+              ><span lang="es">Pega esta línea antes de <code>&lt;/body&gt;</code>.</span>
             </p>
             <div class="code-box">
               <pre><code id="snippet-widget"></code></pre>
-              <button type="button" class="btn secondary copy" data-copy="snippet-widget">📋 Copy / Copiar</button>
+              <button type="button" class="btn secondary copy" data-copy="snippet-widget">
+                📋 <span lang="en">Copy</span><span lang="es">Copiar</span>
+              </button>
             </div>
           </li>
           <li>
             <p>
-              A small badge appears in the corner. Click it to see what Javier did. / Aparece una insignia en la
-              esquina. Púlsala para ver qué hizo Javier.
+              <span lang="en">A small badge appears in the corner. Click it to see what Javier did.</span
+              ><span lang="es">Aparece una insignia en la esquina. Púlsala para ver qué hizo Javier.</span>
             </p>
           </li>
           <li>
             <p>
-              Options: <code>data-position="bottom-left"</code> and <code>data-lang="es"</code>. / Opciones:
-              <code>data-position="bottom-left"</code> y <code>data-lang="es"</code>.
+              <span lang="en">Options: <code>data-position="bottom-left"</code> and <code>data-lang="es"</code>.</span
+              ><span lang="es">Opciones: <code>data-position="bottom-left"</code> y <code>data-lang="es"</code>.</span>
             </p>
           </li>
         </ol>
@@ -114,12 +138,13 @@
 
       <section aria-labelledby="badge-title">
         <h2 class="section-title" id="badge-title">
-          A badge for your README <span class="en-es">Una insignia para tu README</span>
+          <span lang="en">A badge for your README</span><span lang="es">Una insignia para tu README</span>
         </h2>
         <p>
-          Show your score on GitHub. Choose your number and copy the Markdown. For a repository, get your real number
-          with <code>javier blame</code>.
-          <br />
+          <span lang="en"
+            >Show your score on GitHub. Choose your number and copy the Markdown. For a repository, get your real number
+            with <code>javier blame</code>.</span
+          >
           <span lang="es"
             >Muestra tu nota en GitHub. Elige tu número y copia el Markdown. Para un repositorio, saca tu número real
             con <code>javier blame</code>.</span
@@ -127,33 +152,43 @@
         </p>
         <div class="badge-maker">
           <label>
-            <span>Score / Nota: <b id="badge-value">0</b>%</span>
+            <span><span lang="en">Score</span><span lang="es">Nota</span>: <b id="badge-value">0</b>%</span>
             <input id="badge-score" type="range" min="0" max="100" value="0" />
           </label>
-          <img id="badge-preview" alt="javierized badge preview / vista previa de la insignia" height="20" />
+          <img
+            id="badge-preview"
+            alt="javierized badge preview"
+            data-label-en="javierized badge preview"
+            data-label-es="vista previa de la insignia"
+            height="20"
+          />
         </div>
         <div class="code-box">
           <pre><code id="snippet-badge"></code></pre>
-          <button type="button" class="btn secondary copy" data-copy="snippet-badge">📋 Copy / Copiar</button>
+          <button type="button" class="btn secondary copy" data-copy="snippet-badge">
+            📋 <span lang="en">Copy</span><span lang="es">Copiar</span>
+          </button>
         </div>
       </section>
 
       <section aria-labelledby="rules-title">
-        <h2 class="section-title" id="rules-title">What it checks <span class="en-es">Qué revisa</span></h2>
+        <h2 class="section-title" id="rules-title">
+          <span lang="en">What it checks</span><span lang="es">Qué revisa</span>
+        </h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th scope="col">Check / Revisión</th>
-                <th scope="col">Weight / Peso</th>
-                <th scope="col">Javier says / Javier dice</th>
-                <th scope="col">How to fix it / Cómo arreglarlo</th>
+                <th scope="col"><span lang="en">Check</span><span lang="es">Revisión</span></th>
+                <th scope="col"><span lang="en">Weight</span><span lang="es">Peso</span></th>
+                <th scope="col"><span lang="en">Javier says</span><span lang="es">Javier dice</span></th>
+                <th scope="col"><span lang="en">How to fix it</span><span lang="es">Cómo arreglarlo</span></th>
               </tr>
             </thead>
             <tbody id="rules"></tbody>
           </table>
         </div>
-        <h3>Grades / Notas</h3>
+        <h3><span lang="en">Grades</span><span lang="es">Notas</span></h3>
         <ul class="grades" id="grades"></ul>
         <p class="note">
           It's a fun score, not an official audit: a 0% doesn't make a website perfect. For a full check, use a real
@@ -170,7 +205,8 @@
     <footer class="site-footer">
       © 2026 Shema · <a href="https://github.com/jbalaguersalas/The-last-Push-ByJavier">GitHub</a> ·
       <a href="https://github.com/jbalaguersalas/The-last-Push-ByJavier/blob/main/LICENSE">MIT</a> ·
-      <a href="../#support">❤️ Support Javier / Apoya a Javier</a>
+      <span lang="en">Made with 💀 and <code>!important</code></span
+      ><span lang="es">Hecho con 💀 y <code>!important</code></span>
     </footer>
   </body>
 </html>

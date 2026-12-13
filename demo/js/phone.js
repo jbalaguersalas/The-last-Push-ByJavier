@@ -1,9 +1,11 @@
-// "Meanwhile, Javier...": status line + his phone (𝕏, football, Slack).
-// "Mientras tanto, Javier...": línea de estado + su móvil (𝕏, fútbol, Slack).
-import { MATCH_EVENTS, SLACK, STATUS, TWEETS } from "./content.js";
+// "Meanwhile, Javier...": status line + his phone (𝕏, À Punt Motor, Slack).
+// "Mientras tanto, Javier...": línea de estado + su móvil (𝕏, À Punt Motor, Slack).
+import { RACE_EVENTS, SLACK, STATUS, TWEETS } from "./content.js";
 import { $, el, formatNumber, pick, rand } from "../../shared/utils.js";
+import { t } from "../../shared/lang.js";
 
 const TICK_MS = 3000;
+const LAPS = 10;
 
 const ui = {
   status: $("#jv-now"),
@@ -16,10 +18,12 @@ const ui = {
   tabs: [...document.querySelectorAll("#jv-phone [role=tab]")],
 };
 
-const state = { tab: "x", minute: 0, events: [], unread: 47, feedOffset: 0 };
+const state = { tab: "x", lap: 0, events: [], unread: 47, feedOffset: 0 };
 
 const card = (className, ...children) => el("div", { class: className }, ...children);
 const muted = (text) => el("span", { class: "jv-muted" }, text);
+const statusText = (disaster) =>
+  `👀 ${t({ en: "Javier now", es: "Javier ahora" })}: ${t(pick(disaster ? STATUS.disaster : STATUS.calm))}`;
 
 // ----- Views / Vistas -----
 
@@ -28,7 +32,7 @@ function tweetCard(tweet, isNew) {
     isNew ? "jv-card new" : "jv-card",
     el("span", { class: "jv-who" }, el("b", {}, tweet.who), ` ${tweet.at}`),
     el("br"),
-    tweet.text,
+    t(tweet),
     el(
       "span",
       { class: "jv-meta" },
@@ -43,35 +47,40 @@ function feedView(disaster) {
   return [...feed.slice(start), ...feed.slice(0, start)].slice(0, 5).map((tweet, i) => tweetCard(tweet, i === 0));
 }
 
-function footballView() {
-  const goals = state.events.filter((event) => event.goal).length;
-  const scoreboard = el(
+// À Punt Motor, live: a drift race with a car that drifts across. / À Punt Motor en directo: una carrera de derrapes.
+function raceView() {
+  const header = el(
     "div",
-    { class: "jv-score" },
-    el("span", { class: "jv-live" }, `● LIVE / EN DIRECTO · ${state.minute}'`),
-    el("span", { class: "jv-goals" }, `${goals} - 0`),
-    el("span", { class: "jv-teams" }, el("span", {}, "Javier FC"), el("span", {}, "Deadline United")),
+    { class: "jv-score jv-race" },
+    el("span", { class: "jv-live" }, `● À PUNT MOTOR · ${t({ en: "LIVE", es: "EN DIRECTE" })}`),
+    el(
+      "span",
+      { class: "jv-track", "aria-hidden": "true" },
+      el("img", { class: "jv-car", src: "../assets/emoji/race-car.webp", alt: "", width: "48", height: "48" }),
+    ),
+    el("span", { class: "jv-goals" }, `${t({ en: "Lap", es: "Vuelta" })} ${state.lap}/${LAPS}`),
+    el("span", { class: "jv-teams" }, el("span", {}, "Circuit Ricardo Tormo"), el("span", {}, "Cheste")),
   );
-  const events = [...state.events].reverse().map((event) => card("jv-card", event.text));
+  const events = [...state.events].reverse().map((event) => card("jv-card", t(event)));
   return [
-    scoreboard,
+    header,
     ...(events.length
       ? events
-      : [muted("Kick-off. Javier stops working. / Empieza el partido. Javier deja de trabajar.")]),
+      : [muted(t({ en: "Engines on. Javier stops working.", es: "Motores en marcha. Javier deja de trabajar." }))]),
   ];
 }
 
 function slackView() {
   return [
-    muted("🔕 Notifications muted until Monday / Notificaciones silenciadas hasta el lunes"),
-    ...SLACK.map((msg) => card("jv-card", el("span", { class: "jv-who" }, el("b", {}, msg.who)), el("br"), msg.text)),
-    muted("Seen: never / Visto: nunca"),
+    muted(t({ en: "🔕 Notifications muted until Monday", es: "🔕 Notificaciones silenciadas hasta el lunes" })),
+    ...SLACK.map((msg) => card("jv-card", el("span", { class: "jv-who" }, el("b", {}, msg.who)), el("br"), t(msg))),
+    muted(t({ en: "Seen: never", es: "Visto: nunca" })),
   ];
 }
 
-const VIEWS = { x: feedView, football: footballView, slack: slackView };
+const VIEWS = { x: feedView, race: raceView, slack: slackView };
 // Slack never changes: redrawing it would only reset the scroll. / Slack no cambia: redibujarlo solo reinicia el scroll.
-const LIVE_TABS = new Set(["x", "football"]);
+const LIVE_TABS = new Set(["x", "race"]);
 
 // ----- Rendering / Dibujo -----
 
@@ -90,17 +99,16 @@ function renderScreen(disaster) {
 }
 
 function renderUnread() {
-  const text = state.unread > 999 ? "999+" : String(state.unread);
-  ui.unread.textContent = text;
+  ui.unread.textContent = state.unread > 999 ? "999+" : String(state.unread);
 }
 
 // ----- State / Estado -----
 
-function advanceMatch() {
-  state.minute = Math.min(90, state.minute + rand(2, 6));
-  const next = MATCH_EVENTS[state.events.length];
-  if (next && state.minute >= next.minute) state.events.push(next);
-  if (state.minute === 90 && Math.random() < 0.3) Object.assign(state, { minute: 0, events: [] });
+function advanceRace() {
+  state.lap = Math.min(LAPS, state.lap + 1);
+  const next = RACE_EVENTS[state.events.length];
+  if (next && state.lap >= next.lap) state.events.push(next);
+  if (state.lap === LAPS && Math.random() < 0.3) Object.assign(state, { lap: 0, events: [] });
 }
 
 /** @param {() => boolean} isDisaster */
@@ -109,8 +117,8 @@ export function initPhone(isDisaster) {
 
   function tick() {
     const disaster = isDisaster();
-    ui.status.textContent = `👀 Javier now / ahora: ${pick(disaster ? STATUS.disaster : STATUS.calm)}`;
-    advanceMatch();
+    ui.status.replaceChildren(statusText(disaster));
+    advanceRace();
     state.unread += disaster ? rand(5, 40) : rand(0, 2);
     state.feedOffset += 1;
     ui.clock.textContent = new Date().toTimeString().slice(0, 5);
@@ -156,15 +164,16 @@ export function initPhone(isDisaster) {
     tab.addEventListener("click", () => selectTab(tab.dataset.tab));
     tab.addEventListener("keydown", onTabKey);
   }
+  document.addEventListener("langchange", () => isOpen() && renderScreen(isDisaster()));
 
   renderTabs();
   tick();
   setInterval(tick, TICK_MS);
 
-  // Redraw only, without advancing the match. / Solo redibuja, sin adelantar el partido.
+  // Redraw only, without advancing the race. / Solo redibuja, sin adelantar la carrera.
   return {
     refresh() {
-      ui.status.textContent = `👀 Javier now / ahora: ${pick(isDisaster() ? STATUS.disaster : STATUS.calm)}`;
+      ui.status.replaceChildren(statusText(isDisaster()));
       if (isOpen()) renderScreen(isDisaster());
     },
   };

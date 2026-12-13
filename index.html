@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -34,93 +34,263 @@
     <script type="module" src="meter/widget.js" data-position="bottom-left"></script>
   </head>
   <body>
-    <nav class="site-nav" aria-label="Main / Principal">
+    <nav class="site-nav" aria-label="Main" data-label-en="Main" data-label-es="Principal">
       <a class="brand" href="./" aria-current="page">💀 The-last-Push-ByJavier</a>
       <ul>
         <li><a href="demo/">Demo</a></li>
-        <li><a href="game/">Game / Juego</a></li>
-        <li><a href="certificate/">Certificate / Certificado</a></li>
+        <li>
+          <a href="game/"><span lang="en">Game</span><span lang="es">Juego</span></a>
+        </li>
         <li><a href="meter/">Javierómetro</a></li>
-        <li><a href="#support">❤️ Support / Apoyar</a></li>
+        <li>
+          <a href="#support">💖 <span lang="en">Support</span><span lang="es">Apoyar</span></a>
+        </li>
       </ul>
+      <div class="lang-switch" role="group" aria-label="Language / Idioma">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+      </div>
     </nav>
 
     <main class="page">
       <section class="hero">
-        <p class="eyebrow">Friday · 17:59 · <span class="blink">git push --force</span></p>
+        <p class="eyebrow" id="eyebrow">
+          <span class="prompt">javier@prod:~$</span> <span class="blink">git push --force</span
+          ><span class="caret" aria-hidden="true">▍</span>
+        </p>
         <h1 class="hero-title">
-          One <code>git push</code>.<br />
-          Zero survivors.
-          <span class="en-es">Un git push. Cero supervivientes.</span>
+          <span lang="en">One <code>git push</code>.<br />Zero survivors.</span>
+          <span lang="es">Un <code>git push</code>.<br />Cero supervivientes.</span>
         </h1>
         <p class="page-lead">
-          A tribute to Javier: the developer whose every push rewrites the CSS, breaks the layout and turns production
-          into a "learning experience".
-          <br />
+          <span lang="en"
+            >A tribute to Javier: the developer whose every push rewrites the CSS, breaks the layout and turns
+            production into a “learning experience”.</span
+          >
           <span lang="es"
-            >Un homenaje a Javier, el desarrollador cuyos push reescriben el CSS y rompen la maquetación.</span
+            >Un homenaje a Javier: el desarrollador cuyos push reescriben el CSS, rompen la maquetación y convierten
+            producción en una “experiencia de aprendizaje”.</span
           >
         </p>
         <div class="hero-actions">
-          <a class="btn" href="demo/">💀 Break a website / Rompe una web</a>
-          <a class="btn secondary" href="game/">🎮 Catch Javier / Atrapa a Javier</a>
+          <a class="btn btn-big" href="demo/"
+            >💀 <span lang="en">Break a website</span><span lang="es">Rompe una web</span></a
+          >
+          <a class="text-link" href="game/"
+            >🎮 <span lang="en">or stop him in the game →</span><span lang="es">o páralo en el juego →</span></a
+          >
         </div>
-        <figure class="hero-figure">
-          <img
-            class="hero-gif"
-            src="assets/javier-push.gif"
+
+        <!-- Live "Javier status" board. / Marcador en vivo del "estado de Javier". -->
+        <dl
+          class="status-board"
+          aria-label="Javier, live"
+          data-label-en="Javier, live"
+          data-label-es="Javier, en directo"
+        >
+          <div>
+            <dt><span lang="en">Pushes today</span><span lang="es">Push hoy</span></dt>
+            <dd><span id="pushes-today">47</span> <small aria-hidden="true">🔥</small></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Tests written</span><span lang="es">Tests escritos</span></dt>
+            <dd>
+              0 <small><span lang="en">as always</span><span lang="es">como siempre</span></small>
+            </dd>
+          </div>
+          <div>
+            <dt><span lang="en">Uptime</span><span lang="es">Disponibilidad</span></dt>
+            <dd class="uptime">99.9% <span aria-hidden="true">→</span> <b>0%</b></dd>
+          </div>
+          <div class="status-quote">
+            <dt><span lang="en">Javier says</span><span lang="es">Javier dice</span></dt>
+            <dd id="javier-quote" aria-live="polite">“It works on my machine.”</dd>
+          </div>
+        </dl>
+
+        <a class="hero-figure" href="demo/">
+          <!-- A video weighs a third of the GIF. No autoplay here: home.js starts it unless reduced motion.
+               Un vídeo pesa un tercio que el GIF. Sin autoplay aquí: home.js lo arranca salvo movimiento reducido. -->
+          <video
+            class="hero-video"
+            id="hero-video"
+            src="assets/javier-push.mp4"
+            poster="assets/javier-push-poster.webp"
             width="900"
             height="520"
-            alt="A clean website before and after Javier's push / Una web limpia antes y después del push de Javier"
-          />
-          <figcaption>
-            git push → git push --force → ☢️ The Last Push.
-            <span lang="es">Tres niveles de destrucción, en vivo en la demo.</span>
-          </figcaption>
-        </figure>
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-hidden="true"
+          ></video>
+          <span class="visually-hidden">
+            <span lang="en">A clean website before and after Javier's push.</span>
+            <span lang="es">Una web limpia antes y después del push de Javier.</span>
+          </span>
+          <span class="play-chip">▶ <span lang="en">Try it live</span><span lang="es">Pruébalo en directo</span></span>
+        </a>
+      </section>
+
+      <section class="javier-facts" aria-labelledby="facts-title">
+        <h2 class="section-title" id="facts-title">
+          <span lang="en">✅ What Javier does / ❌ what he doesn't</span
+          ><span lang="es">✅ Lo que hace Javier / ❌ lo que no</span>
+        </h2>
+        <table>
+          <tbody>
+            <tr>
+              <td>
+                <span lang="en">Push to <code>main</code></span
+                ><span lang="es">Subir a <code>main</code></span>
+              </td>
+              <td><span lang="en">Open pull requests</span><span lang="es">Abrir pull requests</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span lang="en">Deploy Friday at 17:59</span><span lang="es">Desplegar el viernes a las 17:59</span>
+              </td>
+              <td>
+                <span lang="en">Answer Slack after 18:00</span
+                ><span lang="es">Contestar Slack después de las 18:00</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span lang="en">Write <code>// TODO: tests</code></span
+                ><span lang="es">Escribir <code>// TODO: tests</code></span>
+              </td>
+              <td><span lang="en">Write tests</span><span lang="es">Escribir tests</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span lang="en">Use <code>!important</code></span
+                ><span lang="es">Usar <code>!important</code></span>
+              </td>
+              <td><span lang="en">Know why</span><span lang="es">Saber por qué</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">Approve his own code</span><span lang="es">Aprobar su propio código</span></td>
+              <td><span lang="en">Read his own code</span><span lang="es">Leer su propio código</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">Fix bugs</span><span lang="es">Arreglar bugs</span></td>
+              <td>
+                <span lang="en">Fix them without adding new ones</span
+                ><span lang="es">Arreglarlos sin crear otros</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="javier-day" aria-labelledby="day-title">
+        <h2 class="section-title" id="day-title">
+          <span lang="en">🕐 A day with Javier</span><span lang="es">🕐 Un día con Javier</span>
+        </h2>
+        <ol>
+          <li>
+            <time>09:47</time> <span lang="en">Arrives. “Traffic.” He works from home.</span
+            ><span lang="es">Llega. «Había tráfico». Teletrabaja.</span>
+          </li>
+          <li>
+            <time>10:00</time> <span lang="en">Daily: “A small fix.”</span
+            ><span lang="es">Daily: «Un pequeño fix».</span>
+          </li>
+          <li>
+            <time>11:30</time> <span lang="en">Opens Stack Overflow. Copies the question, not the answer.</span
+            ><span lang="es">Abre Stack Overflow. Copia la pregunta, no la respuesta.</span>
+          </li>
+          <li>
+            <time>14:00</time> <span lang="en">Lunch. Production goes down. Coincidence.</span
+            ><span lang="es">Come. Producción se cae. Casualidad.</span>
+          </li>
+          <li>
+            <time>16:00</time> <span lang="en">“Who touched my code?” (It was him.)</span
+            ><span lang="es">«¿Quién me ha tocado el código?» (Fue él).</span>
+          </li>
+          <li><time>16:59</time> <code>git push --force</code></li>
+          <li><time>18:00</time> 🟢 <span lang="en">Out of office</span><span lang="es">Fuera de la oficina</span></li>
+        </ol>
+      </section>
+
+      <section class="javier-reviews" aria-labelledby="reviews-title">
+        <h2 class="section-title" id="reviews-title">
+          <span lang="en">💬 Javier's code reviews</span><span lang="es">💬 Las code reviews de Javier</span>
+        </h2>
+        <ul>
+          <li>
+            <strong>“LGTM 👍”</strong> <span lang="en">(2,847 files changed)</span
+            ><span lang="es">(2.847 archivos cambiados)</span>
+          </li>
+          <li>
+            <strong>“nit: I'd do it differently”</strong> <span lang="en">(doesn't say how)</span
+            ><span lang="es">(no dice cómo)</span>
+          </li>
+          <li>
+            <strong
+              ><span lang="en">“Why didn't you just use <code>!important</code>?”</span
+              ><span lang="es">«¿Por qué no has usado <code>!important</code> y ya?»</span></strong
+            >
+          </li>
+          <li>
+            <strong>“Works on my machine, approved.”</strong> <span lang="en">(He didn't pull the branch.)</span
+            ><span lang="es">(No se bajó la rama.)</span>
+          </li>
+          <li>
+            <strong
+              ><span lang="en">“Can we merge this today? It's Friday.”</span
+              ><span lang="es">«¿Lo mergeamos hoy? Es viernes.»</span></strong
+            >
+          </li>
+        </ul>
       </section>
 
       <section aria-labelledby="try-title">
-        <h2 class="section-title" id="try-title">Choose your disaster <span class="en-es">Elige tu desastre</span></h2>
+        <h2 class="section-title" id="try-title">
+          <span lang="en">Choose your disaster</span><span lang="es">Elige tu desastre</span>
+        </h2>
         <ul class="cards">
           <li>
             <a class="card" href="demo/">
               <span class="card-icon" aria-hidden="true">💀</span>
               <strong>Demo</strong>
-              <span>Three levels of destruction, The Last Push and Javier's phone.</span>
+              <span lang="en">Three levels of destruction, The Last Push and Javier's phone.</span>
               <span lang="es">Tres niveles de destrucción, El último push y el móvil de Javier.</span>
             </a>
           </li>
           <li>
             <a class="card" href="game/">
               <span class="card-icon" aria-hidden="true">🎮</span>
-              <strong>Catch Javier / Atrapa a Javier</strong>
-              <span>30 seconds to stop his pushes before production goes down.</span>
+              <strong><span lang="en">Catch Javier</span><span lang="es">Atrapa a Javier</span></strong>
+              <span lang="en">30 seconds to stop his pushes before production goes down.</span>
               <span lang="es">30 segundos para parar sus push antes de que caiga producción.</span>
+              <span lang="en">Score 500+ to earn the certificate.</span>
+              <span lang="es">Haz 500+ y gánate el certificado.</span>
             </a>
           </li>
-          <li>
-            <a class="card" href="certificate/">
-              <span class="card-icon" aria-hidden="true">🏅</span>
-              <strong>Certificate / Certificado</strong>
-              <span>"I survived Javier", with your name. Ready for LinkedIn.</span>
-              <span lang="es">"Sobreviví a Javier", con tu nombre. Listo para LinkedIn.</span>
-            </a>
-          </li>
-          <li>
+          <li class="span-2">
             <a class="card card-featured" href="meter/">
               <span class="card-icon" aria-hidden="true">📟</span>
               <strong>Javierómetro <span class="new">NEW</span></strong>
-              <span>Add it to your portfolio: 0% javierized means perfect.</span>
-              <span lang="es">Añádelo a tu portfolio: 0 % javierizado es perfecto.</span>
+              <span lang="en">Add it to your portfolio and prove it: <b>0% javierized</b> means perfect.</span>
+              <span lang="es">Ponlo en tu portfolio y demuéstralo: <b>0 % javierizado</b> es perfecto.</span>
+              <span class="meter-demo" aria-hidden="true"><i></i> 💀 0% javierized · A+</span>
             </a>
           </li>
           <li>
-            <a class="card" href="https://github.com/jbalaguersalas/The-last-Push-ByJavier#-the-javier-command">
-              <span class="card-icon" aria-hidden="true">🕵️</span>
+            <a
+              class="card card-terminal"
+              href="https://github.com/jbalaguersalas/The-last-Push-ByJavier#-the-javier-command"
+            >
               <strong>javier blame</strong>
-              <span>Analyse your real git history. What's your Javier level?</span>
-              <span lang="es">Analiza tu historial real de git. ¿Cuál es tu nivel Javier?</span>
+              <code class="mini-terminal" aria-hidden="true"
+                >$ javier blame<br />😴 lazy commits ··· 62%<br />🍻 Friday 17:00+ · 25%<br /><b
+                  >Javier level: 73%</b
+                ></code
+              >
+              <span lang="en">Your real git history. What's your level?</span>
+              <span lang="es">Tu historial real de git. ¿Cuál es tu nivel?</span>
             </a>
           </li>
         </ul>
@@ -129,55 +299,58 @@
       <section class="bookmarklet" aria-labelledby="bookmarklet-title">
         <div>
           <h2 class="section-title" id="bookmarklet-title">
-            Javierize any website <span class="en-es">Javieriza cualquier web</span>
+            <span lang="en">Javierize any website</span><span lang="es">Javieriza cualquier web</span>
           </h2>
           <p>
-            Drag this button to your bookmarks bar. Then open any website and click it. Only your screen changes; reload
-            to fix it.
-            <br />
+            <span lang="en"
+              >Drag this button to your bookmarks bar. Open any website and click it. Only your screen changes; reload
+              to fix it.</span
+            >
             <span lang="es"
-              >Arrastra este botón a tu barra de marcadores. Luego abre cualquier web y púlsalo. Solo cambia tu
-              pantalla; recarga para arreglarlo.</span
+              >Arrastra este botón a tu barra de marcadores. Abre cualquier web y púlsalo. Solo cambia tu pantalla;
+              recarga para arreglarlo.</span
             >
           </p>
           <p class="note">
-            Some sites (GitHub, Google, banks) block outside CSS, so nothing happens there.
-            <span lang="es">Algunas webs bloquean el CSS externo y ahí no pasa nada.</span>
+            <span lang="en">Some sites (GitHub, Google, banks) block outside CSS, so nothing happens there.</span>
+            <span lang="es">Algunas webs (GitHub, Google, bancos) bloquean el CSS externo y ahí no pasa nada.</span>
           </p>
         </div>
         <a class="btn bookmark" id="bookmarklet" href="#bookmarklet-title" draggable="true">🔥 Javierize</a>
       </section>
 
       <section class="support" id="support" aria-labelledby="support-title">
-        <h2 class="section-title" id="support-title">
-          ❤️ Support any Javier in the world <span class="en-es">Apoya a cualquier Javier del mundo</span>
-        </h2>
-        <p>
-          Somewhere, right now, a Javier is pushing to <code>main</code> on a Friday. You can't stop him, but you can
-          help. Every donation keeps this project alive and free for everyone: hosting, new jokes, new games.
-          <br />
-          <span lang="es"
-            >En algún lugar, ahora mismo, un Javier está haciendo push a <code>main</code> un viernes. No puedes
-            pararlo, pero puedes ayudar. Cada donación mantiene este proyecto vivo y gratis para todos: alojamiento,
-            chistes nuevos y juegos nuevos.</span
-          >
-        </p>
+        <div class="support-head">
+          <h2 class="section-title" id="support-title">
+            💖 <span lang="en">Support any Javier in the world</span
+            ><span lang="es">Apoya a cualquier Javier del mundo</span>
+          </h2>
+          <p>
+            <span lang="en"
+              >Somewhere, right now, a Javier is pushing to <code>main</code> on a Friday. You can't stop him, but you
+              can keep this project alive and free.</span
+            >
+            <span lang="es"
+              >En algún lugar, ahora mismo, un Javier está haciendo push a <code>main</code> un viernes. No puedes
+              pararlo, pero puedes mantener este proyecto vivo y gratis.</span
+            >
+          </p>
+        </div>
         <div data-support>
-          <p class="support-soon">❤️ Loading… / Cargando…</p>
+          <p class="support-soon">❤️ …</p>
         </div>
         <p class="note">
-          Donations are voluntary and don't unlock anything: everything here is and will stay free.
-          <span lang="es"
-            >Las donaciones son voluntarias y no desbloquean nada: todo esto es y seguirá siendo gratis.</span
-          >
+          <span lang="en">Voluntary. Nothing is locked: everything here is and will stay free.</span>
+          <span lang="es">Voluntario. No se desbloquea nada: todo esto es y seguirá siendo gratis.</span>
         </p>
       </section>
     </main>
 
     <footer class="site-footer">
       © 2026 Shema · <a href="https://github.com/jbalaguersalas/The-last-Push-ByJavier">GitHub</a> ·
-      <a href="https://github.com/jbalaguersalas/The-last-Push-ByJavier/blob/main/LICENSE">MIT</a> · Made with 💀 and
-      <code>!important</code>
+      <a href="https://github.com/jbalaguersalas/The-last-Push-ByJavier/blob/main/LICENSE">MIT</a> ·
+      <span lang="en">Made with 💀 and <code>!important</code></span
+      ><span lang="es">Hecho con 💀 y <code>!important</code></span>
     </footer>
   </body>
 </html>

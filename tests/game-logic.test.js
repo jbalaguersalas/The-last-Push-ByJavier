@@ -12,6 +12,7 @@ import {
   hitResult,
   hitTeammate,
   holeForKey,
+  isCalm,
   javierEscaped,
   lookalikeChance,
   nextCharacter,
@@ -199,4 +200,11 @@ test("the saved record is read safely / el récord guardado se lee de forma segu
   assert.equal(parseRecord("012"), 12);
   assert.equal(parseRecord("120"), 120);
   for (const bad of [null, "", "abc", "-5", "1e99", "999999999", "<script>"]) assert.equal(parseRecord(bad), 0, bad);
+});
+
+test("the fatality goes calm with reduced motion or a skipped warning / el fatality va tranquilo con movimiento reducido o aviso saltado", () => {
+  assert.equal(isCalm({ reducedMotion: false, skipped: false }), false);
+  assert.equal(isCalm({ reducedMotion: true, skipped: false }), true);
+  assert.equal(isCalm({ reducedMotion: false, skipped: true }), true);
+  assert.equal(isCalm({ reducedMotion: true, skipped: true }), true);
 });

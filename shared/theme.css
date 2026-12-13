@@ -24,6 +24,7 @@
   --space: 16px;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, Consolas, "Cascadia Mono", monospace;
+  --container: 1040px;
 }
 
 * {
@@ -54,7 +55,7 @@ a {
 }
 
 .page {
-  max-width: 1000px;
+  max-width: var(--container);
   margin: 0 auto;
   padding: 0 20px 48px;
 }
@@ -80,11 +81,9 @@ a {
 
 .site-nav {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px 20px;
-  max-width: 1000px;
+  gap: 10px 16px;
+  max-width: var(--container);
   margin: 0 auto;
   padding: 18px 20px;
 }
@@ -98,7 +97,8 @@ a {
 
 .site-nav ul {
   display: flex;
-  flex-wrap: wrap;
+  flex: 1;
+  justify-content: flex-end;
   gap: 4px;
   margin: 0;
   padding: 0;
@@ -142,12 +142,50 @@ a {
   color: var(--text-muted);
 }
 
-.en-es {
-  display: block;
+/* ----- One language at a time / Un idioma cada vez -----
+   Text written twice as <span lang="en"> / <span lang="es">; only the chosen one is shown.
+   Without JS, both stay visible (nothing is lost). / Sin JS se ven los dos (no se pierde nada). */
+html[data-lang="en"] body [lang="es"],
+html[data-lang="es"] body [lang="en"] {
+  display: none;
+}
+
+.lang-switch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.lang-switch button {
+  min-width: 40px;
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
   color: var(--text-muted);
-  font-size: 0.6em;
-  font-weight: 600;
-  letter-spacing: 0;
+  font: 700 13px/1 var(--font);
+  cursor: pointer;
+}
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+/* Short lines never end with one lonely word. / Las líneas cortas nunca acaban con una palabra suelta. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
 }
 
 /* ----- Buttons / Botones ----- */
@@ -188,12 +226,41 @@ a {
 /* ----- Footer / Pie ----- */
 
 .site-footer {
-  max-width: 1000px;
+  max-width: var(--container);
   margin: 0 auto;
   padding: 24px 20px 40px;
   border-top: 1px solid var(--border);
   color: var(--text-muted);
   font-size: 14px;
+}
+
+/* Mobile: one row that scrolls sideways, never 3 rows of links.
+   Móvil: una fila que se desliza de lado, nunca 3 filas de enlaces. */
+@media (max-width: 760px) {
+  .site-nav {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+
+  .brand {
+    flex: 1;
+  }
+
+  .site-nav ul {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 0 16px;
+  }
+
+  .page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

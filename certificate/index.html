@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -30,39 +30,49 @@
     <script type="module" src="certificate.js"></script>
   </head>
   <body>
-    <nav class="site-nav" aria-label="Main / Principal">
+    <nav class="site-nav" aria-label="Main" data-label-en="Main" data-label-es="Principal">
       <a class="brand" href="../">💀 The-last-Push-ByJavier</a>
       <ul>
         <li><a href="../demo/">Demo</a></li>
-        <li><a href="../game/">Game / Juego</a></li>
-        <li><a href="../certificate/" aria-current="page">Certificate / Certificado</a></li>
+        <li>
+          <a href="../game/"><span lang="en">Game</span><span lang="es">Juego</span></a>
+        </li>
         <li><a href="../meter/">Javierómetro</a></li>
-        <li><a href="../#support">❤️ Support / Apoyar</a></li>
+        <li>
+          <a href="../#support">💖 <span lang="en">Support</span><span lang="es">Apoyar</span></a>
+        </li>
       </ul>
+      <div class="lang-switch" role="group" aria-label="Language / Idioma">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button
+        ><button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+      </div>
     </nav>
     <main class="page">
-      <h1 class="page-title">🏅 I survived Javier <span class="en-es">Sobreviví a Javier</span></h1>
-      <p class="page-lead">
-        Type your name and download your official certificate. / Escribe tu nombre y descarga tu certificado oficial.
-      </p>
-
-      <!-- Locked: needs 500+ in the game / Bloqueado: necesita 500+ en el juego -->
-      <div id="cert-locked" hidden>
-        <p class="cert-locked-msg">
-          🔒 This certificate is earned by scoring <strong>500 or more points</strong> in
-          <a href="../game/">Catch Javier</a>.<br />
-          <span lang="es"
-            >🔒 Este certificado se gana sacando <strong>500 puntos o más</strong> en
-            <a href="../game/">Atrapa a Javier</a>.</span
-          >
+      <h1 class="visually-hidden">
+        <span lang="en">I survived Javier: certificate</span><span lang="es">Sobreviví a Javier: certificado</span>
+      </h1>
+      <section id="locked" hidden aria-labelledby="locked-title">
+        <h2 class="page-title" id="locked-title">
+          🔒 <span lang="en">Certificate locked</span><span lang="es">Certificado bloqueado</span>
+        </h2>
+        <p class="page-lead">
+          <span lang="en">Only people who scored 500+ in Catch Javier can get this certificate.</span
+          ><span lang="es">Solo quien ha hecho 500 puntos o más en Atrapa a Javier puede conseguirlo.</span>
         </p>
-        <a class="btn" href="../game/">🎮 Play Catch Javier / Jugar Atrapa a Javier</a>
-      </div>
+        <a class="btn" href="../game/">🎮 <span lang="en">Play</span><span lang="es">Jugar</span></a>
+      </section>
+      <section id="certificate-content" aria-labelledby="certificate-title">
+        <h2 class="page-title" id="certificate-title">
+          🏅 <span lang="en">I survived Javier</span><span lang="es">Sobreviví a Javier</span>
+        </h2>
+        <p class="page-lead">
+          <span lang="en">Type your name and download your official certificate.</span
+          ><span lang="es">Escribe tu nombre y descarga tu certificado oficial.</span>
+        </p>
 
-      <div id="cert-content">
         <form id="form">
           <label>
-            Your name / Tu nombre
+            <span lang="en">Your name</span><span lang="es">Tu nombre</span>
             <input
               id="name"
               maxlength="40"
@@ -73,20 +83,13 @@
             />
           </label>
           <label>
-            What did you survive? / ¿A qué sobreviviste?
+            <span lang="en">What did you survive?</span><span lang="es">¿A qué sobreviviste?</span>
             <select id="feat">
               <option value="0">The Last Push (31/12/2027)</option>
-              <option value="1">A git push --force on a Friday / Un git push --force en viernes</option>
-              <option value="2">2,847 lines of !important / 2.847 líneas de !important</option>
-              <option value="3">A code review from Javier / Una code review de Javier</option>
-              <option value="4">Javier's "small CSS fix" / El "pequeño fix de CSS" de Javier</option>
-            </select>
-          </label>
-          <label>
-            Language / Idioma
-            <select id="lang">
-              <option value="es">Español</option>
-              <option value="en">English</option>
+              <option value="1"></option>
+              <option value="2"></option>
+              <option value="3"></option>
+              <option value="4"></option>
             </select>
           </label>
         </form>
@@ -96,21 +99,30 @@
           width="1600"
           height="1130"
           role="img"
-          aria-label="Certificate preview / Vista previa del certificado"
+          aria-label="Certificate preview"
+          data-label-en="Certificate preview"
+          data-label-es="Vista previa del certificado"
         ></canvas>
 
         <div class="actions">
-          <button type="button" class="btn" id="download">⬇️ Download PNG / Descargar PNG</button>
-          <button type="button" class="btn secondary" id="share">🔗 Share / Compartir</button>
+          <button type="button" class="btn" id="download">
+            ⬇️ <span lang="en">Download PNG</span><span lang="es">Descargar PNG</span>
+          </button>
+          <button type="button" class="btn secondary" id="share">
+            🔗 <span lang="en">Share</span><span lang="es">Compartir</span>
+          </button>
         </div>
         <p class="hint" id="hint" aria-live="polite">
-          Perfect for LinkedIn. Javier will not be tagged. / Perfecto para LinkedIn. Javier no saldrá etiquetado.
+          <span lang="en">Perfect for LinkedIn. Javier will not be tagged.</span
+          ><span lang="es">Perfecto para LinkedIn. Javier no saldrá etiquetado.</span>
         </p>
-      </div>
+      </section>
     </main>
     <footer class="site-footer">
       © 2026 Shema · <a href="https://github.com/jbalaguersalas/The-last-Push-ByJavier">GitHub</a> ·
-      <a href="https://github.com/jbalaguersalas/The-last-Push-ByJavier/blob/main/LICENSE">MIT</a>
+      <a href="https://github.com/jbalaguersalas/The-last-Push-ByJavier/blob/main/LICENSE">MIT</a> ·
+      <span lang="en">Made with 💀 and <code>!important</code></span
+      ><span lang="es">Hecho con 💀 y <code>!important</code></span>
     </footer>
   </body>
 </html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -30,24 +30,38 @@
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
-    <aside class="javier-panel" aria-label="Javier control panel">
+    <aside
+      class="javier-panel"
+      aria-label="Javier control panel"
+      data-label-en="Javier control panel"
+      data-label-es="Panel de control de Javier"
+    >
       <strong>🔥 javier@prod:~$</strong>
       <button type="button" data-level="1">git push</button>
       <button type="button" data-level="2">git push --force</button>
       <button type="button" data-level="3" class="nuclear">☢️ The Last Push</button>
+      <button type="button" class="fatality-button" id="fatality">☠️ Fatality-push</button>
       <button type="button" class="revert" id="revert">git revert</button>
-      <span class="stat">Bugs introduced / introducidos: <b id="bugs">0</b></span>
+      <span class="stat"
+        ><span lang="en">Bugs introduced</span><span lang="es">Errores introducidos</span>: <b id="bugs">0</b></span
+      >
       <span class="log" id="log" role="status"></span>
       <button type="button" class="sound" id="jv-sound" aria-pressed="false">
-        <span class="sound-icon" aria-hidden="true">🔇</span> Sound / Sonido
+        <span class="sound-icon" aria-hidden="true">🔇</span> <span lang="en">Sound</span><span lang="es">Sonido</span>
       </button>
-      <span class="now" id="jv-now">👀 Javier now / ahora: …</span>
+      <span class="now" id="jv-now">👀 <span lang="en">Javier now</span><span lang="es">Javier ahora</span>: …</span>
       <button type="button" class="spy" id="jv-spy" aria-expanded="false" aria-controls="jv-phone">
-        📱 Spy on Javier / Espiar a Javier
+        📱 <span lang="en">Spy on Javier</span><span lang="es">Espiar a Javier</span>
       </button>
-      <a class="cert-link" href="../game/">🎮 Catch Javier / Atrapa a Javier</a>
-      <a class="cert-link" href="../certificate/">🏅 I survived / Sobreviví</a>
+      <a class="cert-link" href="../game/"
+        >🎮 <span lang="en">Catch Javier</span><span lang="es">Atrapa a Javier</span></a
+      >
+      <a class="cert-link" href="../meter/">📟 Javierómetro</a>
       <span class="copy"><a href="../">← The-last-Push-ByJavier</a> · © 2026 Shema</span>
+      <div class="lang-switch" role="group" aria-label="Language / Idioma">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+      </div>
     </aside>
 
     <div
@@ -60,16 +74,22 @@
       hidden
     >
       <div class="jv-modal-box">
-        <strong id="jv-modal-title">⚠️ The Last Push</strong>
-        <span id="jv-modal-en" lang="en"
-          >Intense colours, constant colour changes and fast motion. If you are photosensitive, don't turn it on.</span
+        <strong id="jv-modal-title"
+          >⚠️ <span lang="en">The Last Push</span><span lang="es">El último push</span></strong
         >
-        <span id="jv-modal-es"
-          >Colores intensos, cambios de color constantes y movimiento rápido. Si eres fotosensible, no lo actives.</span
+        <span id="jv-modal-en" lang="en"
+          >Intense colours, fast motion and, in Fatality-push, a sudden scare (jumpscare) with a loud sound if sound is
+          on. If you are photosensitive or easily startled, don't turn it on.</span
+        >
+        <span id="jv-modal-es" lang="es"
+          >Colores intensos, movimiento rápido y, en Fatality-push, un susto repentino (jumpscare) con sonido fuerte si
+          el sonido está activado. Si eres fotosensible o te asustas con facilidad, no lo actives.</span
         >
         <div class="jv-modal-actions">
-          <button type="button" class="nuclear" id="jv-go">☢️ Break everything / Romperlo todo</button>
-          <button type="button" id="jv-no">Better not / Mejor no</button>
+          <button type="button" class="nuclear" id="jv-go">
+            ☢️ <span lang="en">Break everything</span><span lang="es">Romperlo todo</span>
+          </button>
+          <button type="button" id="jv-no"><span lang="en">Better not</span><span lang="es">Mejor no</span></button>
         </div>
       </div>
     </div>
@@ -79,10 +99,15 @@
       id="jv-phone"
       data-tab="x"
       role="region"
-      aria-label="Javier's phone / El móvil de Javier"
+      aria-label="Javier's phone"
+      data-label-en="Javier's phone"
+      data-label-es="El móvil de Javier"
       hidden
     >
-      <div class="jv-phone-top"><span id="jv-clock">17:58</span><span>📶 🔋 3%</span></div>
+      <!-- iPhone-style status bar with the Dynamic Island. / Barra de estado tipo iPhone con la isla dinámica. -->
+      <div class="jv-phone-top">
+        <span id="jv-clock">17:58</span><span class="jv-island" aria-hidden="true"></span><span>5G 🔋 3%</span>
+      </div>
       <div class="jv-phone-tabs" role="tablist" aria-label="Apps">
         <button
           type="button"
@@ -98,14 +123,14 @@
         <button
           type="button"
           role="tab"
-          id="jv-tab-football"
-          data-tab="football"
+          id="jv-tab-race"
+          data-tab="race"
           aria-selected="false"
           aria-controls="jv-screen"
-          aria-label="Football / Fútbol"
+          aria-label="À Punt Motor"
           tabindex="-1"
         >
-          ⚽
+          🏎️ À Punt
         </button>
         <button
           type="button"
@@ -121,41 +146,54 @@
         </button>
       </div>
       <div class="jv-phone-screen" id="jv-screen" role="tabpanel" aria-labelledby="jv-tab-x" tabindex="0"></div>
-      <button type="button" class="jv-phone-close" id="jv-phone-close" aria-label="Close phone / Cerrar móvil">
-        ✕
-      </button>
+      <button
+        type="button"
+        class="jv-phone-close"
+        id="jv-phone-close"
+        aria-label="Close phone"
+        data-label-en="Close phone"
+        data-label-es="Cerrar móvil"
+      ></button>
     </div>
 
     <header>
       <strong>Clean Project™</strong>
       <nav>
         <ul>
-          <li><a href="#">Home</a></li>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Contact</a></li>
+          <li>
+            <a href="#"><span lang="en">Home</span><span lang="es">Inicio</span></a>
+          </li>
+          <li>
+            <a href="#"><span lang="en">About</span><span lang="es">Sobre nosotros</span></a>
+          </li>
+          <li>
+            <a href="#"><span lang="en">Contact</span><span lang="es">Contacto</span></a>
+          </li>
         </ul>
       </nav>
     </header>
 
     <main>
-      <h1>A perfectly normal website</h1>
-      <p>Clean layout, consistent spacing, readable typography. Everything is fine.</p>
-      <p>Una web perfectamente normal. Maquetación limpia. Todo está bien. Por ahora.</p>
+      <h1><span lang="en">A perfectly normal website</span><span lang="es">Una web perfectamente normal</span></h1>
+      <p>
+        <span lang="en">Clean layout, consistent spacing, readable typography. Everything is fine.</span
+        ><span lang="es">Maquetación limpia. Todo está bien. Por ahora.</span>
+      </p>
 
-      <button class="buy" type="button">Buy now / Comprar</button>
+      <button class="buy" type="button"><span lang="en">Buy now</span><span lang="es">Comprar</span></button>
 
       <section class="cards">
         <div class="card">
-          <h3>Fast</h3>
-          <p>Loads in 0.3s.</p>
+          <h3><span lang="en">Fast</span><span lang="es">Rápida</span></h3>
+          <p><span lang="en">Loads in 0.3s.</span><span lang="es">Carga en 0,3 s.</span></p>
         </div>
         <div class="card">
-          <h3>Stable</h3>
-          <p>Zero bugs reported.</p>
+          <h3><span lang="en">Stable</span><span lang="es">Estable</span></h3>
+          <p><span lang="en">Zero bugs reported.</span><span lang="es">Cero errores registrados.</span></p>
         </div>
         <div class="card">
-          <h3>Tested</h3>
-          <p>100% coverage.</p>
+          <h3><span lang="en">Tested</span><span lang="es">Probada</span></h3>
+          <p><span lang="en">100% coverage.</span><span lang="es">100 % de cobertura.</span></p>
         </div>
       </section>
     </main>

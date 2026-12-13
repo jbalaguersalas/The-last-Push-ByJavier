@@ -311,6 +311,12 @@ export const GRADES = [
   },
 ];
 
+/** Splits a "English / Español" quote into its two languages. / Separa una cita "English / Español" en sus dos idiomas. */
+export function splitBilingual(text) {
+  const [en, es] = text.split(" / ");
+  return { en, es };
+}
+
 /** Any input becomes a whole number from 0 to 100 (NaN counts as 0). / Cualquier valor pasa a un entero de 0 a 100. */
 export function clampScore(score) {
   const value = Math.round(Number(score));

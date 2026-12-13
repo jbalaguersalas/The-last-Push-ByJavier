@@ -12,7 +12,7 @@
 // It lives in a Shadow DOM, so it never touches the host page's styles.
 // Vive en un Shadow DOM: nunca toca los estilos de la web donde se pega.
 
-import { analyse } from "./rules.js";
+import { analyse, splitBilingual } from "./rules.js";
 import { findProblems, scanPage } from "./scan.js";
 
 const HOME = "https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/";
@@ -44,6 +44,7 @@ const options = {
   position: script?.dataset.position === "bottom-left" ? "bottom-left" : "bottom-right",
   lang: (script?.dataset.lang ?? document.documentElement.lang ?? "en").startsWith("es") ? "es" : "en",
 };
+const fixedLang = Boolean(script?.dataset.lang);
 
 const TEXT = {
   en: {
@@ -88,20 +89,18 @@ function el(tag, props = {}, ...children) {
 
 function mount() {
   if (document.querySelector(ROOT_TAG)) return; // only once / solo una vez
-  const t = TEXT[options.lang];
   const host = document.createElement(ROOT_TAG);
   const shadow = host.attachShadow({ mode: "open" });
   const ignore = (node) => node === host || (node instanceof Node && host.contains(node));
-
   const dot = el("span", { class: "dot", "aria-hidden": "true" });
-  const chipText = el("span", {}, `💀 …% ${t.label}`);
+  const chipText = el("span", {}, `💀 …% ${TEXT[options.lang].label}`);
   const chip = el(
     "button",
     { class: "chip", type: "button", "aria-expanded": "false", "aria-controls": "jm-panel" },
     dot,
     chipText,
   );
-  const panel = el("section", { class: "panel", id: "jm-panel", "aria-label": t.title, hidden: "" });
+  const panel = el("section", { class: "panel", id: "jm-panel", "aria-label": TEXT[options.lang].title, hidden: "" });
 
   // Boxes drawn over the page to show where a problem is. They live in our Shadow DOM, so the page never changes.
   // Recuadros sobre la página para ver dónde está un fallo. Viven en nuestro Shadow DOM: la página no cambia.
@@ -169,11 +168,13 @@ function mount() {
   // One rule in the list: what Javier did, the fix, and a button to see it on the page.
   // Un fallo de la lista: lo que hizo Javier, cómo arreglarlo y un botón para verlo en la página.
   function issueItem(issue) {
+    const t = TEXT[options.lang];
+    const javierLine = splitBilingual(issue.javier)[options.lang]; // one language at a time
     const item = el(
       "li",
       {},
       el("b", {}, `${issue[options.lang]} · ${issue.count}`),
-      el("small", {}, `${t.javier}: “${issue.javier}”`),
+      el("small", {}, `${t.javier}: “${javierLine}”`),
       el("p", { class: "fix" }, `🔧 ${t.fix}: ${issue.fix[options.lang]}`),
     );
     if (ELEMENTS_OF_RULE[issue.id]) {
@@ -185,6 +186,7 @@ function mount() {
   }
 
   function render() {
+    const t = TEXT[options.lang];
     const { score, grade, issues } = analyse(scanPage(document, { ignore, consoleErrors }));
     dot.style.background = grade.colour;
     chipText.textContent = `💀 ${score}% ${t.label}`;
@@ -215,6 +217,7 @@ function mount() {
         el("a", { class: "act", href: HOME, target: "_blank", rel: "noopener" }, t.more),
       ),
     );
+    panel.setAttribute("aria-label", t.title);
   }
 
   function toggle(open = panel.hidden) {
@@ -235,6 +238,12 @@ function mount() {
 
   document.body.append(host);
   render();
+  if (!fixedLang) {
+    document.addEventListener("langchange", (event) => {
+      options.lang = event.detail === "es" ? "es" : "en";
+      render();
+    });
+  }
 }
 
 // Scan once the page has finished loading, so its CSS and images are counted.

@@ -14,9 +14,9 @@ for (const block of document.querySelectorAll("[data-support]")) {
         "li",
         {},
         el("span", { class: "support-emoji", "aria-hidden": "true" }, tier.emoji),
-        el("b", {}, `${tier.en} · ${tier.amount} €`),
-        el("span", { lang: "es" }, tier.es),
-        el("small", {}, `${tier.note.en} / ${tier.note.es}`),
+        el("b", {}, el("span", { lang: "en" }, tier.en), el("span", { lang: "es" }, tier.es), ` · ${tier.amount} €`),
+        el("small", { lang: "en" }, tier.note.en),
+        el("small", { lang: "es" }, tier.note.es),
       ),
     ),
   );
@@ -25,7 +25,9 @@ for (const block of document.querySelectorAll("[data-support]")) {
     ? el(
         "a",
         { class: "btn", href: url, target: "_blank", rel: "noopener noreferrer" },
-        "☕ Support on Ko-fi / Apoya en Ko-fi",
+        "☕ ",
+        el("span", { lang: "en" }, "Support on Ko-fi"),
+        el("span", { lang: "es" }, "Apoya en Ko-fi"),
       )
     : el(
         "p",
@@ -41,7 +43,9 @@ for (const block of document.querySelectorAll("[data-support]")) {
       target: "_blank",
       rel: "noopener noreferrer",
     },
-    "⭐ Star on GitHub / Dale una estrella",
+    "⭐ ",
+    el("span", { lang: "en" }, "Star on GitHub"),
+    el("span", { lang: "es" }, "Dale una estrella"),
   );
 
   block.replaceChildren(tiers, el("div", { class: "support-actions" }, action, star));

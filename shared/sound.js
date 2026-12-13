@@ -56,6 +56,18 @@ export const SOUNDS = {
     { f: 220, to: 40, d: 1.6, type: "sawtooth", v: 0.6 },
     { noise: true, d: 0.4, v: 0.3 },
   ],
+  // Fatality-push memes / Memes del Fatality-push
+  hitmarker: [{ f: 1800, to: 1200, d: 0.05, type: "square", v: 0.5 }],
+  airhorn: [
+    { f: 440, d: 0.18, type: "sawtooth", v: 0.7 },
+    { f: 440, d: 0.18, type: "sawtooth", v: 0.7, at: 0.22 },
+    { f: 440, d: 0.5, type: "sawtooth", v: 0.7, at: 0.44 },
+  ],
+  achievement: [
+    { f: 784, d: 0.08, type: "triangle" },
+    { f: 1047, d: 0.18, type: "triangle", at: 0.09 },
+  ],
+  wasted: [{ f: 180, to: 60, d: 1.4, type: "sine", v: 0.7 }],
   ok: [
     { f: 523, d: 0.08, type: "triangle" },
     { f: 784, d: 0.14, type: "triangle", at: 0.08 },

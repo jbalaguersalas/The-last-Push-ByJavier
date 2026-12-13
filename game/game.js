@@ -5,6 +5,8 @@ import {
   GAME_SECONDS,
   HOLES,
   MAX_DAMAGE,
+  CERTIFICATE_POINTS,
+  CERTIFICATE_SCORE_KEY,
   catchJavier,
   challengeResult,
   createGame,
@@ -13,6 +15,7 @@ import {
   hitResult,
   hitTeammate,
   holeForKey,
+  isCalm,
   javierEscaped,
   lookalikeChance,
   nextCharacter,
@@ -27,8 +30,6 @@ import { bindSoundToggle, createSound } from "../shared/sound.js";
 import { $, createScheduler, el, pick, safeStorage } from "../shared/utils.js";
 
 const RECORD_KEY = "jv-catch-record";
-const CERT_MIN_SCORE = 500;
-const CERT_KEY = "jv-cert-score";
 // Short burst of chaos, then the results. / Estallido corto de caos y después los resultados.
 const FATALITY_DURATION_MS = 3_000;
 // Level where the LEDs start to flicker: the first flashing effect of a game.
@@ -111,8 +112,8 @@ const ui = {
   fatalityCountdown: $("#fatality-countdown"),
 };
 
-// What Javier says each time the page breaks a bit more (level 1 to 8).
-// Lo que dice Javier cada vez que la página se rompe un poco más (nivel 1 a 8).
+// What Javier says each time the page breaks a bit more (level 1 to 11).
+// Lo que dice Javier cada vez que la página se rompe un poco más (nivel 1 a 11).
 const GLITCH_MESSAGES = [
   "🔤 Javier: “Comic Sans is more readable.” / “La Comic Sans se lee mejor.”",
   "🙃 Javier: “It's not crooked, it's dynamic.” / “No está torcido, es dinámico.”",
@@ -378,14 +379,16 @@ function stopFatality() {
 
 /** Runs the chaos for a few seconds, then calls onDone. / Ejecuta el caos unos segundos y luego llama a onDone. */
 function startFatality(onDone) {
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const skipped = document.documentElement.hasAttribute("data-calm");
+  const calm = isCalm({ reducedMotion, skipped });
   document.documentElement.setAttribute("data-fatality", "1");
   ui.fatalityCountdown.hidden = false;
 
   let seconds = Math.round(FATALITY_DURATION_MS / 1000);
   ui.fatalityCountdown.textContent = `💀 JAVIER WAS HERE · ${seconds}s`;
 
-  // Reduced motion: no popups, the calmer colour loop is set in CSS. / Movimiento reducido: sin popups.
+  // Calm (reduced motion or skipped warning): no popups. The CSS stops the flashing. / Tranquilo (movimiento reducido o aviso saltado): sin popups. El CSS para los destellos.
   if (!calm) fatalityTimers.every(350, spawnFatalityPopup);
 
   fatalityTimers.every(1000, () => {
@@ -527,9 +530,9 @@ function showGameOver() {
     store.set(RECORD_KEY, String(record));
   }
 
-  // The certificate unlocks at 500 points. / El certificado se desbloquea con 500 puntos.
-  const certUnlocked = game.score >= CERT_MIN_SCORE;
-  if (certUnlocked) store.set(CERT_KEY, String(game.score));
+  // The certificate unlocks at CERTIFICATE_POINTS. / El certificado se desbloquea con CERTIFICATE_POINTS puntos.
+  const certUnlocked = game.score >= CERTIFICATE_POINTS;
+  if (certUnlocked) store.set(CERTIFICATE_SCORE_KEY, String(game.score));
 
   const finalRank = rank(game);
   sound.play(finalRank === "down" ? "down" : finalRank === "legend" || isRecord ? "win" : "end");
@@ -547,7 +550,7 @@ function showGameOver() {
       el(
         "p",
         { class: "cert-unlock" },
-        "🏅 500+ score unlocked your certificate! / ¡Certificado desbloqueado con 500+!",
+        `🏅 ${CERTIFICATE_POINTS}+ score unlocked your certificate! / ¡Certificado desbloqueado con ${CERTIFICATE_POINTS}+!`,
       ),
     verdict && el("p", { class: "verdict" }, verdict),
   );

@@ -2,6 +2,17 @@
 // Certificado "Sobreviví a Javier", dibujado en un <canvas> y descargado como PNG.
 
 import { NAME_MAX, certificateNumber, parseChoice, parseName, toSlug } from "./validation.js";
+import { initLang } from "../shared/lang.js";
+import { CERTIFICATE_POINTS, CERTIFICATE_SCORE_KEY, parseRecord } from "../game/game-logic.js";
+import { safeStorage } from "../shared/utils.js";
+
+initLang();
+
+const certificateScore = parseRecord(safeStorage(() => localStorage).get(CERTIFICATE_SCORE_KEY));
+const unlocked = certificateScore >= CERTIFICATE_POINTS;
+document.getElementById("locked").hidden = unlocked;
+document.getElementById("certificate-content").hidden = !unlocked;
+if (!unlocked) console.info("Javier would cheat too…"); // Browser-only joke, not real access control.
 
 const SHARE_URL = "https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/";
 
@@ -10,6 +21,7 @@ const TEXT = {
     top: "CERTIFICADO OFICIAL DE SUPERVIVENCIA",
     title: "Sobreviví a Javier",
     intro: "Se certifica que",
+    score: (points) => `con ${points} puntos`,
     anon: "Persona Anónima Muy Valiente",
     survived: "ha sobrevivido, con valor y sin perder la cordura, a:",
     feats: [
@@ -29,12 +41,14 @@ const TEXT = {
     stamp: ["SUPERVIVIENTE", "VERIFICADO", "★ 2026 ★"],
     note: "Válido en todos los equipos que han trabajado con un Javier. No válido en producción.",
     copied: "Enlace copiado. Descarga el PNG para adjuntarlo.",
+    hint: "Perfecto para LinkedIn. Javier no saldrá etiquetado.",
     invalid: `Usa solo letras, números, espacios y . ' - (máx. ${NAME_MAX}).`,
   },
   en: {
     top: "OFFICIAL SURVIVAL CERTIFICATE",
     title: "I survived Javier",
     intro: "This is to certify that",
+    score: (points) => `with ${points} points`,
     anon: "A Very Brave Anonymous Person",
     survived: "has survived, bravely and without losing their mind:",
     feats: [
@@ -54,6 +68,7 @@ const TEXT = {
     stamp: ["SURVIVOR", "VERIFIED", "★ 2026 ★"],
     note: "Valid in every team that has worked with a Javier. Not valid in production.",
     copied: "Link copied. Download the PNG to attach it.",
+    hint: "Perfect for LinkedIn. Javier will not be tagged.",
     invalid: `Use only letters, numbers, spaces and . ' - (max. ${NAME_MAX}).`,
   },
 };
@@ -166,7 +181,7 @@ function drawStamp(x, y, [big, small, year]) {
   ctx.restore();
 }
 
-function drawCertificate({ name, feat, lang }) {
+function drawCertificate({ name, feat, lang, score }) {
   const t = TEXT[lang];
   const holder = name || t.anon;
   const date = new Date().toLocaleDateString(lang === "es" ? "es-ES" : "en-GB");
@@ -177,7 +192,7 @@ function drawCertificate({ name, feat, lang }) {
   text(t.intro, 365, { size: 34, weight: "italic" });
   text(holder, 465, { size: 84, weight: "700", color: COLORS.navy, maxWidth: W - 360 });
   line(W / 2 - 420, 490, W / 2 + 420, 490, COLORS.gold, 3);
-  text(t.survived, 560, { size: 34 });
+  text(`${t.survived} ${t.score(score)}`, 560, { size: 34 });
   text(`“${t.feats[feat]}”`, 630, { size: 48, weight: "700", color: COLORS.red });
   text(t.merits, 690, { size: 24, color: COLORS.soft });
   text(`${t.date}: ${date}   ·   ${t.id} ${certificateNumber(holder)}`, 745, { size: 26 });
@@ -199,29 +214,33 @@ function drawCertificate({ name, feat, lang }) {
 const form = {
   name: document.getElementById("name"),
   feat: document.getElementById("feat"),
-  lang: document.getElementById("lang"),
   hint: document.getElementById("hint"),
 };
-const defaultHint = form.hint.textContent;
-let current = { name: "", feat: 0, lang: "es" };
+let current = { name: "", feat: 0, lang: document.documentElement.dataset.lang, score: certificateScore };
 
 function readForm() {
-  const lang = parseChoice(form.lang.value, Object.keys(TEXT));
+  const lang = document.documentElement.dataset.lang;
   const featOptions = TEXT[lang].feats.map((_, i) => String(i));
   const feat = Number(parseChoice(form.feat.value, featOptions));
   const name = parseName(form.name.value);
 
   form.name.setAttribute("aria-invalid", String(name === null));
-  form.hint.textContent = name === null ? TEXT[lang].invalid : defaultHint;
+  form.hint.textContent = name === null ? TEXT[lang].invalid : TEXT[lang].hint;
   form.hint.classList.toggle("error", name === null);
-  document.documentElement.lang = lang;
-  if (name !== null) current = { name, feat, lang };
-  else current = { ...current, feat, lang };
+  if (name !== null) current = { name, feat, lang, score: certificateScore };
+  else current = { ...current, feat, lang, score: certificateScore };
 }
 
 function update() {
   readForm();
   drawCertificate(current);
+  canvas.setAttribute(
+    "aria-label",
+    `${TEXT[current.lang].title} ${current.lang === "es" ? "para" : "for"} ${current.name || TEXT[current.lang].anon}: ${TEXT[current.lang].feats[current.feat]}`,
+  );
+  form.feat.querySelectorAll("option").forEach((option, index) => {
+    option.textContent = TEXT[current.lang].feats[index];
+  });
   preparePng();
 }
 
@@ -266,31 +285,11 @@ async function share() {
   }
 }
 
-for (const input of [form.name, form.feat, form.lang]) input.addEventListener("input", update);
+for (const input of [form.name, form.feat]) input.addEventListener("input", update);
+document.addEventListener("langchange", update);
 document.getElementById("form").addEventListener("submit", (event) => event.preventDefault());
 document.getElementById("download").addEventListener("click", download);
 document.getElementById("share").addEventListener("click", share);
-
-if (!navigator.language.startsWith("es")) form.lang.value = "en";
-// Check if the player has earned the certificate in the game (500+ points).
-// Comprobar si el jugador ha ganado el certificado en el juego (500+ puntos).
-const CERT_KEY = "jv-cert-score";
-const CERT_MIN = 500;
-
-function getCertScore() {
-  try {
-    const val = parseInt(localStorage.getItem(CERT_KEY), 10);
-    return Number.isFinite(val) ? val : 0;
-  } catch {
-    // Storage blocked: the certificate stays locked. / Almacenamiento bloqueado: el certificado sigue bloqueado.
-    return 0;
-  }
-}
-
-if (getCertScore() < CERT_MIN) {
-  document.getElementById("cert-locked").hidden = false;
-  document.getElementById("cert-content").hidden = true;
-}
 
 document.fonts.ready.then(update);
 update();
