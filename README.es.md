@@ -15,7 +15,7 @@
 
 **Las de verdad (Javier no tiene acceso):**
 [![CI](https://github.com/jbalaguersalas/The-last-Push-ByJavier/actions/workflows/ci.yml/badge.svg)](https://github.com/jbalaguersalas/The-last-Push-ByJavier/actions/workflows/ci.yml)
-![tests](https://img.shields.io/badge/tests-58%20pasan-success)
+![tests](https://img.shields.io/badge/tests-78%20pasan-success)
 ![dependencias](https://img.shields.io/badge/dependencias%20en%20la%20web-0-success)
 ![licencia](https://img.shields.io/badge/licencia-MIT-blue)
 [![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)
@@ -32,18 +32,18 @@
 
 ## 💡 ¿Qué es esto?
 
-**Javier** es un desarrollador cuyo `git push` rompe cualquier proyecto. No es una persona concreta: todos los equipos tienen un Javier. El que sube a `main` un viernes a las 17:59, pone `!important` por todas partes, dice _"en mi máquina funciona"_ y deja los tests _"para luego"_.
+**Javier** es el desarrollador cuyo `git push` rompe cualquier proyecto. Todos los equipos tienen uno. Sube a `main` un viernes a las 17:59, pone `!important` por todas partes, dice _"en mi máquina funciona"_ y deja los tests _"para luego"_.
 
-No escribe código. Escribe **incidencias**. Este repositorio es un homenaje al código incompleto, incorrecto y capaz de romper cualquier proyecto, y una herramienta para que el tuyo no sea uno de ellos.
+Javier no escribe código: escribe **incidencias**. Este repositorio celebra sus bugs y te da una herramienta para que los tuyos no acaben en el mismo muro.
 
 El proyecto tiene dos mitades:
 
 | | Qué | Para quién |
 | --- | --- | --- |
-| 🛠 **La parte útil** | El **[📟 Javierómetro](#-javierómetro-0--javierizado--perfecto)**: un revisor de calidad gratis para cualquier web, en una línea. Como SonarQube, pero sencillo: te dice qué está mal (accesibilidad, CSS, seguridad, lo básico) y cuánto. **0 % = perfecto.** Y [`javier blame`](#-javier-blame-cuánto-javier-eres), que pone nota a tu historial de git. | Cualquiera con una web, un portfolio o un repo. |
-| 😂 **La parte de humor** | La leyenda de Javier: su diccionario, su daily, su `.gitconfig`, su LinkedIn, sus bugs... Y, si te aburres, una demo que rompe webs y un juego. | Cualquiera que haya sobrevivido a un Javier. |
+| 🛠 **La parte útil** | El **[📟 Javierómetro](#-javierómetro-0--javierizado--perfecto)**: un revisor de calidad gratis para cualquier web, en una línea. Te dice qué está mal (accesibilidad, CSS, seguridad, lo básico) y cuánto. **0 % es perfecto.** Incluye también [`javier blame`](#-javier-blame-cuánto-javier-eres), que pone nota a tu historial de git. | Cualquiera con una web, un portfolio o un repo. |
+| 😂 **La parte de humor** | La leyenda de Javier: su diccionario, su daily, su `.gitconfig`, su LinkedIn, sus bugs. Si te aburres, también hay una demo que rompe webs y un juego. | Cualquiera que haya sobrevivido a un Javier. |
 
-**¿Por qué?** Cada bug de este repo es algo que un desarrollador real ha hecho. Reírse de Javier es la forma más fácil de acordarse de no ser él, y el Javierómetro convierte esa broma en una lista de revisión que de verdad puedes usar.
+**¿Por qué?** Cada bug de este repo es un error que un desarrollador real ha cometido. Reírse de Javier es la forma más fácil de no acabar siendo él. El Javierómetro convierte esa broma en una lista de revisión que puedes usar hoy mismo.
 
 ## 📑 Índice
 
@@ -110,14 +110,14 @@ Lo que dice Javier, y lo que significa de verdad:
 | Javier dice | Significa |
 | --- | --- |
 | _"Es un pequeño fix."_ | 2.847 archivos modificados. |
-| _"En mi máquina funciona."_ | No funciona. En ningún otro sitio. |
-| _"Los tests los añado luego."_ | Nunca habrá tests. |
+| _"En mi máquina funciona."_ | En ningún otro sitio funciona. |
+| _"Los tests los añado luego."_ | No habrá tests nunca. |
 | _"Es un problema de caché."_ | Es cualquier problema. |
 | _"Un hotfix rapidito."_ | Una incidencia nueva. |
 | _"final"_ (commit) | No es el final. Ver `final_final`. |
 | _"¿Quién me ha tocado el código?"_ | Él mismo. El viernes pasado. |
 | _"LGTM 👍"_ | No lo ha leído. |
-| _"No es un bug, es una feature."_ | Es un bug. |
+| _"Es una feature, no un bug."_ | Es un bug. |
 
 ## 🌐 Los códigos HTTP según Javier
 
@@ -137,7 +137,7 @@ Lo que dice Javier, y lo que significa de verdad:
 
 ## 🗣 El daily de Javier
 
-Transcripción real (más o menos) de la reunión de cada mañana:
+Transcripción real (más o menos) de una reunión de la mañana:
 
 ```text
 Scrum master: ¿Qué hiciste ayer?
@@ -160,7 +160,7 @@ Javier:       ¿Hola? Se me corta... creo que tengo lag...
 
 **Informe oficial de incidencia · Gravedad: 💀💀💀💀💀**
 
-Era Nochevieja. La oficina estaba vacía. Todos se iban a casa a comerse las uvas. Todos menos Javier.
+Era Nochevieja. La oficina estaba vacía y todos se iban a casa a comerse las uvas. Todos menos Javier.
 
 | Hora | Qué pasó |
 | --- | --- |
@@ -264,7 +264,7 @@ en mi máquina funciona
 
 > _"No es un bug. Es una feature."_ — Javier, todas y cada una de las veces
 
-Javier no crea bugs. Los **cría**. Este es el catálogo oficial de especies descubiertas en su código:
+Javier cría bugs. Este es el catálogo oficial de especies encontradas en su código:
 
 | ID | Bug | Gravedad | Estado | Javier dice |
 | --- | --- | --- | --- | --- |
@@ -394,7 +394,7 @@ Javier se ha comprometido con la comunidad. Este año va a:
 
 ## 📟 Javierómetro: 0 % javierizado = perfecto
 
-Como SonarQube, pero sencillo y **al revés**: pegas una línea y te dice qué falla en tu página y cuánto. Cuanto más bajo, mejor. **0 % javierizado significa que Javier nunca tocó tu web.** Ponlo en tu portfolio y demuéstralo.
+Un revisor gratis, algo parecido a SonarQube pero más sencillo. Pegas una línea y te dice qué falla en tu página y cuánto. Cuanto más bajo, mejor. **0 % javierizado significa que Javier nunca tocó tu web.** Ponlo en tu portfolio y demuéstralo.
 
 <p align="center">
   <a href="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/"><b>👉 Prueba el Javierómetro 👈</b></a>
@@ -438,7 +438,7 @@ Qué revisa, y cómo lo explica Javier:
 | 🔴 **D** | 46-70 % | Javier es el tech lead. |
 | 🔴 **F** | 71-100 % | 100 % Javier. Escondan las claves de producción. |
 
-> 🔒 Solo **lee** la página, en el navegador del visitante: no envía nada, no usa cookies y nunca cambia tus estilos (vive en su propio Shadow DOM). Es una nota de broma, no una auditoría oficial. Y sí, nos aplicamos el cuento: todas las páginas de este proyecto sacan un **0 %**, menos la demo, que está rota a propósito.
+> 🔒 Solo **lee** la página, en el navegador de quien la visita. No envía nada, no usa cookies y nunca cambia tus estilos (vive en su propio Shadow DOM). Es una nota de broma, no una auditoría oficial. Y sí, nos aplicamos el cuento: todas las páginas de este proyecto sacan un **0 %**, menos la demo, que está rota a propósito.
 
 ## 🔥 El comando `javier`
 
@@ -466,7 +466,7 @@ javier help                  # Ayuda
   <img src="assets/javier-terminal.gif" alt="Terminal ejecutando javier push y javier last-push" width="720">
 </p>
 
-> 🛡 `javier` es **inofensivo**: `push` y `last-push` son simulaciones, `css` escribe una **copia nueva** (`pagina.javier.html`) y nunca sobrescribe nada, y `blame` solo **lee** git. Javier nunca sería tan cuidadoso.
+> 🛡 `javier` es **inofensivo**. `push` y `last-push` solo simulan. `css` escribe una **copia nueva** (`pagina.javier.html`) y nunca sobrescribe un archivo. `blame` solo **lee** git. Javier nunca sería tan cuidadoso.
 
 Opciones: `--calm` se salta el derretimiento de colores y `NO_COLOR=1` quita todos los colores.
 
@@ -512,14 +512,14 @@ Nivel Javier: 100%  ████████████████████
 
 | | Qué | |
 | --- | --- | --- |
-| 💀 | **Demo:** rompe una web limpia con tres niveles, hasta El último push (con pantalla azul). Y espía el móvil de Javier: está viendo el fútbol. | [Abrir](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/) |
-| 🕹 | **Atrapa a Javier:** 30 segundos para pararle los push. Si le das a un test o se te escapa, la página se rompe; pilla 3 seguidos y se repara. Si producción llega al 100 % de daño, el aviso de fotosensibilidad sale justo cuando empiezan los efectos con destellos (puedes saltarlos), y si producción llega al 100 % de daño empieza el **fatality**: 3 segundos de caos absoluto. Reta a un amigo con tu puntuación. | [Jugar](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
-| 🏅 | **Certificado "Sobreviví a Javier":** no es para cualquiera. Haz **500 puntos o más** en Atrapa a Javier para ganártelo. En PNG, perfecto para LinkedIn. | 🔒 [Ganártelo](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
+| 💀 | **Demo:** rompe una web limpia en tres niveles, hasta El último push (con pantalla azul). Después espía el móvil de Javier: está viendo el fútbol. | [Abrir](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/) |
+| 🕹 | **Atrapa a Javier:** tienes 30 segundos para parar sus push. Golpear a un compañero (un test) cuesta 8 de daño y rompe la página un nivel. Dejar escapar a Javier cuesta 12 de daño. Pillarle repara la página un nivel, da puntos y tiene bonus por racha. Al llegar al nivel 6 empiezan los efectos con destellos. Antes sale un aviso de fotosensibilidad, que puedes saltar. Al 100 % de daño se cae producción: otro aviso y después el **fatality**, 3 segundos de caos. Reta a un amigo con tu puntuación. | [Jugar](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
+| 🏅 | **Certificado "Sobreviví a Javier":** no es para cualquiera. Haz **500 puntos o más** en Atrapa a Javier para ganártelo. Te lo llevas en PNG, listo para LinkedIn. | 🔒 [Ganártelo](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
 | 🔥 | **Javieriza cualquier web:** arrastra el botón 🔥 Javierize de la portada a tus marcadores. | [Portada](https://jbalaguersalas.github.io/The-last-Push-ByJavier/#bookmarklet-title) |
 
 O en tu propia página: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jbalaguersalas/The-last-Push-ByJavier@main/javier.css">`
 
-> Nada de esto rompe nada de verdad: solo cambia **tu** pantalla. El último push avisa antes de empezar por fotosensibilidad.
+> Nada de esto cambia más que **tu** pantalla. El último push avisa antes de empezar por fotosensibilidad.
 
 ---
 
@@ -528,7 +528,7 @@ O en tu propia página: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/g
 ## 🧯 Cómo sobrevivir a Javier
 
 - ✅ Activa la **protección de rama** en `main`.
-- ✅ Exige **revisión de pull requests** (de alguien que no sea Javier).
+- ✅ Exige **revisión de pull requests** de alguien que no sea Javier.
 - ✅ Bloquea los **force push**.
 - ✅ Usa CI y exige que pase antes de hacer merge.
 - ✅ Haz copias de seguridad. Muchas copias.
@@ -548,11 +548,11 @@ Todo el mundo tiene un Javier. A lo mejor trabajas con uno. A lo mejor **eres** 
 
 ### Cómo añadir tu historia
 
-1. Haz un fork de este repo (al contrario que Javier, no hagas push a `main`).
+1. Haz un fork de este repo. Al contrario que Javier, no hagas push a `main`.
 2. Añade una fila a la tabla **Muro de los Javieres**, en `README.es.md` y, si puedes, también en `README.md`.
-3. Abre un pull request. Lo revisará una persona (no Javier).
+3. Abre un pull request. Lo revisará una persona, no Javier.
 
-También puedes reportar lo que ha roto tu Javier con el [**formulario 🐛 Bug de Javier**](https://github.com/jbalaguersalas/The-last-Push-ByJavier/issues/new/choose). Javier bot le pone un número JAV-xxx y responde con una de sus excusas.
+También puedes reportar lo que ha roto tu Javier con el [**formulario 🐛 Bug de Javier**](https://github.com/jbalaguersalas/The-last-Push-ByJavier/issues/new/choose). El bot de Javier le pone un número JAV-xxx y responde con una de sus excusas.
 
 > 🙏 Cambia los nombres. La idea es reírse, no señalar a nadie. Menos a Javier.
 
@@ -560,7 +560,7 @@ También puedes reportar lo que ha roto tu Javier con el [**formulario 🐛 Bug 
 
 Se aceptan ideas:
 
-- Nuevas excusas para `javier excuse` y nuevos chistes en [`demo/js/content.js`](demo/js/content.js) (ahí viven todos los chistes de la demo, separados de la lógica).
+- Nuevas excusas para `javier excuse` y nuevos chistes en [`demo/js/content.js`](demo/js/content.js). Ahí viven todos los chistes de la demo, separados de la lógica.
 - Nuevas formas de romper el CSS en [`javier.css`](javier.css).
 - Commits legendarios para el Muro de la Vergüenza, y palabras para el diccionario de Javier.
 
@@ -574,23 +574,23 @@ Regla: **nunca** hagas push directo a `main`. No somos Javier.
 
 ## 💖 Apoya a cualquier Javier del mundo
 
-En algún lugar, ahora mismo, un Javier está haciendo push a `main` un viernes. No puedes pararlo, pero puedes ayudar. Cada donación mantiene este proyecto vivo y **gratis para todos**: alojamiento, chistes nuevos y juegos nuevos.
+En algún lugar, ahora mismo, un Javier está haciendo push a `main` un viernes. No puedes pararlo, pero puedes ayudar. Las donaciones mantienen este proyecto online y **gratis para todos**: alojamiento, chistes nuevos y juegos nuevos.
 
 | | Donación | Para qué sirve |
 | --- | --- | --- |
 | ☕ | **Un café para un Javier** · 3 € | Gasolina para el próximo deploy de viernes. |
-| 🧪 | **Cómprale un test a Javier** · 10 € | No lo escribirá, pero la intención es lo que cuenta. |
-| 🛡 | **Protege una rama main** · 25 € | Mantiene vivo el proyecto: alojamiento, dominio y chistes nuevos. |
+| 🧪 | **Cómprale un test a Javier** · 10 € | No lo escribirá, pero la intención cuenta. |
+| 🛡 | **Protege una rama main** · 25 € | Alojamiento, dominio y chistes nuevos. |
 
 <p align="center">
   <a href="https://ko-fi.com/Shema0"><img src="https://img.shields.io/badge/☕_Apoya_en-Ko--fi-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Apoya en Ko-fi"></a>
 </p>
 
 <p align="center">
-  ¿No puedes donar? Una ⭐ en este repo y compartirlo con tu propio Javier ayuda igual.
+  ¿No puedes donar? Una ⭐ en este repo, y compartirlo con tu propio Javier, ayuda igual.
 </p>
 
-> Las donaciones son voluntarias y no desbloquean nada: todo esto es y seguirá siendo gratis.
+> Las donaciones son voluntarias y no desbloquean nada. Todo esto es gratis y seguirá siéndolo.
 
 ---
 
@@ -598,7 +598,7 @@ En algún lugar, ahora mismo, un Javier está haciendo push a `main` un viernes.
 
 ## 🧱 Cómo está hecho
 
-HTML, CSS y módulos de JavaScript sin más. **Sin framework, sin paso de compilación y sin dependencias en la web.** GitHub Pages lo sirve tal cual.
+HTML, CSS y módulos de JavaScript. **Sin framework, sin paso de compilación y sin dependencias en la web.** GitHub Pages lo sirve tal cual.
 
 ```mermaid
 flowchart LR
@@ -625,32 +625,32 @@ shared/        theme.css (estilo común) + utils.js (DOM seguro, temporizadores,
 javier.css     El CSS que rompe cualquier web
 bin/javier     El comando (Bash)
 meter/         El Javierómetro: rules.js (nota, con tests) + scan.js (lee una página) + widget.js (la insignia)
-tests/         58 tests (node:test): juego, retos, Javierómetro, validación, utilidades, sonidos, donaciones y el CLI de bash
+tests/         78 tests (node:test): juego, retos, Javierómetro, validación, utilidades, sonidos, donaciones y el CLI de Bash
 ```
 
-**Controles de calidad** en cada push y pull request (CI): ESLint (con una regla que bloquea el HTML inseguro), Prettier, los 58 tests, ShellCheck para el script de Bash y `npm audit`. Dependabot mantiene las herramientas al día.
+**Controles de calidad** en cada push y pull request (CI): ESLint (con una regla que bloquea el HTML inseguro), Prettier, los 78 tests, ShellCheck para el script de Bash y `npm audit`. Dependabot mantiene las herramientas al día.
 
-**El sonido** se sintetiza en directo con la Web Audio API: no se descarga ningún archivo de audio.
+**El sonido** se sintetiza en directo con la Web Audio API. No se descarga ningún archivo de audio.
 
 ## ♿ Accesibilidad
 
-Javier rompe cosas a propósito. El resto del proyecto se esfuerza en no hacerlo.
+Javier rompe cosas a propósito. El resto del proyecto intenta no hacerlo.
 
 - **Teclado:** todo funciona sin ratón. El aviso mantiene el foco dentro y lo devuelve al cerrarse. Las pestañas del móvil funcionan con las flechas, Inicio/Fin y Escape.
 - **Lectores de pantalla:** los botones de solo icono tienen nombre, los resultados y errores se anuncian, y el juego anuncia dónde aparece Javier.
 - **Daltonismo:** en el juego, Javier y los compañeros se distinguen por **cara, etiqueta y tipo de borde**, no solo por el color.
-- **Movimiento:** si tu sistema tiene activado "reducir movimiento", los efectos son más suaves. El último push siempre pregunta antes de empezar, y `javier last-push --calm` se salta el derretimiento en la terminal.
-- **Sonido:** apagado por defecto, y la elección se recuerda.
+- **Movimiento:** con "reducir movimiento" activado en tu sistema, los efectos son más suaves. El último push siempre pregunta antes de empezar, y `javier last-push --calm` se salta el derretimiento en la terminal.
+- **Sonido:** apagado por defecto. Tu elección se recuerda.
 - **Móvil:** todas las páginas caben en pantallas pequeñas sin scroll lateral.
 
 ## 🔒 Seguridad
 
-Irónicamente, este proyecto se toma la seguridad en serio. Javier no tiene acceso.
+Este proyecto se toma la seguridad en serio. Javier no tiene acceso.
 
 - **Content Security Policy** en todas las páginas: solo código de esta web, nada en línea, nada de `eval` y ninguna petición externa.
 - **Sin XSS:** las páginas se construyen con `textContent` y `createElement`, nunca con `innerHTML`. Una regla de lint (`no-unsanitized`) lo bloquea en la CI.
 - **Entradas validadas:** el nombre del certificado, el récord del juego y el enlace de reto `?beat=` solo aceptan valores seguros. Con tests.
-- **Sin recogida de datos:** sin cookies, sin analítica y sin servidor. Solo se guardan dos datos pequeños en tu navegador (el aviso de fotosensibilidad y tu récord del juego).
+- **Sin recogida de datos:** sin cookies, sin analítica y sin servidor. La web guarda unos pocos valores en tu navegador: el idioma, el sonido, tu récord y la puntuación del certificado (`localStorage`). También recuerda que ya viste el aviso de fotosensibilidad, solo en la pestaña actual (`sessionStorage`).
 - **Comando seguro:** `javier blame` quita los caracteres de control de los mensajes de commit, así un repo malicioso no puede meter códigos en tu terminal.
 - **GitHub Actions seguras:** permisos mínimos, acciones fijadas a una versión concreta, y el bot nunca ejecuta código de las pull requests.
 
@@ -679,13 +679,13 @@ No. Ejecuta `git log` en tu ordenador, cuenta cosas e imprime el resultado. Nada
 <details>
 <summary><b>Soy fotosensible. ¿Es seguro?</b></summary>
 
-El último push tiene colores intensos y movimiento rápido, por eso la demo siempre avisa antes de empezar. Activa "reducir movimiento" en tu sistema para que los efectos sean más suaves, o simplemente no pulses ese botón: los otros niveles son mucho más tranquilos.
+El último push tiene colores intensos y movimiento rápido, por eso la demo siempre avisa antes de empezar. El juego también avisa antes de sus efectos con destellos, y puedes saltarlos. Activa "reducir movimiento" en tu sistema para que los efectos sean más suaves.
 </details>
 
 <details>
 <summary><b>¿Por qué el sonido está apagado?</b></summary>
 
-A nadie le gusta una web que le grita. Actívalo con el botón 🔇 de la demo o del juego; tu elección se recuerda.
+A nadie le gusta una web que le grita. Actívalo con el botón 🔇 de la demo o del juego. Tu elección se recuerda.
 </details>
 
 <details>
@@ -712,7 +712,7 @@ Cualquier parecido con desarrolladores reales es pura coincidencia. Y culpa de J
 
 - **Idea, dirección y humor:** Shema.
 - **Inspiración:** todos los Javieres que alguna vez hicieron push un viernes.
-- **Revisiones de código:** dos revisiones independientes con IA (Gemini y Claude) comprobaron todos los archivos; sus hallazgos se verificaron y se arreglaron, con tests.
+- **Revisiones de código:** dos revisiones independientes con IA (Gemini y Claude) comprobaron todos los archivos. Sus hallazgos se verificaron y se arreglaron, con tests.
 
 ## 📄 Licencia
 
