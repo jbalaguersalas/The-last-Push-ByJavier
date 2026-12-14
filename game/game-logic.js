@@ -49,6 +49,10 @@ export const MAX_GLITCH = 11;
 // Puntos necesarios para desbloquear el certificado. El juego guarda la puntuación con la clave que lee la página del certificado.
 export const CERTIFICATE_POINTS = 500;
 export const CERTIFICATE_SCORE_KEY = "jv-cert-score";
+export const RECORD_KEY = "jv-catch-record";
+
+/** Points still missing to unlock the certificate. / Puntos que faltan para desbloquear el certificado. */
+export const pointsNeeded = (best) => Math.max(0, CERTIFICATE_POINTS - best);
 
 /** How broken the page is, from 0 (clean) to MAX_GLITCH. / Cuánto se ha roto la página, de 0 a MAX_GLITCH. */
 export function glitchLevel(game) {

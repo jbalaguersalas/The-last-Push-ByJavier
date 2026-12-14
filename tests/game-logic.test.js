@@ -18,6 +18,7 @@ import {
   nextCharacter,
   parseChallenge,
   parseRecord,
+  pointsNeeded,
   rank,
   shareText,
   showTime,
@@ -207,4 +208,11 @@ test("the fatality goes calm with reduced motion or a skipped warning / el fatal
   assert.equal(isCalm({ reducedMotion: true, skipped: false }), true);
   assert.equal(isCalm({ reducedMotion: false, skipped: true }), true);
   assert.equal(isCalm({ reducedMotion: true, skipped: true }), true);
+});
+
+test("points needed for the certificate never go below 0 / los puntos que faltan nunca bajan de 0", () => {
+  assert.equal(pointsNeeded(0), 500);
+  assert.equal(pointsNeeded(320), 180);
+  assert.equal(pointsNeeded(500), 0);
+  assert.equal(pointsNeeded(900), 0);
 });

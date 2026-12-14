@@ -22,6 +22,7 @@ import {
   parseChallenge,
   parseRecord,
   rank,
+  RECORD_KEY,
   shareText,
   showTime,
   tick,
@@ -29,7 +30,6 @@ import {
 import { bindSoundToggle, createSound } from "../shared/sound.js";
 import { $, createScheduler, el, pick, safeStorage } from "../shared/utils.js";
 
-const RECORD_KEY = "jv-catch-record";
 // Short burst of chaos, then the results. / Estallido corto de caos y después los resultados.
 const FATALITY_DURATION_MS = 3_000;
 // Level where the LEDs start to flicker: the first flashing effect of a game.

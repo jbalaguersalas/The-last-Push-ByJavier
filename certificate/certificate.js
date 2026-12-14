@@ -3,16 +3,38 @@
 
 import { NAME_MAX, certificateNumber, parseChoice, parseName, toSlug } from "./validation.js";
 import { initLang } from "../shared/lang.js";
-import { CERTIFICATE_POINTS, CERTIFICATE_SCORE_KEY, parseRecord } from "../game/game-logic.js";
-import { safeStorage } from "../shared/utils.js";
+import {
+  CERTIFICATE_POINTS,
+  CERTIFICATE_SCORE_KEY,
+  RECORD_KEY,
+  parseRecord,
+  pointsNeeded,
+} from "../game/game-logic.js";
+import { el, safeStorage } from "../shared/utils.js";
 
 initLang();
 
-const certificateScore = parseRecord(safeStorage(() => localStorage).get(CERTIFICATE_SCORE_KEY));
+const store = safeStorage(() => localStorage);
+const certificateScore = parseRecord(store.get(CERTIFICATE_SCORE_KEY));
 const unlocked = certificateScore >= CERTIFICATE_POINTS;
 document.getElementById("locked").hidden = unlocked;
 document.getElementById("certificate-content").hidden = !unlocked;
-if (!unlocked) console.info("Javier would cheat too…"); // Browser-only joke, not real access control.
+if (!unlocked) {
+  showBestScoreHint();
+  console.info("Javier would cheat too…"); // Browser-only joke, not real access control.
+}
+
+// Tells the player how close they are. / Dice al jugador cuánto le falta.
+function showBestScoreHint() {
+  const best = parseRecord(store.get(RECORD_KEY));
+  if (best === 0) return;
+  const hint = document.getElementById("lock-hint");
+  hint.append(
+    el("span", { lang: "en" }, `🎯 Your best: ${best} pts. ${pointsNeeded(best)} more to go.`),
+    el("span", { lang: "es" }, `🎯 Tu mejor: ${best} pts. Te faltan ${pointsNeeded(best)}.`),
+  );
+  hint.hidden = false;
+}
 
 const SHARE_URL = "https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/";
 
