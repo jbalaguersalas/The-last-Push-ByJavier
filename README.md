@@ -49,7 +49,7 @@ The project has two halves:
 
 ## 📑 Table of Contents
 
-- **😂 The legend:** [What he does](#-what-javier-does-and--what-he-doesnt) · [A day with Javier](#-a-day-with-javier) · [His code reviews](#-javiers-code-reviews) · [The Javier Effect](#-the-javier-effect) · [Dictionary](#-the-javier-dictionary) · [HTTP codes](#-http-status-codes-according-to-javier) · [The stand-up](#-javiers-daily-stand-up) · [The Last Push](#-the-last-push) · [Hall of Shame](#-hall-of-shame) · [His .gitconfig](#-javiers-gitconfig) · [His PR template](#-javiers-pull-request-template) · [Bugs](#-javiers-bugs) · [Estimates](#-estimate-converter) · [Versioning](#-semantic-versioning-javier-edition) · [status.javier.dev](#-statusjavierdev) · [His LinkedIn](#-javiers-linkedin) · [Resolutions 2027](#-new-years-resolutions-2027)
+- **😂 The legend:** [What he does](#-what-javier-does-and--what-he-doesnt) · [A day with Javier](#-a-day-with-javier) · [His code reviews](#-javiers-code-reviews) · [The Javier Effect](#-the-javier-effect) · [💥 His code](#-javiers-code) · [Dictionary](#-the-javier-dictionary) · [HTTP codes](#-http-status-codes-according-to-javier) · [The stand-up](#-javiers-daily-stand-up) · [The Last Push](#-the-last-push) · [Hall of Shame](#-hall-of-shame) · [His .gitconfig](#-javiers-gitconfig) · [His PR template](#-javiers-pull-request-template) · [Bugs](#-javiers-bugs) · [Estimates](#-estimate-converter) · [Versioning](#-semantic-versioning-javier-edition) · [status.javier.dev](#-statusjavierdev) · [His LinkedIn](#-javiers-linkedin) · [Resolutions 2027](#-new-years-resolutions-2027)
 - **🛠 The useful part:** [Javierómetro](#-javierómetro-0-javierized--perfect) · [The `javier` command](#-the-javier-command) · [`javier blame`](#-javier-blame-how-javier-are-you)
 - **🎮 If you get bored:** [Break it yourself](#-if-you-get-bored-break-it-yourself)
 - **🤝 Community:** [How to survive](#-how-to-survive-javier) · [Do you have a Javier?](#-do-you-have-a-javier-too) · [Contributing](#-contributing) · [❤️ Support](#-support-any-javier-in-the-world)
@@ -61,27 +61,51 @@ The project has two halves:
 
 ## ✅ What Javier does (and ❌ what he doesn't)
 
-| ✅ Javier does | ❌ Javier doesn't |
-| --- | --- |
-| Push to `main` | Open pull requests |
-| Deploy on Friday at 16:59 | Answer Slack after 17:00 |
-| Write `// TODO: tests` | Write tests |
-| Use `!important` | Know why |
-| Say _"it works on my machine"_ | Have the same machine as production |
-| Approve his own code | Read his own code |
-| Fix bugs | Fix them without creating new ones |
+Found in `src/javier.js`. No tests, obviously.
+
+```js
+class Javier {
+  push() {
+    return git("push --force origin main"); // Friday, 16:59
+  }
+
+  pullRequest() {
+    throw new Error("What's that?");
+  }
+
+  tests() {
+    // TODO: tests
+  }
+
+  review(pr) {
+    return "LGTM 👍"; // pr is never opened
+  }
+
+  fix(bug) {
+    return [bug, bug, bug]; // fixes one, three come out
+  }
+
+  answerSlack(hour) {
+    if (hour >= 17) return; // undefined, like his estimates
+    return "Can you email it to me?";
+  }
+}
+```
 
 ## 🕐 A day with Javier
 
-| Time | Javier |
-| --- | --- |
-| 09:47 | Arrives. _"Traffic."_ He works from home. |
-| 10:00 | Daily stand-up: _"A small fix."_ |
-| 11:30 | Opens Stack Overflow. Copies the question, not the answer. |
-| 14:00 | Lunch. Production goes down. Coincidence. |
-| 16:00 | _"Who touched my code?"_ (It was him.) |
-| 16:58 | `git push --force` |
-| 17:00 | 🟢 Out of office. |
+His `crontab`, as is:
+
+```bash
+# m  h   dom mon dow  command
+47   9   *   *   1-5  arrive --excuse "traffic"              # he works from home
+0    10  *   *   1-5  standup --say "a small fix"
+30   11  *   *   1-5  stackoverflow --copy question          # the question, not the answer
+0    14  *   *   1-5  lunch && kill -9 $(pidof production)   # coincidence
+0    16  *   *   1-5  echo "Who touched my code?"            # it was him
+58   16  *   *   5    git push --force origin main
+0    17  *   *   *    shutdown now                           # 🟢 out of office
+```
 
 ## 💬 Javier's code reviews
 
@@ -92,50 +116,138 @@ Every comment Javier has ever left on a pull request:
 - _"Why didn't you just use `!important`?"_
 - _"Works on my machine, approved."_ (He didn't pull the branch.)
 - _"Can we merge this today? It's Friday."_
+- _"Approved. I had already merged it anyway."_
+- _"Does this have tests? Oh, no, it's mine. Approved."_
 
 ## 🌀 The Javier Effect
 
-| Before Javier | After Javier |
-| --- | --- |
-| Clean layout | Everything rotated 1.5° |
-| Modern font | Comic Sans. Everywhere. |
-| Neutral colours | Yellow, magenta and cyan stripes |
-| Working buttons | Buttons that run away from you |
-| 100% test coverage | `// TODO: tests` |
-| `main` protected | `git push --force` on Friday at 16:59 |
-| Commit: `feat: add login` | Commit: `final_final_v2_ok` |
+What happens to any project after one of his pushes:
+
+```diff
+- display: flex;
++ display: table; /* for compatibility */
+- font-family: system-ui, sans-serif;
++ font-family: "Comic Sans MS" !important;
+- transform: none;
++ transform: rotate(1.5deg); /* nobody knows why */
+- button { cursor: pointer; }
++ button:hover { transform: translateX(300px); } /* buttons run away */
+- coverage: 100%;
++ // TODO: tests
+- git push origin feature/login
++ git push --force origin main   # Friday, 16:59
+- git commit -m "feat: add login"
++ git commit -m "final_final_v2_ok"
+```
+
+## 💥 Javier's code
+
+Real (more or less) snippets from his last project. Don't copy them. He would.
+
+**JavaScript**
+
+```js
+function add(a, b) {
+  return a - b; // works on my machine
+}
+
+const isFriday = () => true; // optimised
+
+if ((user.isAdmin = true)) {
+  grantPermissions(user); // now everyone is admin. More inclusive.
+}
+
+setTimeout(fixProduction, 1000 * 60 * 60 * 24 * 365); // I'll look at it later
+
+var data, data2, dataFinal, dataFinalForReal;
+
+// eslint-disable
+// @ts-nocheck
+// prettier-ignore
+// please don't look at this
+```
+
+**CSS**
+
+```css
+/* styles.css · last modified: Friday, 16:58 */
+.centered   { margin-left: 437px; }  /* centred on my screen */
+.modal      { z-index: 999999999; }
+.modal-2    { z-index: 9999999999; } /* this one goes on top */
+.dont-touch { display: none; }       /* no idea what it does, but removing it breaks everything */
+#app div div div ul li a span.blue { color: red !important; }
+@media (max-width: 99999px) { /* responsive */ }
+```
+
+**SQL**
+
+```sql
+-- Rename user 42
+UPDATE users SET name = 'Javier';
+-- Forgot the WHERE. Well, now we are all Javier.
+
+DROP TABLE tests; -- wasn't being used
+```
+
+**The `.env`** (pushed to `main`, of course)
+
+```bash
+DB_PASSWORD=1234
+DB_PASSWORD_PROD=12345   # the production one is more secure
+ADMIN_USER=admin
+ADMIN_PASS=admin
+NODE_ENV=production      # locally too: so I test for real
+```
+
+> 🔐 All made up. Your `.env` goes in `.gitignore`, never in the repo. Javier's goes in the README.
 
 ## 📖 The Javier dictionary
 
-What Javier says, and what it really means:
+His translation file, `locales/javier.json`:
 
-| Javier says | It really means |
-| --- | --- |
-| _"It's a small fix."_ | 2,847 files changed. |
-| _"It works on my machine."_ | It doesn't work. Anywhere else. |
-| _"I'll add the tests later."_ | There will never be tests. |
-| _"It's a cache problem."_ | It's any problem. |
-| _"Quick hotfix."_ | A new incident. |
-| _"final"_ (commit) | It's not final. See `final_final`. |
-| _"Who touched my code?"_ | He did. Last Friday. |
-| _"LGTM 👍"_ | He didn't read it. |
-| _"It's not a bug, it's a feature."_ | It's a bug. |
+```json
+{
+  "It's a small fix.": "2,847 files changed.",
+  "It works on my machine.": "It doesn't work. Anywhere else.",
+  "I'll add the tests later.": "There will never be tests.",
+  "It's a cache problem.": "It's any problem.",
+  "Quick hotfix.": "A new incident.",
+  "final": "It's not final. See final_final.",
+  "Who touched my code?": "He did. Last Friday.",
+  "LGTM 👍": "He didn't read it.",
+  "It's not a bug, it's a feature.": "It's a bug.",
+  "I'll look at it now.": "He has already left.",
+}
+```
+
+> The trailing comma is his too. That's why the JSON doesn't load.
 
 ## 🌐 HTTP status codes according to Javier
 
-| Code | What the standard says | What it means with Javier |
-| --- | --- | --- |
-| `200 OK` | All good | On his machine. |
-| `201 Created` | Resource created | New bug created. |
-| `301 Moved Permanently` | Moved forever | He moved production to his laptop. |
-| `304 Not Modified` | No changes | His tests since 2019. |
-| `400 Bad Request` | Wrong request | Yours. His are never wrong. |
-| `401 Unauthorized` | No permission | Never stopped him. |
-| `404 Not Found` | Not found | The tests, the docs, and Javier during an incident. |
-| `409 Conflict` | Conflict | Solved by deleting your code. |
-| `418 I'm a teapot` | I'm a teapot | The most stable part of his API. |
-| `500 Internal Server Error` | Server error | Friday, 23:59. |
-| `503 Service Unavailable` | Service unavailable | Javier, at 17:00. |
+```bash
+$ curl -I https://production.javier.dev
+HTTP/1.1 503 Service Unavailable
+X-Javier-Status: out of office
+Retry-After: Monday
+```
+
+His status code table, in `http.js`:
+
+```js
+const HTTP_ACCORDING_TO_JAVIER = {
+  200: "OK. On his machine.",
+  201: "Created. New bug created.",
+  301: "Moved Permanently. He moved production to his laptop.",
+  304: "Not Modified. His tests, since 2019.",
+  400: "Bad Request. Yours. His are never wrong.",
+  401: "Unauthorized. Never stopped him.",
+  404: "Not Found. The tests, the docs, and Javier during an incident.",
+  409: "Conflict. Solved by deleting your code.",
+  418: "I'm a teapot. The most stable part of his API.",
+  500: "Internal Server Error. Friday, 23:59.",
+  503: "Service Unavailable. Javier, from 17:00.",
+};
+```
 
 ## 🗣 Javier's daily stand-up
 
@@ -158,26 +270,31 @@ Javier:       Hello? You're breaking up... I think I have lag...
 
 ## 🪦 The Last Push
 
-> _"It's just a small CSS change."_ — Javier, 16:55, Friday, December 31st, 2027
+> _"It's just a small CSS change."_ · Javier, 16:55, Friday, December 31st, 2027
 
 **Official incident report · Severity: 💀💀💀💀💀**
 
 It was New Year's Eve. The office was empty. Everyone was going home to eat the twelve grapes. Javier too, but first he pushed.
 
-| Time | What happened |
-| --- | --- |
-| **16:55** | Javier opens `styles.css`. "Just one line," he says. |
-| **16:56** | He adds `* { position: absolute !important; }`. |
-| **16:57** | `git commit -m "small fix"` |
-| **16:58** | `git push --force origin main`. CI fails. Javier disables CI. |
-| **16:59** | Javier tries to revert. He runs `git reset --hard HEAD~47`. The last 47 commits, from 6 developers, disappear. |
-| **17:00** | Javier switches off his laptop. "It's a cache problem." He leaves. 🟢 |
-| **17:01** | Every element on the website is now in the top-left corner. All at once. Stacked. |
-| **17:03** | The "Buy" button is spinning. Nobody can click it. Sales: 0. |
-| **17:05** | The logo is upside down, in Comic Sans, and 400 px wide. |
-| **17:10** | The client calls. Nobody answers. |
-| **23:59** | The servers ring in the New Year with a `500 Internal Server Error`. Nobody is there to fix it. |
-| **00:00** | Happy New Year. Javier, at home eating the grapes, writes his first resolution: _"Push more often."_ |
+The server logs, recovered from the recycle bin:
+
+```text
+[16:55:02] INFO   javier opens styles.css: "Just one line."
+[16:56:13] INFO   added * { position: absolute !important; }
+[16:57:40] INFO   git commit -m "small fix"
+[16:58:01] WARN   git push --force origin main
+[16:58:09] ERROR  CI: 312 tests failing
+[16:58:10] INFO   javier disables CI
+[16:59:30] WARN   git reset --hard HEAD~47
+[16:59:31] FATAL  47 commits from 6 developers disappear
+[17:00:00] INFO   javier: "It's a cache problem." Switches off his laptop. 🟢 Out of office
+[17:01:12] ERROR  every element on the website is in the top-left corner. All at once. Stacked
+[17:03:45] ERROR  the "Buy" button is spinning. Nobody can click it. Sales: 0
+[17:05:20] ERROR  the logo is upside down, in Comic Sans, and 400 px wide
+[17:10:00] WARN   incoming call: the client. Nobody answers
+[23:59:59] FATAL  500 Internal Server Error. Nobody is there to fix it
+[00:00:00] INFO   javier, eating the grapes, writes his first resolution: "Push more often."
+```
 
 ### The diff
 
@@ -214,6 +331,10 @@ a1b2c3d  fix
 b2c3d4e  fix again
 c3d4e5f  now it works (it doesn't)
 d4e5f6a  removed the tests because they were failing
+1a2b3c4  WIP
+2b3c4d5  don't touch
+3c4d5e6  asdfgh
+4d5e6f7  pushing node_modules just in case
 e5f6a7b  small fix                (the one from "The Last Push")
 f6a7b8c  revert revert revert
 0a1b2c3  final_final_v2_ok_THIS_ONE
@@ -262,22 +383,20 @@ works on my machine
 
 ## 🐛 Javier's Bugs
 
-> _"That's not a bug. It's a feature."_ — Javier, every single time
+> _"That's not a bug. It's a feature."_ · Javier, every single time
 
 Javier doesn't create bugs. He **breeds** them. Here is the official catalogue of species discovered in his code:
 
-| ID | Bug | Severity | Status | Javier says |
-| --- | --- | --- | --- | --- |
-| **JAV-001** | The login accepts any password, as long as it's wrong | 💀💀💀💀💀 | Won't fix | "It's more inclusive." |
-| **JAV-002** | The "Save" button deletes the document | 💀💀💀💀💀 | Feature | "It saves space." |
-| **JAV-003** | The footer appears at the top of the page | 💀💀💀 | Open since 2019 | "It's a design choice." |
-| **JAV-004** | The dark mode only works during the day | 💀💀 | Works as intended | "Night mode is premium." |
-| **JAV-005** | Prices are shown in pesetas | 💀💀💀💀 | Investigating | "Retro is trending." |
-| **JAV-006** | Every click opens 3 new tabs | 💀💀💀 | Closed (by Javier) | "More engagement." |
-| **JAV-007** | The app only works on Javier's laptop | 💀💀💀💀💀 | Can't reproduce | "It works on my machine." |
-| **JAV-008** | `console.log("aaaaaa")` in production, 40,000 times per second | 💀💀 | Ignored | "It's logging." |
-| **JAV-009** | The date shows the year 1970 | 💀💀💀 | Duplicate | "Time is relative." |
-| **JAV-010** | Fixing a bug creates two new ones | ♾️ | Infinite | "That's progress." |
+- **JAV-001** · The login accepts any password, as long as it's wrong. 💀💀💀💀💀 · _"It's more inclusive."_
+- **JAV-002** · The "Save" button deletes the document. 💀💀💀💀💀 · _"It saves space."_
+- **JAV-003** · The footer appears at the top of the page. Open since 2019. 💀💀💀 · _"It's a design choice."_
+- **JAV-004** · The dark mode only works during the day. 💀💀 · _"Night mode is premium."_
+- **JAV-005** · Prices are shown in pesetas. 💀💀💀💀 · _"Retro is trending."_
+- **JAV-006** · Every click opens 3 new tabs. Closed (by Javier). 💀💀💀 · _"More engagement."_
+- **JAV-007** · The app only works on Javier's laptop. 💀💀💀💀💀 · _"It works on my machine."_
+- **JAV-008** · `console.log("aaaaaa")` in production, 40,000 times per second. 💀💀 · _"It's logging."_
+- **JAV-009** · The date shows the year 1970. 💀💀💀 · _"Time is relative."_
+- **JAV-010** · Fixing a bug creates two new ones. ♾️ · _"That's progress."_
 
 ### Bug lifecycle (Javier edition)
 
@@ -293,8 +412,7 @@ flowchart LR
     H --> A
 ```
 
-<details>
-<summary><b>🧰 Javier's debugging toolkit</b> and <b>📊 bug statistics</b></summary>
+### 🧰 His debugging toolkit
 
 ```js
 try {
@@ -314,31 +432,68 @@ try {
 if (bug) {
   bug = false; // solved
 }
+
+console.error = () => {}; // if you can't see it, it doesn't exist
 ```
 
-| Metric | Value |
-| --- | --- |
-| Bugs created per commit | 3.7 |
-| Bugs fixed per commit | 0.2 |
-| Bugs fixed that created new bugs | 100% |
-| Average time to close a bug | Never |
-| Bugs closed as "works for me" | 98% |
-| Bugs that are actually features | According to Javier, all of them |
+```bash
+git commit --no-verify -m "fix"   # hooks were optional
+```
 
-</details>
+### 🧪 Javier's tests
+
+```js
+describe("payments", () => {
+  it.skip("charges the right price"); // JAV-005: "Retro is trending."
+  it.skip("doesn't charge twice"); // JAV-006: "More engagement."
+
+  it("works", () => {
+    expect(true).toBe(true); // 100% coverage
+  });
+});
+```
+
+```text
+✔ 1 test passed · 2 skipped · coverage: "yes"
+```
+
+### 📊 His statistics
+
+```js
+console.log(javierStats);
+// {
+//   bugsCreatedPerCommit: 3.7,
+//   bugsFixedPerCommit: 0.2,
+//   fixesThatCreateNewBugs: "100%",
+//   averageTimeToCloseABug: Infinity,
+//   closedAsWorksForMe: "98%",
+//   bugsThatAreFeatures: "all of them, according to Javier"
+// }
+```
 
 > 🐞 _Fun fact: entomologists have asked to study Javier's repositories. They have discovered 14 new species._
 
 ## ⏳ Estimate converter
 
-| Javier says | Real time |
-| --- | --- |
-| _"5 minutes."_ | 1 sprint |
-| _"Almost done."_ | 2 sprints |
-| _"Tomorrow, for sure."_ | Next quarter |
-| _"It's a tiny thing."_ | Rewriting the whole app |
-| _"Done, it just needs testing."_ | It's not done. |
-| _"I'll look at it later."_ | Never |
+```js
+function realTime(whatJavierSays) {
+  switch (whatJavierSays) {
+    case "5 minutes":
+      return "1 sprint";
+    case "Almost done":
+      return "2 sprints";
+    case "Tomorrow, for sure":
+      return "next quarter";
+    case "It's a tiny thing":
+      return "rewriting the whole app";
+    case "Done, it just needs testing":
+      return "it's not done";
+    case "I'll look at it later":
+      return "never";
+    // no default: according to Javier, it never fails
+  }
+}
+```
 
 ## 🔢 Semantic versioning (Javier edition)
 
@@ -348,20 +503,40 @@ Everyone uses `MAJOR.MINOR.PATCH`. Javier uses **`FRIDAY.HOTFIX.PANIC`**:
 - **HOTFIX** goes up every time he fixes Friday's deploy.
 - **PANIC** goes up every time the hotfix breaks something else.
 
-Current version of his project: **`52.318.∞`**.
+His `package.json`:
+
+```json
+{
+  "name": "project-final-v2-ok",
+  "version": "52.318.∞",
+  "scripts": {
+    "test": "echo \"all good\" && exit 0",
+    "build": "echo \"works on my machine\"",
+    "deploy": "git push --force origin main"
+  },
+  "dependencies": {
+    "jquery": "*",
+    "left-pad": "latest",
+    "whatever": "^0.0.1-beta-final"
+  }
+}
+```
 
 ## 🚦 status.javier.dev
 
-| Service | Status |
-| --- | --- |
-| Website | 🔴 Down |
-| API | 🔴 Down |
-| Database | 🔴 Deleted (`git oops`) |
-| CI | ⚫ Disabled by Javier |
-| Tests | ⚪ Don't exist |
-| **Javier's machine** | 🟢 **Works perfectly** |
+```text
+$ curl https://status.javier.dev
 
-Uptime over the last 90 days: **0.3%** (the three hours Javier was on holiday).
+  Website ............. 🔴 down
+  API ................. 🔴 down
+  Database ............ 🔴 deleted (git oops)
+  CI .................. ⚫ disabled by Javier
+  Tests ............... ⚪ don't exist
+  Javier's machine .... 🟢 works perfectly
+
+  Uptime (90 days): 0.3%
+  (the three hours Javier was on holiday)
+```
 
 ## 💼 Javier's LinkedIn
 
@@ -373,7 +548,7 @@ Uptime over the last 90 days: **0.3%** (the three hours Javier was on holiday).
   - Friday deploys · endorsed by the on-call team, in tears
   - Working under pressure · the pressure he creates
   - Comic Sans · endorsed by Javier
-- **Recommendation:** _"Javier left his mark on our system. We are still cleaning it up."_ — His former tech lead
+- **Recommendation:** _"Javier left his mark on our system. We are still cleaning it up."_ · His former tech lead
 
 ## 🎆 New Year's Resolutions 2027
 
@@ -723,7 +898,7 @@ Want one of these? Open an issue, or better, a pull request.
 
 - **Idea, direction and humour:** Shema.
 - **Inspiration:** every Javier who ever pushed on a Friday.
-- **Code reviews:** two independent AI reviews (Gemini and Claude) checked every file; their findings were verified and fixed, with tests.
+- **Face sketches for Catch Javier:** [@elenanope](https://github.com/elenanope), a loyal follower of the project.
 
 ## 📄 License
 
