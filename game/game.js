@@ -315,6 +315,7 @@ function flash() {
 // Broken pieces and corrupted texts, so they can be repaired later. / Piezas rotas y textos corrompidos, para poder repararlos luego.
 const brokenPieces = [];
 const corruptedNodes = [];
+const popupTimers = [];
 let cssOffTimer = null;
 
 /** True when flashing effects are allowed (warning accepted, not calm). / True si los destellos están permitidos (aviso aceptado, no calm). */
@@ -324,9 +325,32 @@ function flashAllowed() {
   return !isCalm({ reducedMotion, skipped });
 }
 
-/** Elements of the page that can break: everything outside board, overlay and dialog. / Elementos que se pueden romper: todo fuera del tablero, overlay y diálogo. */
+// Selectors of the page pieces that can break. Queried once at game start; anything inside
+// the board, the overlay or the dialog is never a candidate, so the game stays playable.
+// Selectores de las piezas que se pueden romper. Se consultan al empezar; nada dentro del
+// tablero, el overlay o el diálogo entra, para que el juego siga siendo jugable.
+const BREAKABLE_SELECTORS = [
+  ".page-title",
+  ".page-lead",
+  ".challenge",
+  ".status",
+  ".hud > div",
+  ".label",
+  ".feed",
+  ".links a",
+  ".site-nav a",
+  "#sound",
+  ".site-footer",
+];
+let breakables = [];
+
+/** Cached list of breakable elements, refreshed at the start of each game. / Lista cacheada de rompibles, renovada al empezar cada partida. */
 function breakableElements() {
-  return [...document.querySelectorAll("body *")].filter(
+  return breakables;
+}
+
+function cacheBreakables() {
+  breakables = BREAKABLE_SELECTORS.flatMap((selector) => [...document.querySelectorAll(selector)]).filter(
     (node) => !node.closest(".board, .overlay, #fatality-dialog, .fail-popup, .fatality-popup"),
   );
 }
@@ -340,11 +364,12 @@ function breakPiece(node) {
   brokenPieces.push(node);
 }
 
-/** Corrupts one random text node outside the board, saving the original. / Corrompe un nodo de texto aleatorio fuera del tablero, guardando el original. */
+/** Corrupts one random text-bearing piece (title, lead, hud...), saving the original. / Corrompe una pieza con texto (título, lead, hud...), guardando el original. */
 function corruptOneText() {
   const candidates = breakableElements().filter(
     (node) =>
-      node.childNodes.length && [...node.childNodes].some((c) => c.nodeType === Node.TEXT_NODE && c.textContent.trim()),
+      !node.classList.contains("broken") &&
+      [...node.childNodes].some((c) => c.nodeType === Node.TEXT_NODE && c.textContent.trim()),
   );
   if (!candidates.length) return;
   const node = pick(candidates);
@@ -353,11 +378,10 @@ function corruptOneText() {
   textNode.textContent = corruptText(textNode.textContent, corruptRate(glitchLevel(game)) || 0.5);
 }
 
-/** Turns the page stylesheets off for cssOffMs(level), then back on. One at a time. / Apaga los estilos cssOffMs(nivel) y los vuelve a poner. Solo uno a la vez. */
+/** Turns the page stylesheets off for cssOffMs(level), then back on. One at a time, never a strobe. / Apaga los estilos cssOffMs(nivel) y los vuelve a poner. Solo uno a la vez, nunca un estroboscopio. */
 function deleteCss(level) {
   const ms = cssOffMs(level);
-  if (!ms) return;
-  clearTimeout(cssOffTimer);
+  if (!ms || cssOffTimer) return; // one at a time / solo uno a la vez
   const sheets = [...document.querySelectorAll('link[rel="stylesheet"]')];
   sheets.forEach((link) => (link.disabled = true));
   cssOffTimer = setTimeout(() => {
@@ -366,43 +390,62 @@ function deleteCss(level) {
   }, ms);
 }
 
-/** Spawns Windows-98 fake error windows. They never catch clicks. / Crea falsas ventanas de error estilo Windows 98. Nunca capturan clics. */
+/** Spawns Windows-98 fake error windows. They never catch clicks, so the board stays playable. / Crea falsas ventanas de error estilo Windows 98. Nunca capturan clics, así el tablero sigue jugable. */
 function spawnFailPopups(level) {
   const onScreen = document.querySelectorAll(".fail-popup").length;
   const count = popupsToSpawn(level, onScreen);
+  // The board keeps its place so random popups leave it clickable. / El tablero guarda su sitio para que los popups aleatorios lo dejen clicable.
+  const boardRect = ui.board.getBoundingClientRect();
   for (let i = 0; i < count; i++) {
-    // Bigger windows at higher levels. / Ventanas más grandes en niveles altos.
+    // Bigger windows at higher levels (up to ~60vw x 40vh). / Ventanas más grandes en niveles altos (hasta ~60vw x 40vh).
     const big = level >= 9 && Math.random() < 0.5;
+    const width = big ? Math.min(window.innerWidth * 0.6, 760) : 260;
+    const height = big ? Math.min(window.innerHeight * 0.4, 340) : 0;
+    let left = rand(0, Math.max(0, window.innerWidth - width));
+    const top = rand(20, Math.max(20, window.innerHeight - 160));
+    // If the window would cover the board, push it to the side. / Si la ventana tapara el tablero, se empuja a un lado.
+    if (
+      left < boardRect.right &&
+      left + width > boardRect.left &&
+      top < boardRect.bottom &&
+      top + 120 > boardRect.top
+    ) {
+      left = left + width <= boardRect.left ? left : Math.max(0, boardRect.right + 8);
+      if (left + width > window.innerWidth) left = Math.max(0, boardRect.left - width - 8);
+    }
     const popup = el(
       "div",
       {
         class: "fatality-popup fail-popup",
         "aria-hidden": "true",
         style: {
-          left: `${rand(0, Math.max(0, window.innerWidth - (big ? window.innerWidth * 0.6 : 300)))}px`,
-          top: `${rand(20, Math.max(20, window.innerHeight - 140))}px`,
-          width: big ? "60vw" : "",
-          maxWidth: big ? "60vw" : "",
-          height: big ? "40vh" : "",
+          left: `${left}px`,
+          top: `${top}px`,
+          width: `${width}px`,
+          maxWidth: "92vw",
+          height: height ? `${height}px` : "",
         },
       },
       el("div", { class: "fatality-popup-title" }, el("span", {}, "⚠️ javier.exe"), el("span", {}, "✕")),
       el("div", { class: "fatality-popup-body" }, pick(FAIL_POPUPS)),
     );
     document.body.appendChild(popup);
-    setTimeout(() => popup.remove(), 2000 + Math.random() * 2000);
+    // Auto-remove after 2-4 s; the cap in popupsToSpawn keeps the total bounded. / Auto-eliminación en 2-4 s; el tope de popupsToSpawn limita el total.
+    popupTimers.push(setTimeout(() => popup.remove(), rand(2000, 4000)));
   }
 }
 
 /** Everything a fail does to the page. Called from flash(). / Todo lo que un fallo le hace a la página. Se llama desde flash(). */
 function onFail() {
   const level = glitchLevel(game);
-  const pieces = piecesPerFail(level);
+  // Broken pieces are motion only (no flashing), so they are safe even before the warning. / Las piezas rotas son solo movimiento (sin destellos), así que son seguras incluso antes del aviso.
   const candidates = breakableElements().filter((node) => !node.classList.contains("broken"));
+  const pieces = piecesPerFail(level);
   for (let i = 0; i < pieces && candidates.length; i++) {
     breakPiece(candidates.splice(rand(0, candidates.length - 1), 1)[0]);
   }
   corruptOneText();
+  // Flashing effects only after the warning was accepted and never in calm mode. / Efectos con destellos solo tras aceptar el aviso y nunca en modo calm.
   if (warnedFlash && flashAllowed() && level >= FLASH_LEVEL) {
     deleteCss(level);
     spawnFailPopups(level);
@@ -429,6 +472,7 @@ function restorePage() {
   [...document.querySelectorAll('link[rel="stylesheet"]')].forEach((link) => (link.disabled = false));
   while (brokenPieces.length) repairPiece();
   while (corruptedNodes.length) repairPiece();
+  popupTimers.splice(0).forEach((id) => clearTimeout(id));
   document.querySelectorAll(".fail-popup").forEach((node) => node.remove());
 }
 
@@ -628,6 +672,7 @@ function start() {
   timers.clear();
   stopFatality();
   restorePage();
+  cacheBreakables();
   ui.share.hidden = true;
   ui.shareHint.textContent = "";
   // Remove the certificate button added by the last game. / Quita el botón de certificado de la partida anterior.
@@ -754,4 +799,5 @@ document.addEventListener("keydown", (event) => {
 });
 
 buildBoard();
+cacheBreakables();
 render();

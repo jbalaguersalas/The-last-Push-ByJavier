@@ -928,7 +928,8 @@ html[data-calm] .broken * {
    Los cambios de tono y color mantienen un brillo parecido, así que pueden ir libres; solo los
    saltos de claro/oscuro están limitados. El tablero queda fuera para que se pueda seguir jugando. */
 
-/* 6 · Rotating palette on the page around the board / Paleta giratoria en la página alrededor del tablero */
+/* 6 · Rotating palette on the page around the board / Paleta giratoria en la página alrededor del tablero
+   (calm mode stops all of it with the html[data-calm] rule below / el modo calm lo para todo con la regla html[data-calm] de abajo) */
 html[data-glitch~="6"] body,
 html[data-glitch~="7"] body,
 html[data-glitch~="8"] body,
