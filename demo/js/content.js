@@ -14,6 +14,14 @@ export const POPUPS = [
   "Error 418: I'm a teapot (and Javier)",
   "Your tests have been deleted.\nTus tests han sido borrados.",
   "Friday 16:59 detected.\nViernes 16:59 detectado. Deploying…",
+  "npm install: 2,847 vulnerabilities found.\nnpm install: 2.847 vulnerabilidades encontradas.",
+  "git push --force · DO NOT CLOSE\ngit push --force · NO CIERRES ESTO",
+  "Production database: 0 rows. The WHERE clause is missing.\nBase de datos de producción: 0 filas. Falta el WHERE.",
+  "413 Request Entity Too Large: Javier committed node_modules.\n413 Petición demasiado grande: Javier ha subido node_modules.",
+  "Infinite loop detected in javier.js line 1: while(true){}\nBucle infinito en la línea 1 de javier.js: while(true){}",
+  "Certificate expired. Javier: 'SSL is optional'.\nCertificado caducado. Javier: 'SSL es opcional'.",
+  "WARNING: 47 console.log statements in production.\nAVISO: 47 console.log en producción.",
+  "Stack overflow: recursive function with no base case.\nDesbordamiento de pila: función recursiva sin caso base.",
 ];
 
 export const CONSOLE_LINES = [
@@ -51,12 +59,18 @@ export const STATUS = {
     { en: "☕ 4th coffee break", es: "☕ 4.º descanso para café" },
     { en: "📱 Liking car memes", es: "📱 Dando like a memes de coches" },
     { en: "🔕 Slack on mute", es: "🔕 Slack silenciado" },
+    { en: "🛁 Taking a bath (laptop open)", es: "🛁 Bañándose (con el portátil abierto)" },
+    { en: "🎯 'Reviewing PRs' (approving without reading)", es: "🎯 'Revisando PRs' (aprobando sin leer)" },
+    { en: "🍕 On lunch (since 11am)", es: "🍕 En la comida (desde las 11)" },
+    { en: "💤 'Working from home' (napping)", es: "💤 'Teletrabajando' (echando una siesta)" },
   ],
   disaster: [
     { en: "🏎️ Watching a Lambo drift (production is on fire)", es: "🏎️ Viendo derrapar un Lambo (producción arde)" },
     { en: '🐦 Posting "just shipped 🚀"', es: '🐦 Publicando "recién desplegado 🚀"' },
     { en: "🔕 47 unread messages. Ignoring.", es: "🔕 47 sin leer. Ignorando." },
     { en: "📺 À Punt Motor at full volume. Hasn't noticed.", es: "📺 À Punt Motor a todo volumen. No se ha enterado." },
+    { en: "📵 Phone off. Try again Monday.", es: "📵 Móvil apagado. Vuelve a probar el lunes." },
+    { en: "😴 Zzz... (Slack on Do Not Disturb)", es: "😴 Zzz... (Slack en No molestar)" },
   ],
 };
 
@@ -104,6 +118,30 @@ export const TWEETS = {
       en: "My code is like my drifts: nobody knows how, but it ends up sideways.",
       es: "Mi código es como mis derrapes: nadie sabe cómo, pero acaba de lado.",
     },
+    {
+      ...JAVIER,
+      likes: 7,
+      en: "Deleted the failing tests. Build is green now 🎉 #devops",
+      es: "He borrado los tests que fallaban. Ahora el build está en verde 🎉 #devops",
+    },
+    {
+      ...JAVIER,
+      likes: 1,
+      en: "LGTM 👍 (I didn't read it but it looks fine)",
+      es: "LGTM 👍 (no lo he leído pero tiene buena pinta)",
+    },
+    {
+      ...JAVIER,
+      likes: 4,
+      en: "It works on my machine. Ship the machine. #innovation",
+      es: "En mi máquina funciona. Enviemos la máquina. #innovación",
+    },
+    {
+      ...JAVIER,
+      likes: 0,
+      en: "Hot take: !important is a design pattern.",
+      es: "Opinión impopular: !important es un patrón de diseño.",
+    },
   ],
   disaster: [
     {
@@ -118,6 +156,12 @@ export const TWEETS = {
       likes: 9999,
       en: "We are aware of the issue. The developer is watching a Lamborghini drift.",
       es: "Somos conscientes del problema. El desarrollador está viendo derrapar un Lamborghini.",
+    },
+    {
+      ...JAVIER,
+      likes: 5,
+      en: "Just pushed a small fix to prod 😎 nothing could go wrong",
+      es: "Acabo de subir un arreglo pequeño a prod 😎 nada puede salir mal",
     },
   ],
 };
