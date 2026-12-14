@@ -6,7 +6,10 @@ import {
   MAX_GLITCH,
   catchJavier,
   challengeResult,
+  corruptRate,
+  corruptText,
   createGame,
+  damageAlert,
   extraPopupChance,
   glitchLevel,
   hitResult,
@@ -20,6 +23,7 @@ import {
   parseRecord,
   pointsNeeded,
   rank,
+  secondExtraPopupChance,
   shareText,
   showTime,
   teammateChance,
@@ -215,4 +219,30 @@ test("points needed for the certificate never go below 0 / los puntos que faltan
   assert.equal(pointsNeeded(320), 180);
   assert.equal(pointsNeeded(500), 0);
   assert.equal(pointsNeeded(900), 0);
+});
+
+test("a very broken page may send a second extra popup / una página muy rota puede mandar un segundo aviso extra", () => {
+  assert.equal(secondExtraPopupChance(7), 0);
+  assert.ok(secondExtraPopupChance(MAX_GLITCH) > 0);
+  assert.ok(secondExtraPopupChance(MAX_GLITCH) < 1);
+});
+
+test("damage urgency starts at 70 % and 90 % / la urgencia del daño empieza en 70 % y 90 %", () => {
+  assert.equal(damageAlert(69), "");
+  assert.equal(damageAlert(70), "critical");
+  assert.equal(damageAlert(89), "critical");
+  assert.equal(damageAlert(90), "max");
+});
+
+test("text only corrupts on a very broken page / el texto solo se corrompe con la página muy rota", () => {
+  assert.equal(corruptRate(7), 0);
+  assert.ok(corruptRate(MAX_GLITCH) > corruptRate(8));
+  assert.equal(corruptText("Writing tests", 0), "Writing tests");
+});
+
+test("corrupted text keeps its length and spaces / el texto corrompido mantiene longitud y espacios", () => {
+  const corrupted = corruptText("Fixing the bug", 1);
+  assert.equal([...corrupted].length, 14);
+  assert.equal(corrupted[6], " ");
+  assert.notEqual(corrupted, "Fixing the bug");
 });

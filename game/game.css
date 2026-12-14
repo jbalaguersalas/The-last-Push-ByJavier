@@ -76,6 +76,22 @@ html.down body {
   color: #ff6b60;
 }
 
+/* Damage urgency: a slow pulse, never faster than 1.5 times per second. / Urgencia del daño: pulso lento, nunca más de 1,5 veces por segundo. */
+.damage[data-alert="critical"] b {
+  animation: damage-pulse 1.4s ease-in-out infinite;
+}
+
+.damage[data-alert="max"] b {
+  color: #ff2a1a;
+  animation: damage-pulse 0.8s ease-in-out infinite;
+}
+
+@keyframes damage-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
 /* Native <meter>: accessible and no inline styles. / <meter> nativo: accesible y sin estilos en línea. */
 #damage-bar {
   display: block;
@@ -341,6 +357,30 @@ html.down body {
   transform: translateY(0) rotate(-20deg) scale(0.8);
 }
 
+/* Idle faces: Javier wiggles, the teammate breathes. Moves the SVG, so the pop-in keeps working. / Caras en reposo: Javier se menea y el compañero respira. Mueve el SVG, así el pop-in sigue igual. */
+.hole.javier.up .face {
+  animation: javier-idle 0.9s ease-in-out 0.25s infinite;
+}
+
+.hole.teammate.up .face {
+  animation: teammate-idle 1.4s ease-in-out 0.25s infinite;
+}
+
+@keyframes javier-idle {
+  33% {
+    transform: rotate(-5deg) scale(1.08);
+  }
+  66% {
+    transform: rotate(4deg) scale(0.94);
+  }
+}
+
+@keyframes teammate-idle {
+  50% {
+    transform: rotate(2deg) scale(1.06);
+  }
+}
+
 .hole.caught .bubble {
   background: #ffd60a;
   color: #111;
@@ -462,6 +502,9 @@ html.down body {
 
   .board.flash-bad,
   .hole.up .who,
+  .hole.javier.up .face,
+  .hole.teammate.up .face,
+  .damage[data-alert] b,
   #start {
     animation: none;
   }
