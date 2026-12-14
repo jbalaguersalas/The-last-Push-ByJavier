@@ -34,7 +34,9 @@
 
 **Javier** es un desarrollador cuyo `git push` rompe cualquier proyecto. No es una persona concreta: todos los equipos tienen un Javier. El que sube a `main` un viernes a las 16:59, pone `!important` por todas partes, dice _"en mi máquina funciona"_ y deja los tests _"para luego"_.
 
-No escribe código. Escribe **incidencias**. Este repositorio es un homenaje al código incompleto, incorrecto y capaz de romper cualquier proyecto, y una herramienta para que el tuyo no sea uno de ellos.
+Javier es desarrollador. Presuntamente. No escribe código. Escribe **incidencias**. Cada `git push` que hace es un acontecimiento histórico: el CSS cambia, la maquetación se derrumba, los tests dejan de existir y producción se convierte en una "experiencia de aprendizaje".
+
+Este repositorio es un homenaje al código incompleto, incorrecto y capaz de romper cualquier proyecto, y una herramienta para que el tuyo no sea uno de ellos.
 
 El proyecto tiene dos mitades:
 
@@ -175,7 +177,7 @@ Era Nochevieja. La oficina estaba vacía. Todos se iban a casa a comerse las uva
 | **17:05** | El logo está boca abajo, en Comic Sans y mide 400 px. |
 | **17:10** | Llama el cliente. Nadie contesta. |
 | **23:59** | Los servidores reciben el Año Nuevo con un `500 Internal Server Error`. Nadie está para arreglarlo. |
-| **00:00** | Feliz Año Nuevo. Javier no está. Nadie escribe propósitos. |
+| **00:00** | Feliz Año Nuevo. Javier, en casa comiéndose las uvas, escribe su primer propósito: _"Hacer más push."_ |
 
 ### El diff
 
@@ -460,6 +462,17 @@ javier blame [autor]         # Analiza TU historial real de git: ¿cuál es tu "
 javier help                  # Ayuda
 ```
 
+```text
+$ javier push
+🔥 Javier está haciendo push...
+Skipping tests (they were optional anyway)...
+Replacing flexbox with <table> for 'compatibility'...
+Adding !important to 4,382 CSS rules...
+Force-pushing to main on a Friday at 16:59...
+ + a1b2c3d...d3c2b1a main -> main (forced update)
+Everything up-to-date. (esto es mentira)
+```
+
 <p align="center">
   <img src="assets/javier-terminal.gif" alt="Terminal ejecutando javier push y javier last-push" width="720">
 </p>
@@ -510,7 +523,7 @@ Nivel Javier: 100%  ████████████████████
 
 | | Qué | |
 | --- | --- | --- |
-| 💀 | **Demo:** rompe una web limpia con tres niveles, hasta El último push (con pantalla azul). Y espía el móvil de Javier: está viendo el fútbol. | [Abrir](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/) |
+| 💀 | **Demo:** rompe una web limpia con tres niveles, hasta El último push: ventanas como _"¿Seguro que quieres borrar producción? Javier: yes"_ y una pantalla azul atascada en el 47 %. Pulsa `git revert` para deshacerlo (en la vida real no se puede). Y espía el móvil de Javier: está viendo vídeos de derrapes, con Slack silenciado hasta el lunes. | [Abrir](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/) |
 | 🕹 | **Atrapa a Javier:** 30 segundos para pararle los push. Si le das a un compañero o se te escapa Javier, la página se rompe; pillarle la repara un nivel. Al 100 % de daño empieza el **fatality**: 3 segundos de caos absoluto. Los efectos de parpadeo empiezan en el nivel 6, tras un aviso de fotosensibilidad que puedes saltar. Reta a un amigo con tu puntuación. | [Jugar](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
 | 🏅 | **Certificado "Sobreviví a Javier":** no es para cualquiera. Haz **500 puntos o más** en Atrapa a Javier para ganártelo. En PNG, perfecto para LinkedIn. | 🔒 [Ganártelo](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
 | 🔥 | **Javieriza cualquier web:** arrastra el botón 🔥 Javierize de la portada a tus marcadores. | [Portada](https://jbalaguersalas.github.io/The-last-Push-ByJavier/#bookmarklet-title) |
@@ -548,7 +561,7 @@ Todo el mundo tiene un Javier. A lo mejor trabajas con uno. A lo mejor **eres** 
 
 1. Haz un fork de este repo (al contrario que Javier, no hagas push a `main`).
 2. Añade una fila a la tabla **Muro de los Javieres**, en `README.es.md` y, si puedes, también en `README.md`.
-3. Abre un pull request. Lo revisará una persona (no Javier).
+3. Abre un pull request. Javier bot lo revisará en 0,3 segundos. Una persona lo revisará de verdad.
 
 También puedes reportar lo que ha roto tu Javier con el [**formulario 🐛 Bug de Javier**](https://github.com/jbalaguersalas/The-last-Push-ByJavier/issues/new/choose). Javier bot le pone un número JAV-xxx y responde con una de sus excusas.
 
