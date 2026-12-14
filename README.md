@@ -34,7 +34,9 @@
 
 **Javier** is a developer whose `git push` breaks any project. He isn't one specific person: every team has a Javier. The one who pushes to `main` on a Friday at 16:59, puts `!important` everywhere, says _"it works on my machine"_ and leaves the tests _"for later"_.
 
-He doesn't write code. He writes **incidents**. This repository is a tribute to incomplete, incorrect code that can break any project, and a tool to make sure yours isn't one of them.
+Javier is a developer. Allegedly. He doesn't write code. He writes **incidents**. Every `git push` he makes is a historic event: the CSS changes, the layout collapses, the tests stop existing and production becomes a "learning experience".
+
+This repository is a tribute to incomplete, incorrect code that can break any project, and a tool to make sure yours isn't one of them.
 
 The project has two halves:
 
@@ -175,7 +177,7 @@ It was New Year's Eve. The office was empty. Everyone was going home to eat the 
 | **17:05** | The logo is upside down, in Comic Sans, and 400 px wide. |
 | **17:10** | The client calls. Nobody answers. |
 | **23:59** | The servers ring in the New Year with a `500 Internal Server Error`. Nobody is there to fix it. |
-| **00:00** | Happy New Year. Javier is not here. Nobody writes resolutions. |
+| **00:00** | Happy New Year. Javier, at home eating the grapes, writes his first resolution: _"Push more often."_ |
 
 ### The diff
 
@@ -460,6 +462,17 @@ javier blame [author]        # Analyse YOUR real git history: what's your "Javie
 javier help                  # Help
 ```
 
+```text
+$ javier push
+🔥 Javier is pushing...
+Skipping tests (they were optional anyway)...
+Replacing flexbox with <table> for 'compatibility'...
+Adding !important to 4,382 CSS rules...
+Force-pushing to main on a Friday at 16:59...
+ + a1b2c3d...d3c2b1a main -> main (forced update)
+Everything up-to-date. (this is a lie)
+```
+
 <p align="center">
   <img src="assets/javier-terminal.gif" alt="Terminal running javier push and javier last-push" width="720">
 </p>
@@ -510,7 +523,7 @@ Only one person? `javier blame "Javier"` filters by author. Share your score in 
 
 | | What | |
 | --- | --- | --- |
-| 💀 | **Demo:** break a clean website with three levels, up to The Last Push (blue screen included). And spy on Javier's phone: he's watching football. | [Open](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/) |
+| 💀 | **Demo:** break a clean website with three levels, up to The Last Push: popups like _"Are you sure you want to delete production? Javier: yes"_ and a blue screen stuck at 47%. Press `git revert` to undo it (in real life you can't). And spy on Javier's phone: he's watching drift videos, with Slack muted until Monday. | [Open](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/) |
 | 🕹 | **Catch Javier:** 30 seconds to stop his pushes. Hitting a teammate or letting Javier escape breaks the page; catching him repairs one level. At 100% damage the **fatality** starts: 3 seconds of pure chaos. Flashing effects start at level 6, after a photosensitivity warning you can skip. Challenge a friend with your score. | [Play](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
 | 🏅 | **"I survived Javier" certificate:** not for everyone. Score **500+** in Catch Javier to earn it. As a PNG, perfect for LinkedIn. | 🔒 [Earn it](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
 | 🔥 | **Javierize any website:** drag the 🔥 Javierize button from the home page to your bookmarks. | [Home](https://jbalaguersalas.github.io/The-last-Push-ByJavier/#bookmarklet-title) |
@@ -548,7 +561,7 @@ Everyone has a Javier. Maybe you work with one. Maybe you **are** one (`javier b
 
 1. Fork this repo (unlike Javier, don't push to `main`).
 2. Add a row to the **Wall of Javiers** table, in both `README.md` and `README.es.md` if you can.
-3. Open a pull request. A human will review it (not Javier).
+3. Open a pull request. Javier bot will review it in 0.3 seconds. A human will review it for real.
 
 You can also report what your Javier broke with the [**🐛 Javier bug** form](https://github.com/jbalaguersalas/The-last-Push-ByJavier/issues/new/choose). Javier bot gives it a JAV-xxx number and answers with one of his excuses.
 
