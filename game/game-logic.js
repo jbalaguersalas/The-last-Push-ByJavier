@@ -49,6 +49,10 @@ export const MAX_GLITCH = 11;
 // Puntos necesarios para desbloquear el certificado. El juego guarda la puntuación con la clave que lee la página del certificado.
 export const CERTIFICATE_POINTS = 500;
 export const CERTIFICATE_SCORE_KEY = "jv-cert-score";
+export const RECORD_KEY = "jv-catch-record";
+
+/** Points still missing to unlock the certificate. / Puntos que faltan para desbloquear el certificado. */
+export const pointsNeeded = (best) => Math.max(0, CERTIFICATE_POINTS - best);
 
 /** How broken the page is, from 0 (clean) to MAX_GLITCH. / Cuánto se ha roto la página, de 0 a MAX_GLITCH. */
 export function glitchLevel(game) {
@@ -57,6 +61,28 @@ export function glitchLevel(game) {
 
 /** More broken page, more extra popups. / Página más rota, más avisos extra. */
 export const extraPopupChance = (brokenLevel) => 0.25 + brokenLevel * 0.05;
+
+/** Second extra popup, only when the page is very broken. / Segundo aviso extra, solo con la página muy rota. */
+export const secondExtraPopupChance = (brokenLevel) => Math.max(0, (brokenLevel - 7) * 0.1);
+
+/** Damage urgency for the HUD: "" | "critical" | "max". / Urgencia del daño en el marcador. */
+export function damageAlert(damage) {
+  if (damage >= 90) return "max";
+  return damage >= 70 ? "critical" : "";
+}
+
+const CORRUPT_FROM_LEVEL = 8;
+const CORRUPT_CHARS = ["Ж", "Ø", "∂", "Δ", "ß", "Ω", "▓", "░", "▄", "╗", "═", "║", "▀"];
+
+/** Share of letters that get corrupted: 0 until level 8, then 10 % per level. / Parte de letras corrompidas: 0 hasta el nivel 8, luego 10 % por nivel. */
+export const corruptRate = (brokenLevel) => (brokenLevel < CORRUPT_FROM_LEVEL ? 0 : (brokenLevel - 7) * 0.1);
+
+/** Swaps some letters for glitch characters. Spaces stay. / Cambia algunas letras por símbolos. Los espacios se quedan. */
+export function corruptText(text, rate, random = Math.random) {
+  return [...text]
+    .map((char) => (char.trim() && random() < rate ? CORRUPT_CHARS[Math.floor(random() * CORRUPT_CHARS.length)] : char))
+    .join("");
+}
 
 /** The fatality goes calm (no popups) with reduced motion or after a skipped warning. / El fatality va tranquilo (sin avisos) con movimiento reducido o tras saltar el aviso. */
 export const isCalm = ({ reducedMotion, skipped }) => reducedMotion || skipped;

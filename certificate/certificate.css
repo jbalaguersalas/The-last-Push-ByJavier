@@ -57,6 +57,34 @@ canvas {
   background: var(--surface);
   line-height: 1.6;
 }
+.lock-icon {
+  display: inline-block;
+  animation: lock-shake 2.4s ease-in-out infinite;
+}
+.lock-hint {
+  margin-bottom: 16px;
+  font-weight: 700;
+  color: var(--accent);
+}
+@keyframes lock-shake {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  70%,
+  90% {
+    transform: rotate(-10deg);
+  }
+  80% {
+    transform: rotate(10deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lock-icon {
+    animation: none;
+  }
+}
 @media (max-width: 700px) {
   form {
     grid-template-columns: 1fr;

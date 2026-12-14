@@ -9,7 +9,10 @@ import {
   CERTIFICATE_SCORE_KEY,
   catchJavier,
   challengeResult,
+  corruptRate,
+  corruptText,
   createGame,
+  damageAlert,
   extraPopupChance,
   glitchLevel,
   hitResult,
@@ -22,6 +25,8 @@ import {
   parseChallenge,
   parseRecord,
   rank,
+  RECORD_KEY,
+  secondExtraPopupChance,
   shareText,
   showTime,
   tick,
@@ -29,7 +34,6 @@ import {
 import { bindSoundToggle, createSound } from "../shared/sound.js";
 import { $, createScheduler, el, pick, safeStorage } from "../shared/utils.js";
 
-const RECORD_KEY = "jv-catch-record";
 // Short burst of chaos, then the results. / Estallido corto de caos y después los resultados.
 const FATALITY_DURATION_MS = 3_000;
 // Level where the LEDs start to flicker: the first flashing effect of a game.
@@ -97,6 +101,7 @@ const ui = {
   time: $("#time"),
   damage: $("#damage"),
   damageBar: $("#damage-bar"),
+  damagePanel: $(".damage"),
   combo: $("#combo"),
   status: $("#status"),
   record: $("#record"),
@@ -234,7 +239,7 @@ function popUp() {
   hole.who = who;
   hole.face.replaceChildren(drawFace(faceFor(who)));
   hole.tag.textContent = character.tag;
-  hole.bubble.textContent = pick(character.lines);
+  hole.bubble.textContent = corruptText(pick(character.lines), corruptRate(glitchLevel(game)));
   hole.button.classList.add("up", who);
   hole.button.setAttribute("aria-label", `${hole.label} · ${character.label}`);
   if (who === "javier") ui.alert.textContent = `Javier: ${hole.name}`;
@@ -317,6 +322,7 @@ function render() {
   ui.time.textContent = game.timeLeft;
   ui.damage.textContent = `${game.damage}%`;
   ui.damageBar.value = game.damage;
+  ui.damagePanel.dataset.alert = damageAlert(game.damage);
   ui.combo.textContent = game.combo > 1 ? `x${game.combo} combo` : "";
   ui.record.textContent = record;
 }
@@ -345,6 +351,7 @@ function scheduleSpawn() {
     popUp();
     // A broken page sends more extra Javiers. / Una página rota manda más Javieres extra.
     if (!game.over && Math.random() < extraPopupChance(glitchLevel(game))) popUp();
+    if (!game.over && Math.random() < secondExtraPopupChance(glitchLevel(game))) popUp();
     if (!game.over) scheduleSpawn();
   });
 }

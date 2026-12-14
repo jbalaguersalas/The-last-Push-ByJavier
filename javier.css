@@ -151,6 +151,104 @@ body::after {
   50% { opacity: 0.3; }
 }
 
+/* Inputs and forms get destroyed */
+input,
+textarea,
+select {
+  transform: rotate(1.5deg) !important;
+  border: 3px dashed magenta !important;
+  background: rgba(255, 0, 255, 0.1) !important;
+  font-family: "Comic Sans MS", cursive !important;
+}
+
+/* Tables tilt in 3D */
+table {
+  transform: perspective(300px) rotateX(20deg) !important;
+  filter: hue-rotate(90deg) saturate(2) !important;
+}
+
+/* Code elements: magenta on yellow */
+code,
+pre {
+  background: magenta !important;
+  color: yellow !important;
+  font-size: 150% !important;
+  border: 4px solid lime !important;
+}
+
+/* Lists: bug emoji as bullet */
+ul,
+ol {
+  list-style-type: "🐛 " !important;
+}
+
+/* Blockquotes become unreadable */
+blockquote {
+  transform: rotate(-3deg) scale(1.1) !important;
+  border-left: 8px solid magenta !important;
+  color: lime !important;
+  background: #000 !important;
+  filter: invert(0.5) !important;
+}
+
+/* iframes go wild */
+iframe {
+  transform: scale(-1, 1) !important;
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Every nth div gets pushed out of place */
+div:nth-child(2n) {
+  margin-left: -15px !important;
+  margin-right: 15px !important;
+}
+
+div:nth-child(3n) {
+  outline: 3px solid lime !important;
+}
+
+/* Footers go to the top */
+footer {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 999 !important;
+  background: magenta !important;
+  color: #000 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* Headers sink to the bottom */
+header {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 998 !important;
+  background: cyan !important;
+  color: #000 !important;
+}
+
+/* Everything gets a wait cursor */
+* {
+  cursor: wait !important;
+}
+
+a:hover {
+  cursor: not-allowed !important;
+  font-size: 3em !important;
+}
+
+/* Strong and bold text: bigger and uglier */
+strong,
+b {
+  color: magenta !important;
+  font-size: 1.5em !important;
+  text-shadow: 2px 2px 0 lime !important;
+}
+
 /* Even Javier respects reduced motion / Hasta Javier respeta el movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
   *,
