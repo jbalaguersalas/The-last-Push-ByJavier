@@ -94,17 +94,16 @@ class Javier {
 
 ## 🕐 A day with Javier
 
-His `crontab`, as is:
+His schedule, as is:
 
 ```bash
-# m  h   dom mon dow  command
-47   9   *   *   1-5  arrive --excuse "traffic"              # he works from home
-0    10  *   *   1-5  standup --say "a small fix"
-30   11  *   *   1-5  stackoverflow --copy question          # the question, not the answer
-0    14  *   *   1-5  lunch && kill -9 $(pidof production)   # coincidence
-0    16  *   *   1-5  echo "Who touched my code?"            # it was him
-58   16  *   *   5    git push --force origin main
-0    17  *   *   *    shutdown now                           # 🟢 out of office
+09:47  arrive --excuse "traffic"              # he works from home
+10:00  standup --say "a small fix"
+11:30  stackoverflow --copy question          # the question, not the answer
+14:00  lunch && kill -9 $(pidof production)   # coincidence
+16:00  echo "Who touched my code?"            # it was him
+16:58  git push --force origin main           # Fridays only
+17:00  shutdown now                           # 🟢 out of office
 ```
 
 ## 💬 Javier's code reviews
