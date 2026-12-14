@@ -900,6 +900,154 @@ html[data-glitch~="11"] .arena::before {
   animation: alarm-blink 0.6s steps(1) infinite;
 }
 
+/* ----- Broken pieces: elements of the page fall when you fail / Piezas rotas: los elementos caen al fallar -----
+    Motion only, no flashing, so it is safe before the warning. The board is never in this list.
+    Solo movimiento, sin destellos, así es seguro antes del aviso. El tablero nunca entra aquí. */
+
+.broken {
+  transform: translate(var(--shift, 0), var(--drop, 0)) rotate(var(--tilt, 0));
+  transition: transform 0.4s cubic-bezier(0.5, 1.8, 0.5, 1);
+}
+
+/* Calm mode (skipped warning or reduced motion): pieces fall without animation. / Modo calm: las piezas caen sin animación. */
+html[data-calm] .broken,
+html[data-calm] .broken * {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .broken {
+    transition: none;
+  }
+}
+
+/* ----- Level 6+: more colours, never a fast brightness flip (WCAG 2.3.1: max 3 per second) -----
+   ----- Nivel 6+: más colores, nunca un cambio rápido de brillo (WCAG 2.3.1: máximo 3 por segundo) -----
+   Hue and colour shifts keep a similar brightness, so they can run freely; only light/dark
+   flips are limited. The board is excluded so the game stays readable and clickable.
+   Los cambios de tono y color mantienen un brillo parecido, así que pueden ir libres; solo los
+   saltos de claro/oscuro están limitados. El tablero queda fuera para que se pueda seguir jugando. */
+
+/* 6 · Rotating palette on the page around the board / Paleta giratoria en la página alrededor del tablero */
+html[data-glitch~="6"] body,
+html[data-glitch~="7"] body,
+html[data-glitch~="8"] body,
+html[data-glitch~="9"] body,
+html[data-glitch~="10"] body,
+html[data-glitch~="11"] body {
+  animation: colour-cycle 6s linear infinite;
+}
+
+@keyframes colour-cycle {
+  0% {
+    filter: hue-rotate(0deg) saturate(1.6);
+  }
+  50% {
+    filter: hue-rotate(180deg) saturate(2);
+  }
+  100% {
+    filter: hue-rotate(360deg) saturate(1.6);
+  }
+}
+
+/* 7 · Cyan/lime stripes that keep moving / Rayas cian/lima que no paran */
+html[data-glitch~="7"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.12;
+  background: repeating-linear-gradient(
+    -45deg,
+    #00e5ff 0 30px,
+    transparent 30px 60px,
+    #b6ff00 60px 90px,
+    transparent 90px 120px
+  );
+  animation: stripes-slide 4s linear infinite;
+}
+
+@keyframes stripes-slide {
+  to {
+    background-position: 170px 0;
+  }
+}
+
+/* 8 · Hot pink and violet borders on the HUD / Bordes rosa y violeta en el marcador */
+html[data-glitch~="8"] .hud > div {
+  border-color: #ff2ea6;
+  box-shadow: 0 0 12px rgba(255, 46, 166, 0.6);
+}
+html[data-glitch~="8"] .site-nav,
+html[data-glitch~="8"] .site-footer {
+  background: linear-gradient(90deg, #2a0a4a, #4a0a2a);
+  color: #ff9ff3;
+}
+
+/* 9 · Orange and yellow text shadows / Sombras de texto naranja y amarillo */
+html[data-glitch~="9"] .page-title,
+html[data-glitch~="9"] .page-lead {
+  color: #ffb020;
+  text-shadow:
+    3px 3px 0 #ff2ea6,
+    -3px -2px 0 #00e5ff;
+}
+html[data-glitch~="9"] .feed {
+  color: #ffe600;
+}
+
+/* 10 · Slow rainbow gradient on the background / Gradiente arcoíris lento en el fondo */
+html[data-glitch~="10"] body,
+html[data-glitch~="11"] body {
+  background: linear-gradient(120deg, #00e5ff, #b6ff00, #ffb020, #ff2ea6, #8a2be2, #ffe600, #00e5ff);
+  background-size: 400% 400%;
+  animation:
+    rainbow-slide 12s linear infinite,
+    colour-cycle 8s linear infinite;
+}
+
+@keyframes rainbow-slide {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 11 · Inverted colour stripes, still slow (no brightness flip faster than 3/s) / Rayas de color invertidas, también lentas (sin salto de brillo más rápido de 3/s) */
+html[data-glitch~="11"] .top,
+html[data-glitch~="11"] .hud,
+html[data-glitch~="11"] .status,
+html[data-glitch~="11"] .site-nav,
+html[data-glitch~="11"] .site-footer,
+html[data-glitch~="11"] .links {
+  filter: hue-rotate(300deg) saturate(3) invert(0.9);
+  animation: colour-cycle 5s linear infinite;
+}
+
+/* The board never gets these colour effects: it must stay playable and readable.
+   El tablero nunca recibe estos efectos de color: debe seguir siendo jugable y legible. */
+html[data-glitch~="6"] .board,
+html[data-glitch~="6"] .board *,
+html[data-glitch~="7"] .board,
+html[data-glitch~="7"] .board *,
+html[data-glitch~="8"] .board,
+html[data-glitch~="8"] .board *,
+html[data-glitch~="9"] .board,
+html[data-glitch~="9"] .board *,
+html[data-glitch~="10"] .board,
+html[data-glitch~="10"] .board *,
+html[data-glitch~="11"] .board,
+html[data-glitch~="11"] .board * {
+  filter: none;
+  animation: none;
+}
+
 /* Skipped warning: every animation stops (glitch, fatality flash...), the effects stay still. / Aviso saltado: se paran todas las animaciones (glitch, destellos del fatality...), los efectos se quedan quietos. */
 html[data-calm],
 html[data-calm]::before,
@@ -1067,7 +1215,8 @@ html[data-glitch] .overlay * {
 }
 
 html[data-fatality] body {
-  animation: fatality-flash 0.18s steps(2) infinite;
+  /* WCAG 2.3.1: no more than 3 brightness changes per second, so one cycle lasts >= 0.34 s. / Sin más de 3 cambios de brillo por segundo, así que un ciclo dura >= 0,34 s. */
+  animation: fatality-flash 0.4s steps(2) infinite;
   overflow: hidden;
 }
 
@@ -1085,13 +1234,14 @@ html[data-fatality] body {
   min-width: 200px;
   max-width: 280px;
   background: #c0c0c0;
+  /* Fail popups must never catch a click meant for the board. / Los avisos de fallo nunca deben pillar un clic del tablero. */
+  pointer-events: none;
   border: 2px solid #fff;
   border-top-color: #000;
   border-left-color: #000;
   border-right-color: #808080;
   border-bottom-color: #808080;
   z-index: 10000;
-  pointer-events: none;
 }
 
 .fatality-popup-title {
