@@ -270,7 +270,7 @@ Javier:       ¿Hola? Se me corta... creo que tengo lag...
 
 ## 🪦 El último push
 
-> _"Es solo un pequeño cambio de CSS."_ — Javier, 16:55, viernes 31 de diciembre de 2027
+> _"Es solo un pequeño cambio de CSS."_ · Javier, 16:55, viernes 31 de diciembre de 2027
 
 **Informe oficial de incidencia · Gravedad: 💀💀💀💀💀**
 
@@ -383,7 +383,7 @@ en mi máquina funciona
 
 ## 🐛 Los bugs de Javier
 
-> _"No es un bug. Es una feature."_ — Javier, todas y cada una de las veces
+> _"No es un bug. Es una feature."_ · Javier, todas y cada una de las veces
 
 Javier no crea bugs. Los **cría**. Este es el catálogo oficial de especies descubiertas en su código:
 
@@ -548,7 +548,7 @@ $ curl https://status.javier.dev
   - Despliegues en viernes · validada por el equipo de guardia, entre lágrimas
   - Trabajo bajo presión · la que él mismo crea
   - Comic Sans · validada por Javier
-- **Recomendación:** _"Javier dejó huella en nuestro sistema. Todavía la estamos limpiando."_ — Su ex tech lead
+- **Recomendación:** _"Javier dejó huella en nuestro sistema. Todavía la estamos limpiando."_ · Su ex tech lead
 
 ## 🎆 Propósitos de Año Nuevo 2027
 
@@ -898,7 +898,7 @@ Cualquier parecido con desarrolladores reales es pura coincidencia. Y culpa de J
 
 - **Idea, dirección y humor:** Shema.
 - **Inspiración:** todos los Javieres que alguna vez hicieron push un viernes.
-- **Revisiones de código:** dos revisiones independientes con IA (Gemini y Claude) comprobaron todos los archivos; sus hallazgos se verificaron y se arreglaron, con tests.
+- **Bocetos de las caras de Atrapa a Javier:** [@elenanope](https://github.com/elenanope), seguidora fiel del proyecto.
 
 ## 📄 Licencia
 

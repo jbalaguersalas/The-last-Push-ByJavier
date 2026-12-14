@@ -270,7 +270,7 @@ Javier:       Hello? You're breaking up... I think I have lag...
 
 ## 🪦 The Last Push
 
-> _"It's just a small CSS change."_ — Javier, 16:55, Friday, December 31st, 2027
+> _"It's just a small CSS change."_ · Javier, 16:55, Friday, December 31st, 2027
 
 **Official incident report · Severity: 💀💀💀💀💀**
 
@@ -383,7 +383,7 @@ works on my machine
 
 ## 🐛 Javier's Bugs
 
-> _"That's not a bug. It's a feature."_ — Javier, every single time
+> _"That's not a bug. It's a feature."_ · Javier, every single time
 
 Javier doesn't create bugs. He **breeds** them. Here is the official catalogue of species discovered in his code:
 
@@ -548,7 +548,7 @@ $ curl https://status.javier.dev
   - Friday deploys · endorsed by the on-call team, in tears
   - Working under pressure · the pressure he creates
   - Comic Sans · endorsed by Javier
-- **Recommendation:** _"Javier left his mark on our system. We are still cleaning it up."_ — His former tech lead
+- **Recommendation:** _"Javier left his mark on our system. We are still cleaning it up."_ · His former tech lead
 
 ## 🎆 New Year's Resolutions 2027
 
@@ -898,7 +898,7 @@ Want one of these? Open an issue, or better, a pull request.
 
 - **Idea, direction and humour:** Shema.
 - **Inspiration:** every Javier who ever pushed on a Friday.
-- **Code reviews:** two independent AI reviews (Gemini and Claude) checked every file; their findings were verified and fixed, with tests.
+- **Face sketches for Catch Javier:** [@elenanope](https://github.com/elenanope), a loyal follower of the project.
 
 ## 📄 License
 
