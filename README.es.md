@@ -94,17 +94,16 @@ class Javier {
 
 ## 🕐 Un día con Javier
 
-Su `crontab`, tal cual:
+Su agenda, tal cual:
 
 ```bash
-# m  h   dom mes dow  comando
-47   9   *   *   1-5  llegar --excusa "había tráfico"        # teletrabaja
-0    10  *   *   1-5  daily --decir "un pequeño fix"
-30   11  *   *   1-5  stackoverflow --copiar pregunta        # la pregunta, no la respuesta
-0    14  *   *   1-5  comer && kill -9 $(pidof produccion)   # casualidad
-0    16  *   *   1-5  echo "¿Quién me ha tocado el código?"  # fue él
-58   16  *   *   5    git push --force origin main
-0    17  *   *   *    shutdown now                           # 🟢 fuera de la oficina
+09:47  llegar --excusa "había tráfico"        # teletrabaja
+10:00  daily --decir "un pequeño fix"
+11:30  stackoverflow --copiar pregunta        # la pregunta, no la respuesta
+14:00  comer && kill -9 $(pidof produccion)   # casualidad
+16:00  echo "¿Quién me ha tocado el código?"  # fue él
+16:58  git push --force origin main           # solo los viernes
+17:00  shutdown now                           # 🟢 fuera de la oficina
 ```
 
 ## 💬 Las code reviews de Javier
