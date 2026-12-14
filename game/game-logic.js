@@ -87,6 +87,28 @@ export function corruptText(text, rate, random = Math.random) {
 /** The fatality goes calm (no popups) with reduced motion or after a skipped warning. / El fatality va tranquilo (sin avisos) con movimiento reducido o tras saltar el aviso. */
 export const isCalm = ({ reducedMotion, skipped }) => reducedMotion || skipped;
 
+// ----- Failing destroys the page / Fallar destruye la página -----
+
+// Level where the flashing effects start (the player must accept the warning first).
+// Nivel en que empiezan los efectos con destellos (el jugador debe aceptar antes el aviso).
+export const FLASH_LEVEL = 6;
+// Most fake windows on screen at once. / Máximo de ventanas falsas a la vez en pantalla.
+export const MAX_FAIL_POPUPS = 8;
+
+/** Pieces of the page that break on each fail: more as the page is more broken. / Piezas que se rompen en cada fallo: más con la página más rota. */
+export const piecesPerFail = (brokenLevel) => 1 + Math.floor(brokenLevel / 3);
+
+/** How long the page stylesheets stay off: 300 ms at level 6 up to 1200 ms at level 11 (0 before). / Cuánto se apagan los estilos: 300 ms en el nivel 6 hasta 1200 ms en el 11 (0 antes). */
+export const cssOffMs = (brokenLevel) => (brokenLevel < FLASH_LEVEL ? 0 : 300 + (brokenLevel - FLASH_LEVEL) * 180);
+
+/** Fake windows per fail: 1 at level 6 up to 4 at level 11 (0 before). / Ventanas falsas por fallo: 1 en el nivel 6 hasta 4 en el 11 (0 antes). */
+export const popupsPerFail = (brokenLevel) =>
+  brokenLevel < FLASH_LEVEL ? 0 : 1 + Math.floor(((brokenLevel - FLASH_LEVEL) * 3) / 5);
+
+/** How many new windows fit without passing MAX_FAIL_POPUPS. / Cuántas ventanas nuevas caben sin pasar de MAX_FAIL_POPUPS. */
+export const popupsToSpawn = (brokenLevel, onScreen) =>
+  Math.max(0, Math.min(popupsPerFail(brokenLevel), MAX_FAIL_POPUPS - onScreen));
+
 /** How far the game has gone, from 0 (start) to 1 (time up). / Cuánto ha avanzado la partida, de 0 a 1. */
 const progressOf = (timeLeft) => 1 - timeLeft / GAME_SECONDS;
 

@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  cssOffMs,
+  FLASH_LEVEL,
   GAME_SECONDS,
   MAX_DAMAGE,
+  MAX_FAIL_POPUPS,
   MAX_GLITCH,
   catchJavier,
   challengeResult,
@@ -21,7 +24,10 @@ import {
   nextCharacter,
   parseChallenge,
   parseRecord,
+  piecesPerFail,
   pointsNeeded,
+  popupsPerFail,
+  popupsToSpawn,
   rank,
   secondExtraPopupChance,
   shareText,
@@ -245,4 +251,31 @@ test("corrupted text keeps its length and spaces / el texto corrompido mantiene 
   assert.equal([...corrupted].length, 14);
   assert.equal(corrupted[6], " ");
   assert.notEqual(corrupted, "Fixing the bug");
+});
+
+test("each fail breaks more pieces as the page breaks more / cada fallo rompe más piezas según se rompe la página", () => {
+  assert.equal(piecesPerFail(0), 1);
+  assert.equal(piecesPerFail(2), 1);
+  assert.equal(piecesPerFail(3), 2);
+  assert.equal(piecesPerFail(MAX_GLITCH), 1 + Math.floor(MAX_GLITCH / 3));
+  assert.ok(piecesPerFail(MAX_GLITCH) > piecesPerFail(1));
+});
+
+test("stylesheets only go off from the flash level, up to 1200 ms / los estilos solo se apagan desde el nivel de destellos, hasta 1200 ms", () => {
+  assert.equal(cssOffMs(0), 0);
+  assert.equal(cssOffMs(FLASH_LEVEL - 1), 0);
+  assert.equal(cssOffMs(FLASH_LEVEL), 300);
+  assert.equal(cssOffMs(MAX_GLITCH), 1200);
+  assert.ok(cssOffMs(MAX_GLITCH) > cssOffMs(FLASH_LEVEL));
+});
+
+test("fail popups grow from 1 at level 6 to 4 at level 11, and never past the cap / los avisos de fallo crecen de 1 en el nivel 6 a 4 en el 11, sin pasar el tope", () => {
+  assert.equal(popupsPerFail(0), 0);
+  assert.equal(popupsPerFail(FLASH_LEVEL - 1), 0);
+  assert.equal(popupsPerFail(FLASH_LEVEL), 1);
+  assert.equal(popupsPerFail(MAX_GLITCH), 4);
+  assert.equal(popupsToSpawn(FLASH_LEVEL, 0), 1);
+  assert.equal(popupsToSpawn(MAX_GLITCH, MAX_FAIL_POPUPS), 0);
+  assert.equal(popupsToSpawn(MAX_GLITCH, MAX_FAIL_POPUPS - 2), 2);
+  assert.ok(popupsToSpawn(MAX_GLITCH, 0) <= MAX_FAIL_POPUPS);
 });

@@ -14,6 +14,7 @@ import {
   createGame,
   damageAlert,
   extraPopupChance,
+  FLASH_LEVEL,
   glitchLevel,
   hitResult,
   hitTeammate,
@@ -22,8 +23,11 @@ import {
   javierEscaped,
   lookalikeChance,
   nextCharacter,
+  cssOffMs,
   parseChallenge,
   parseRecord,
+  piecesPerFail,
+  popupsToSpawn,
   rank,
   RECORD_KEY,
   secondExtraPopupChance,
@@ -32,13 +36,10 @@ import {
   tick,
 } from "./game-logic.js";
 import { bindSoundToggle, createSound } from "../shared/sound.js";
-import { $, createScheduler, el, pick, safeStorage } from "../shared/utils.js";
+import { $, createScheduler, el, pick, rand, safeStorage } from "../shared/utils.js";
 
 // Short burst of chaos, then the results. / Estallido corto de caos y después los resultados.
 const FATALITY_DURATION_MS = 3_000;
-// Level where the LEDs start to flicker: the first flashing effect of a game.
-// Nivel en que los LED empiezan a parpadear: el primer efecto con destellos de la partida.
-const FLASH_LEVEL = 6;
 const WATCH_EFFECTS = "✨ Watch the effects / Ver los efectos";
 const WATCH_FATALITY = "💀 Watch the fatality / Ver el fatality";
 const CAUGHT_VISIBLE_MS = 250;
@@ -171,6 +172,20 @@ const timers = createScheduler();
 const fatalityTimers = createScheduler();
 const holes = [];
 
+// Fake error windows that cover the page when you fail (after the warning). / Falsas ventanas de error que tapan la página al fallar (tras el aviso).
+const FAIL_POPUPS = [
+  "Javier.exe has stopped working / Javier.exe ha dejado de funcionar",
+  "Your CSS has been deleted / Tu CSS ha sido borrado",
+  "Are you sure you want to push to main? [Yes] [Yes] / ¿Seguro que quieres hacer push a main? [Sí] [Sí]",
+  "rm -rf node_modules · 0 files deleted (just kidding) / rm -rf node_modules · 0 archivos borrados (broma)",
+  "404: stylesheet not found / 404: hoja de estilos no encontrada",
+  "!important applied 2847 times / !important aplicado 2847 veces",
+  "Error: tests passed. Rolling back. / Error: los tests pasan. Revirtiendo.",
+  "Friday 16:59 · deploy in progress · good luck / Viernes 16:59 · deploy en curso · suerte",
+  "Merge conflict in: your whole page / Conflicto de merge en: toda tu página",
+  "Warning: Comic Sans detected / Aviso: Comic Sans detectada",
+];
+
 // Fake error popups shown during the fatality. / Falsos avisos de error durante el fatality.
 const FATALITY_POPUPS = [
   "JAVIER_PUSHED_TO_MAIN · 500 Internal Server Error",
@@ -262,6 +277,7 @@ function hit(index) {
   const result = hitResult(hole.who);
   if (result === "catch") {
     apply(catchJavier(game));
+    repairPiece();
     // Each combo step sounds a little higher. / Cada paso del combo suena un poco más agudo.
     sound.play("catch", { pitch: 1 + Math.min(game.combo - 1, 8) * 0.06 });
     hole.who = "caught";
@@ -291,6 +307,173 @@ function flash() {
   ui.board.classList.remove("flash-bad");
   void ui.board.offsetWidth; // restart the animation / reinicia la animación
   ui.board.classList.add("flash-bad");
+  onFail();
+}
+
+// ----- Destruction: what happens when the player fails / Qué pasa al fallar -----
+
+// Broken pieces and corrupted texts, so they can be repaired later. / Piezas rotas y textos corrompidos, para poder repararlos luego.
+const brokenPieces = [];
+const corruptedNodes = [];
+const popupTimers = [];
+let cssOffTimer = null;
+
+/** True when flashing effects are allowed (warning accepted, not calm). / True si los destellos están permitidos (aviso aceptado, no calm). */
+function flashAllowed() {
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const skipped = document.documentElement.hasAttribute("data-calm");
+  return !isCalm({ reducedMotion, skipped });
+}
+
+// Selectors of the page pieces that can break. Queried once at game start; anything inside
+// the board, the overlay or the dialog is never a candidate, so the game stays playable.
+// Selectores de las piezas que se pueden romper. Se consultan al empezar; nada dentro del
+// tablero, el overlay o el diálogo entra, para que el juego siga siendo jugable.
+const BREAKABLE_SELECTORS = [
+  ".page-title",
+  ".page-lead",
+  ".challenge",
+  ".status",
+  ".hud > div",
+  ".label",
+  ".feed",
+  ".links a",
+  ".site-nav a",
+  "#sound",
+  ".site-footer",
+];
+let breakables = [];
+
+/** Cached list of breakable elements, refreshed at the start of each game. / Lista cacheada de rompibles, renovada al empezar cada partida. */
+function breakableElements() {
+  return breakables;
+}
+
+function cacheBreakables() {
+  breakables = BREAKABLE_SELECTORS.flatMap((selector) => [...document.querySelectorAll(selector)]).filter(
+    (node) => !node.closest(".board, .overlay, #fatality-dialog, .fail-popup, .fatality-popup"),
+  );
+}
+
+/** Marks one element as broken: it falls with random tilt, drop and shift. / Marca un elemento como roto: se cae con inclinación, caída y desplazamiento aleatorios. */
+function breakPiece(node) {
+  node.classList.add("broken");
+  node.style.setProperty("--tilt", `${rand(-25, 25)}deg`);
+  node.style.setProperty("--drop", `${rand(10, 80)}px`);
+  node.style.setProperty("--shift", `${rand(-40, 40)}px`);
+  brokenPieces.push(node);
+}
+
+/** Corrupts one random text-bearing piece (title, lead, hud...), saving the original. / Corrompe una pieza con texto (título, lead, hud...), guardando el original. */
+function corruptOneText() {
+  const candidates = breakableElements().filter(
+    (node) =>
+      !node.classList.contains("broken") &&
+      [...node.childNodes].some((c) => c.nodeType === Node.TEXT_NODE && c.textContent.trim()),
+  );
+  if (!candidates.length) return;
+  const node = pick(candidates);
+  const textNode = [...node.childNodes].find((c) => c.nodeType === Node.TEXT_NODE && c.textContent.trim());
+  corruptedNodes.push({ textNode, original: textNode.textContent });
+  textNode.textContent = corruptText(textNode.textContent, corruptRate(glitchLevel(game)) || 0.5);
+}
+
+/** Turns the page stylesheets off for cssOffMs(level), then back on. One at a time, never a strobe. / Apaga los estilos cssOffMs(nivel) y los vuelve a poner. Solo uno a la vez, nunca un estroboscopio. */
+function deleteCss(level) {
+  const ms = cssOffMs(level);
+  if (!ms || cssOffTimer) return; // one at a time / solo uno a la vez
+  const sheets = [...document.querySelectorAll('link[rel="stylesheet"]')];
+  sheets.forEach((link) => (link.disabled = true));
+  cssOffTimer = setTimeout(() => {
+    sheets.forEach((link) => (link.disabled = false));
+    cssOffTimer = null;
+  }, ms);
+}
+
+/** Spawns Windows-98 fake error windows. They never catch clicks, so the board stays playable. / Crea falsas ventanas de error estilo Windows 98. Nunca capturan clics, así el tablero sigue jugable. */
+function spawnFailPopups(level) {
+  const onScreen = document.querySelectorAll(".fail-popup").length;
+  const count = popupsToSpawn(level, onScreen);
+  // The board keeps its place so random popups leave it clickable. / El tablero guarda su sitio para que los popups aleatorios lo dejen clicable.
+  const boardRect = ui.board.getBoundingClientRect();
+  for (let i = 0; i < count; i++) {
+    // Bigger windows at higher levels (up to ~60vw x 40vh). / Ventanas más grandes en niveles altos (hasta ~60vw x 40vh).
+    const big = level >= 9 && Math.random() < 0.5;
+    const width = big ? Math.min(window.innerWidth * 0.6, 760) : 260;
+    const height = big ? Math.min(window.innerHeight * 0.4, 340) : 0;
+    let left = rand(0, Math.max(0, window.innerWidth - width));
+    const top = rand(20, Math.max(20, window.innerHeight - 160));
+    // If the window would cover the board, push it to the side. / Si la ventana tapara el tablero, se empuja a un lado.
+    if (
+      left < boardRect.right &&
+      left + width > boardRect.left &&
+      top < boardRect.bottom &&
+      top + 120 > boardRect.top
+    ) {
+      left = left + width <= boardRect.left ? left : Math.max(0, boardRect.right + 8);
+      if (left + width > window.innerWidth) left = Math.max(0, boardRect.left - width - 8);
+    }
+    const popup = el(
+      "div",
+      {
+        class: "fatality-popup fail-popup",
+        "aria-hidden": "true",
+        style: {
+          left: `${left}px`,
+          top: `${top}px`,
+          width: `${width}px`,
+          maxWidth: "92vw",
+          height: height ? `${height}px` : "",
+        },
+      },
+      el("div", { class: "fatality-popup-title" }, el("span", {}, "⚠️ javier.exe"), el("span", {}, "✕")),
+      el("div", { class: "fatality-popup-body" }, pick(FAIL_POPUPS)),
+    );
+    document.body.appendChild(popup);
+    // Auto-remove after 2-4 s; the cap in popupsToSpawn keeps the total bounded. / Auto-eliminación en 2-4 s; el tope de popupsToSpawn limita el total.
+    popupTimers.push(setTimeout(() => popup.remove(), rand(2000, 4000)));
+  }
+}
+
+/** Everything a fail does to the page. Called from flash(). / Todo lo que un fallo le hace a la página. Se llama desde flash(). */
+function onFail() {
+  const level = glitchLevel(game);
+  // Broken pieces are motion only (no flashing), so they are safe even before the warning. / Las piezas rotas son solo movimiento (sin destellos), así que son seguras incluso antes del aviso.
+  const candidates = breakableElements().filter((node) => !node.classList.contains("broken"));
+  const pieces = piecesPerFail(level);
+  for (let i = 0; i < pieces && candidates.length; i++) {
+    breakPiece(candidates.splice(rand(0, candidates.length - 1), 1)[0]);
+  }
+  corruptOneText();
+  // Flashing effects only after the warning was accepted and never in calm mode. / Efectos con destellos solo tras aceptar el aviso y nunca en modo calm.
+  if (warnedFlash && flashAllowed() && level >= FLASH_LEVEL) {
+    deleteCss(level);
+    spawnFailPopups(level);
+  }
+}
+
+/** Repairs the most recent broken piece (catching Javier fixes the page). / Repara la pieza rota más reciente (pillar a Javier arregla la página). */
+function repairPiece() {
+  const node = brokenPieces.pop();
+  if (node) {
+    node.classList.remove("broken");
+    node.style.removeProperty("--tilt");
+    node.style.removeProperty("--drop");
+    node.style.removeProperty("--shift");
+  }
+  const corrupted = corruptedNodes.pop();
+  if (corrupted) corrupted.textNode.textContent = corrupted.original;
+}
+
+/** Restores the whole page: classes, styles, texts, stylesheets and popups. / Restaura la página entera: clases, estilos, textos, hojas de estilo y ventanas. */
+function restorePage() {
+  clearTimeout(cssOffTimer);
+  cssOffTimer = null;
+  [...document.querySelectorAll('link[rel="stylesheet"]')].forEach((link) => (link.disabled = false));
+  while (brokenPieces.length) repairPiece();
+  while (corruptedNodes.length) repairPiece();
+  popupTimers.splice(0).forEach((id) => clearTimeout(id));
+  document.querySelectorAll(".fail-popup").forEach((node) => node.remove());
 }
 
 let shownGlitch = 0;
@@ -488,6 +671,8 @@ function showFatalityWarning(callback) {
 function start() {
   timers.clear();
   stopFatality();
+  restorePage();
+  cacheBreakables();
   ui.share.hidden = true;
   ui.shareHint.textContent = "";
   // Remove the certificate button added by the last game. / Quita el botón de certificado de la partida anterior.
@@ -513,6 +698,7 @@ function start() {
 
 function end() {
   timers.clear();
+  restorePage();
   for (const hole of holes) {
     hide(hole);
     hole.button.disabled = true;
@@ -613,4 +799,5 @@ document.addEventListener("keydown", (event) => {
 });
 
 buildBoard();
+cacheBreakables();
 render();
